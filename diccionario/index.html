@@ -548,9 +548,9 @@ function rootMeaning(root,hop,verbal){
 /* the verb root in Unificado for the verb builder (conjugar/#root): amun > amu, kimün > kim, Augusta r */
 const cjRoot=e=>{ const w=e.m!=null?(/n$/.test(e.m)?String(e.m).replace(/ün$|([aeiouü])n$/,"$1"):""):(e.r||"");   /* a core entry that is already a conjugated form (kintulefiñ) gets no link */ return /^[a-zñü]+$/.test(w)?w:""; };
 const isVerbEntry=e=>(e.p==="v"||e.t==="verb"||/^to /.test(e.en||""))?1:0;
-function interlinear(root,morphs,gl,rm,verbal){
+function interlinear(root,morphs,gl,rm,verbal,shown){
   const cell=(f,g,cls)=>`<span class="mc${cls||""}"><span class="mf">${esc(G(f))}</span><span class="mg">${esc(g||"")}</span></span>`;
-  return `<div class="igl">${cell(root,rm===undefined?rootMeaning(root,0,verbal):rm," root")}${(morphs||[]).map((m,i)=>cell(m,lab(gl[i]||""))).join("")}</div>`; }
+  return `<div class="igl">${cell(shown||root,rm===undefined?rootMeaning(root,0,verbal):rm," root")}${(morphs||[]).map((m,i)=>cell(m,lab(gl[i]||""))).join("")}</div>`; }
 /* English rendering of a parsed verb: subject, tense/aspect from the suffix glosses, the root's English gloss.
    Returns "" when the root has no English gloss (then the Spanish rendering is shown, marked as Spanish). */
 const EN_IRR={be:["was","been"],have:["had","had"],do:["did","done"],go:["went","gone"],come:["came","come"],see:["saw","seen"],
@@ -643,7 +643,7 @@ function anaHTML(r,q){
     if(cp) hits=cp.ha.slice(0,3).concat(cp.hb.slice(0,2));
     else if(!r.mean) return "";   /* a root with no entry still shows its analysis when it has a meaning (lawentuchefe-nge-n) */ }
   return `<div class="ana"><p class="eyebrow">${L("Análisis automático","Automatic analysis")}</p>
-    ${interlinear(r.root,r.morphs,r.gl,cp?[rootMeaning(cp.a,0,vroot),rootMeaning(cp.b,0,vroot)].filter(Boolean).join(" + "):undefined,vroot)}
+    ${interlinear(r.root,r.morphs,r.gl,cp?[rootMeaning(cp.a,0,vroot),rootMeaning(cp.b,0,vroot)].filter(Boolean).join(" + "):undefined,vroot,r.shown)}
     ${r.mean?(lang==="en"&&enMeaning(r)?`<p>Approximate meaning: “${esc(enMeaning(r))}”</p>`:`<p>${L("Significado aproximado: ","Approximate meaning (in Spanish; no English gloss for this root yet): ")}«${esc(r.mean)}»</p>`):""}
     ${r.ctx&&/3rd person acting on you/.test(r.ctx)?`<p class="hint">${L("Por «eymi» al lado, -ymu se lee como «te» (él/ella a ti), no como «ustedes dos».","With «eymi» next to it, -ymu reads as «you» (he/she to you), not «you two».")}</p>`:""}
     ${r.ctx&&/2nd person dual/.test(r.ctx)?`<p class="hint">${L("Por «eymu» al lado, -ymu es «ustedes dos».","With «eymu» next to it, -ymu is «you two».")}</p>`:""}
