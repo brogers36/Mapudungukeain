@@ -2,7 +2,7 @@
    The game page is fetched from the network first, so updates arrive as soon as there is a connection,
    and served from the cache when offline. Icons and Google Fonts are served from the cache.
    Only caches named mapudungukeain-* are managed here; the dictionary keeps its own (nemulkawe-*). */
-const CACHE = 'mapudungukeain-v202611280135';
+const CACHE = 'mapudungukeain-v202611291750';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './trawun/', './trawun/figura.js'];   /* Trawün opens offline too, showing the last messages and posts it saw */
 self.addEventListener('install', e => {
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  /* the dictionary (diccionario/), the verb builder (verbos/) and the about page (acerca/) are separate pages: never cache them as the game page,
+  /* the dictionary (diccionario/), the verb builder (verbos/), Ruka mew (ruka/), the apps hub (apps/) and the about page (acerca/) are separate pages: never cache them as the game page,
      and leave the dictionary's files to its own service worker */
   const scope = new URL(self.registration.scope).pathname;
   const rel = url.pathname.slice(scope.length);
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(req.mode === 'navigate' ? './trawun/' : req, { ignoreSearch: true })));
     return;
   }
-  if (url.origin === location.origin && /^(diccionario|acerca|verbos)\//.test(rel)) return;
+  if (url.origin === location.origin && /^(diccionario|acerca|verbos|ruka|apps)\//.test(rel)) return;   /* Ruka mew and the apps hub (apps/) have their own service workers */
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })
       .catch(() => caches.match('./index.html')));

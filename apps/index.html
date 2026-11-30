@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apps de mapudungun</title>
+<meta name="description" content="Todas las apps para aprender mapudungun en un solo lugar: Kewün Newen, Mapudungukeaiñ Fill Püle, Tañi Nemülkawe, el constructor de verbos y Ruka mew. Gratis, sin anuncios, sin compras.">
+<meta name="theme-color" content="#14122a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mapudungun">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{--bg:#14122a;--card:#1f1c3d;--line:#34305e;--ink:#f3ead2;--mute:#b9b2d6;--gold:#e9b53c;--teal:#3fa79a;--red:#c8352b}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 16px 40px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  header img{width:52px;height:52px;border-radius:12px}
+  h1{font-size:1.45rem;margin:0;line-height:1.15}
+  .sub{color:var(--mute);margin:8px 0 18px}
+  .lang{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem}
+  .band{background:linear-gradient(90deg,var(--red),var(--gold));height:4px;border-radius:2px;margin:14px 0 18px;opacity:.85}
+  .note{background:#2a1f2a;border:1px solid #6b3b3b;border-radius:12px;padding:12px 14px;margin:0 0 16px;display:none}
+  .hubinst{display:none;width:100%;margin:0 0 16px;background:var(--gold);color:#1a1530;border:0;border-radius:12px;padding:13px;font:600 1rem system-ui,sans-serif}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px;display:grid;grid-template-columns:72px 1fr;gap:14px}
+  .card img{width:72px;height:72px;border-radius:16px;background:#0d0b10}
+  .card h2{font-size:1.1rem;margin:0 0 2px}
+  .card .kind{color:var(--gold);font-size:.8rem;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+  .card p{margin:0 0 10px;color:var(--mute);font-size:.95rem}
+  .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .btns a,.btns button{font:600 .92rem system-ui,sans-serif;border-radius:10px;padding:9px 14px;text-decoration:none;border:0;cursor:pointer}
+  .open{background:var(--teal);color:#0b1a18}
+  .inst{background:transparent;color:var(--ink);border:1px solid var(--line)!important}
+  .apk{background:transparent;color:var(--gold);border:1px solid #6b5a2a!important}
+  .tip{color:var(--mute);font-size:.82rem;margin-top:8px}
+  footer{color:var(--mute);font-size:.85rem;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+  /* install guide */
+  .sheet{position:fixed;inset:0;background:rgba(5,4,14,.72);display:none;align-items:flex-end;justify-content:center;z-index:9}
+  .sheet.on{display:flex}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;max-width:560px;width:100%;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+  .box h3{margin:0 0 10px;font-size:1.1rem}
+  .box ol{margin:0 0 14px;padding-left:1.3em}
+  .box li{margin:0 0 8px}
+  .box .row{display:flex;gap:8px;justify-content:flex-end}
+  .box .row a,.box .row button{font:600 .95rem system-ui,sans-serif;border-radius:10px;padding:11px 16px;text-decoration:none;border:0;cursor:pointer}
+  .ico{display:inline-block;vertical-align:-3px;width:18px;height:18px}
+  kbd{background:#2c2852;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:inherit;font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon-192.png" alt="">
+    <h1 data-es="Apps de mapudungun" data-en="Mapudungun apps">Apps de mapudungun</h1>
+    <button class="lang" id="lang">English</button>
+  </header>
+  <p class="sub" data-es="Todo para aprender mapudungun, en un solo lugar. Instala cada app en tu teléfono o computador: no necesitas App Store ni Google Play." data-en="Everything for learning Mapudungun, in one place. Install each app on your phone or computer: no App Store or Google Play needed.">Todo para aprender mapudungun, en un solo lugar. Instala cada app en tu teléfono o computador: no necesitas App Store ni Google Play.</p>
+  <div class="note" id="inapp" data-es="Estás viendo esta página dentro de otra app (Facebook, Instagram…). Para instalar, ábrela en Safari (iPhone) o Chrome (Android): toca ⋯ y elige «Abrir en el navegador»." data-en="You are viewing this page inside another app (Facebook, Instagram…). To install, open it in Safari (iPhone) or Chrome (Android): tap ⋯ and choose “Open in browser”."></div>
+  <button class="hubinst" id="hubinst" data-es="Instalar esta página como app (un solo ícono para todas)" data-en="Install this page as an app (one icon for all of them)">Instalar esta página como app</button>
+  <div class="band"></div>
+  <div id="list"></div>
+  <footer>
+    <p data-es="Todas estas apps son gratis, sin anuncios y sin compras. Funcionan en iPhone, Android y computador; casi todas siguen funcionando sin conexión después de abrirlas una vez." data-en="All of these apps are free, with no ads and no purchases. They work on iPhone, Android and computers; almost all keep working offline once opened.">Todas estas apps son gratis, sin anuncios y sin compras.</p>
+    <p>© 2026 Brandon M. A. Rogers</p>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet"><div class="box">
+  <h3 id="shT"></h3>
+  <ol id="shL"></ol>
+  <div class="row"><button class="inst" id="shX"></button><a class="open" id="shGo" href="#"></a></div>
+</div></div>
+
+<script>
+const BASE='https://brogers36.github.io/';
+const APPS=[
+  {id:'kewun',name:'Kewün Newen',url:BASE+'Kewun-ni-Newen/',icon:BASE+'Kewun-ni-Newen/icon-192.png',
+   kind:{es:'Juego de rol',en:'Role-playing game'},
+   d:{es:'Despierta a los ngen y recorre el Wallmapu hablando mapudungun: un RPG con peleas de palabras, epew y cinco tierras.',en:'Wake the ngen and travel Wallmapu speaking Mapudungun: an RPG with word battles, epew and five lands.'},
+   tip:{es:'Se juega con el teléfono de lado.',en:'Play with your phone sideways.'},
+   apk:'https://github.com/brogers36/Kewun-ni-Newen/releases/download/android/KewunNiNewen.apk'},
+  {id:'mapudungukeain',name:'Mapudungukeaiñ Fill Püle',url:BASE+'Mapudungukeain/',icon:BASE+'Mapudungukeain/icon-192.png',
+   kind:{es:'Juego para aprender',en:'Learning game'},
+   d:{es:'Niveles desde Principiante hasta Kimche: lecturas, pronunciación, vestuario, lof, palin y epew.',en:'Levels from Beginner to Kimche: readings, pronunciation, clothing, the lof, palin and epew.'}},
+  {id:'nemulkawe',name:'Tañi Nemülkawe',url:BASE+'Mapudungukeain/diccionario/',icon:BASE+'Mapudungukeain/diccionario/icon-192.png',
+   kind:{es:'Diccionario',en:'Dictionary'},
+   d:{es:'Diccionario mapudungun, español e inglés, con juegos de vocabulario.',en:'Mapudungun, Spanish and English dictionary, with vocabulary games.'}},
+  {id:'verbos',name:'Verbos',url:BASE+'Mapudungukeain/verbos/',icon:BASE+'Mapudungukeain/verbos/icon-192.png',
+   kind:{es:'Constructor de verbos',en:'Verb builder'},
+   d:{es:'Arma y conjuga verbos del mapudungun, con la fuente de cada forma.',en:'Build and conjugate Mapudungun verbs, with the source of every form.'}},
+  {id:'rukamew',name:'Ruka mew',url:BASE+'Mapudungukeain/ruka/',icon:BASE+'Mapudungukeain/ruka/icon-192.png',
+   kind:{es:'En familia',en:'At home'},
+   d:{es:'Frases cortas en mapudungun para la vida diaria en familia.',en:'Short Mapudungun phrases for everyday family life.'}}];
+
+let LANG='es';try{LANG=localStorage.getItem('apps-lang')||(/^en/i.test(navigator.language)?'en':'es')}catch(e){}
+const T=(o)=>o[LANG]||o.es;
+const ua=navigator.userAgent;
+const IOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const AND=/Android/i.test(ua);
+const INAPP=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok/i.test(ua);
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const SHARE='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
+
+function steps(a){const r=steps0(a);return a.self?r.slice(1):r}
+function steps0(a){
+  if(IOS)return LANG==='en'?[
+    'Tap <b>Open '+a.name+'</b> below (in Safari).',
+    'Tap the Share button '+SHARE+' at the bottom of the screen (on iPad, at the top).',
+    'Scroll down and tap <b>Add to Home Screen</b>.',
+    'Tap <b>Add</b>. The app appears on your home screen with its own icon.']:[
+    'Toca <b>Abrir '+a.name+'</b> aquí abajo (en Safari).',
+    'Toca el botón Compartir '+SHARE+' abajo en la pantalla (en iPad, arriba).',
+    'Baja y toca <b>Añadir a pantalla de inicio</b>.',
+    'Toca <b>Añadir</b>. La app aparece en tu pantalla de inicio con su propio ícono.'];
+  if(AND)return LANG==='en'?[
+    'Tap <b>Open '+a.name+'</b> below (in Chrome).',
+    'Chrome offers <b>Install app</b> at the bottom of the screen. If it does not, tap <kbd>⋮</kbd> at the top right and choose <b>Install app</b> (or <b>Add to Home screen</b>).',
+    'Tap <b>Install</b>. The app appears with your other apps.']:[
+    'Toca <b>Abrir '+a.name+'</b> aquí abajo (en Chrome).',
+    'Chrome ofrece <b>Instalar app</b> abajo en la pantalla. Si no aparece, toca <kbd>⋮</kbd> arriba a la derecha y elige <b>Instalar app</b> (o <b>Agregar a la pantalla principal</b>).',
+    'Toca <b>Instalar</b>. La app queda junto a tus otras apps.'];
+  return LANG==='en'?[
+    'Click <b>Open '+a.name+'</b> below.',
+    'In Chrome or Edge, click the install icon at the right end of the address bar (a screen with an arrow), or open the browser menu and choose <b>Install</b>.',
+    'In Safari on a Mac, choose <b>File → Add to Dock</b>.']:[
+    'Haz clic en <b>Abrir '+a.name+'</b> aquí abajo.',
+    'En Chrome o Edge, haz clic en el ícono de instalar al final de la barra de direcciones (una pantalla con una flecha), o abre el menú del navegador y elige <b>Instalar</b>.',
+    'En Safari en un Mac, elige <b>Archivo → Añadir al Dock</b>.'];
+}
+function guide(a){
+  document.getElementById('shT').textContent=(LANG==='en'?'Install ':'Instalar ')+a.name;
+  document.getElementById('shL').innerHTML=steps(a).map(s=>'<li>'+s+'</li>').join('');
+  const go=document.getElementById('shGo');go.style.display=a.self?'none':'';go.href=a.url;go.textContent=(LANG==='en'?'Open ':'Abrir ')+a.name;
+  document.getElementById('shX').textContent=LANG==='en'?'Close':'Cerrar';
+  document.getElementById('sheet').classList.add('on');
+}
+document.getElementById('shX').onclick=()=>document.getElementById('sheet').classList.remove('on');
+document.getElementById('sheet').onclick=e=>{if(e.target.id==='sheet')e.currentTarget.classList.remove('on')};
+
+function render(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-es]').forEach(el=>el.textContent=el.dataset[LANG]||el.dataset.es);
+  document.getElementById('lang').textContent=LANG==='en'?'Español':'English';
+  const L=document.getElementById('list');L.innerHTML='';
+  for(const a of APPS){
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML='<img alt="" src="'+a.icon+'"><div><div class="kind">'+T(a.kind)+'</div><h2>'+a.name+'</h2><p>'+T(a.d)+'</p><div class="btns"></div>'+(a.tip?'<div class="tip">'+T(a.tip)+'</div>':'')+'</div>';
+    const b=c.querySelector('.btns');
+    const o=document.createElement('a');o.className='open';o.href=a.url;o.textContent=LANG==='en'?'Open':'Abrir';b.appendChild(o);
+    const i=document.createElement('button');i.className='inst';i.textContent=LANG==='en'?'How to install':'Cómo instalar';i.onclick=()=>guide(a);b.appendChild(i);
+    if(a.apk&&!IOS){const k=document.createElement('a');k.className='apk';k.href=a.apk;k.textContent=LANG==='en'?'Android download (APK)':'Descarga Android (APK)';b.appendChild(k);
+      const t=document.createElement('div');t.className='tip';t.textContent=LANG==='en'?'The APK is optional: Android asks once to allow installing from your browser.':'El APK es opcional: Android pide una vez permitir instalar desde tu navegador.';c.lastChild.appendChild(t)}
+    L.appendChild(c)}
+}
+document.getElementById('lang').onclick=()=>{LANG=LANG==='en'?'es':'en';try{localStorage.setItem('apps-lang',LANG)}catch(e){}render()};
+if(INAPP)document.getElementById('inapp').style.display='block';
+
+/* the hub itself: install button on Android and computers; a one-line hint on iPhone */
+let deferred=null;const hb=document.getElementById('hubinst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!STANDALONE)hb.style.display='block'});
+hb.onclick=async()=>{if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;hb.style.display='none'}
+  else guide({name:LANG==='en'?'Mapudungun apps':'Apps de mapudungun',url:location.href,self:1})};
+if(IOS&&!STANDALONE&&!INAPP){hb.style.display='block'}
+addEventListener('appinstalled',()=>{hb.style.display='none'});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
