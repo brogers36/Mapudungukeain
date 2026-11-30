@@ -8,7 +8,7 @@ Diccionario compañero, **Tañi Nemülkawe: Miawülkeafiel ñi Kewün Fill Püle
 
 Constructor de verbos (arma y conjuga verbos, con la fuente de cada forma): https://brogers36.github.io/Mapudungukeain/verbos/ (página: https://brogers36.github.io/Mapudungukeain/verbos/acerca/) · cómo se actualiza: `tools/verbos/README.md`.
 
-Todas las apps en un solo lugar, para instalarlas sin App Store ni Google Play (Kewün Newen, este juego, Tañi Nemülkawe, el constructor de verbos y Ruka mew): https://brogers36.github.io/Mapudungukeain/apps/
+Todas las apps en un solo lugar, para instalarlas sin App Store ni Google Play (Kewün Newen, este juego, Tañi Nemülkawe, el constructor de verbos y Ruka mew): https://brogers36.github.io/apps/
 
 Todo el juego está en un solo archivo, `index.html`. El progreso se guarda en el navegador de cada jugador.
 
