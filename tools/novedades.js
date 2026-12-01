@@ -8,6 +8,7 @@
      not seen appear in a small notice with "Entendido". A first-time player sees nothing (everything counts as seen).
    - If the app itself was replaced while open (a new service worker took over) and there is no new entry, the notice
      says the app was updated and offers to reload.
+   - While there is news not yet seen, the installed app's icon shows a small number (where the system supports app badges).
    - "Avisarme" asks once for permission to show system notifications. Where the browser supports background checks
      (Chrome and Edge on Android and desktop, installed app), the service worker then checks novedades.json about twice a
      day and shows a notification even when the app is closed. Elsewhere (iPhone, Firefox) the notice appears on the
@@ -106,6 +107,16 @@
     (document.body || document.documentElement).appendChild(box);
   }
 
+  /* app-icon badge (Badging API): a number on the installed app's icon while there is news not yet seen.
+     Chrome and Edge on Windows, macOS and ChromeOS; Safari on iPhone and iPad for apps on the home screen once notifications
+     are allowed; Android shows a dot when a notification is waiting. Elsewhere nothing happens. */
+  function badge(n) {
+    try {
+      if (n > 0 && navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {});
+      else if (!n && navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+    } catch (e) {}
+  }
+
   /* system notifications: permission on a click only, then background checks where supported */
   function askNotify() {
     if (!('Notification' in window)) return;
@@ -142,8 +153,9 @@
     })).then(function (gs) {
       busy = false;
       gs = gs.filter(Boolean);
-      if (!gs.length) return false;
-      show(gs, false, function () { gs.forEach(function (g) { g.st.seen = g.items[0].id; writeState(g.app, g.st); }); });
+      if (!gs.length) { badge(0); return false; }
+      badge(gs.reduce(function (n, g) { return n + g.items.length; }, 0));
+      show(gs, false, function () { badge(0); gs.forEach(function (g) { g.st.seen = g.items[0].id; writeState(g.app, g.st); }); });
       return true;
     }).catch(function () { busy = false; return false; });
   }

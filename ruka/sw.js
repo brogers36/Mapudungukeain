@@ -1,5 +1,5 @@
 /* Ruka mew: offline support. Network first so updates arrive as soon as there is a connection; served from the cache offline. */
-const CACHE = 'rukamew-202612012326';
+const CACHE = 'rukamew-202612012339';
 /* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
 self.NOV_FEEDS = [['ruka', 'Ruka mew', 'novedades.json', 'icon-192.png', './']];
 try { importScripts('../novedades_sw.js'); } catch (e) {}

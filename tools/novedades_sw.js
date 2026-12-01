@@ -25,7 +25,10 @@
               return self.registration.showNotification((en ? "What's new: " : 'Novedades: ') + f[1], {
                 body: body, tag: 'nov-' + f[0], icon: new URL(f[3] || 'icon-192.png', self.registration.scope).href,
                 data: { url: f[4] ? new URL(f[4], self.registration.scope).href : self.registration.scope }
-              }).then(function () { return c.put(key(f[0]), new Response(JSON.stringify(st))); });
+              }).then(function () {
+                try { if (self.navigator && self.navigator.setAppBadge) self.navigator.setAppBadge(fresh.length).catch(function () {}); } catch (e) {}   /* number on the app icon */
+                return c.put(key(f[0]), new Response(JSON.stringify(st)));
+              });
             });
           }).catch(function () {});
         });
