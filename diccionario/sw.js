@@ -1,6 +1,9 @@
 /* Tañi Nemülkawe: offline support. The page and data are fetched from the network first, so updates arrive as soon as
    there is a connection, and served from the cache when offline. The parser engine (motor.js) is cached too and revalidated on each load. */
-const CACHE = 'nemulkawe-202612011430';
+const CACHE = 'nemulkawe-202612012325';
+/* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
+self.NOV_FEEDS = [['diccionario', 'Tañi Nemülkawe', 'novedades.json', 'icon-192.png', './']];
+try { importScripts('../novedades_sw.js'); } catch (e) {}
 /* Everything the dictionary needs is stored at install, so it works fully offline from the first visit: the word
    analyser (worker.js, stub.js, motor.js) and the data loaded later on demand (datos_es.js for Spanish search,
    ejemplos.js for examples) included. Before, motor.js was only cached when fetched, and the analyser could miss it offline. */
@@ -16,6 +19,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (/\/novedades\.json$/.test(new URL(req.url).pathname)) return;   /* always from the network: novedades.js compares it with what the player has seen */
   const url = new URL(req.url);
   const scope = new URL(self.registration.scope);
   const inScope = url.origin === location.origin && url.pathname.startsWith(scope.pathname);

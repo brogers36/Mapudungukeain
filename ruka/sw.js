@@ -1,5 +1,8 @@
 /* Ruka mew: offline support. Network first so updates arrive as soon as there is a connection; served from the cache offline. */
-const CACHE = 'rukamew-202611181711';
+const CACHE = 'rukamew-202612012326';
+/* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
+self.NOV_FEEDS = [['ruka', 'Ruka mew', 'novedades.json', 'icon-192.png', './']];
+try { importScripts('../novedades_sw.js'); } catch (e) {}
 const CORE = ['./', './index.html', './datos.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -7,6 +10,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
+  if (/\/novedades\.json$/.test(new URL(req.url).pathname)) return;   /* always from the network: novedades.js compares it with what the player has seen */
   const url = new URL(req.url), scope = new URL(self.registration.scope);
   if (url.origin !== location.origin || !url.pathname.startsWith(scope.pathname)) return;
   if (req.mode === 'navigate') {

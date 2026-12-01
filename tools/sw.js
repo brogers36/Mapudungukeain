@@ -3,6 +3,9 @@
    and served from the cache when offline. Icons and Google Fonts are served from the cache.
    Only caches named mapudungukeain-* are managed here; the dictionary keeps its own (nemulkawe-*). */
 const CACHE = 'mapudungukeain-v202611280135__VERSION__';
+/* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
+self.NOV_FEEDS = [['juego', 'Mapudungukeaiñ Fill Püle', 'novedades.json', 'icon-192.png', './']];
+try { importScripts('novedades_sw.js'); } catch (e) {}
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './trawun/', './trawun/figura.js'];   /* Trawün opens offline too, showing the last messages and posts it saw */
 self.addEventListener('install', e => {
@@ -14,6 +17,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (/\/novedades\.json$/.test(new URL(req.url).pathname)) return;   /* always from the network: novedades.js compares it with what the player has seen */
   const url = new URL(req.url);
   /* the dictionary (diccionario/), the verb builder (verbos/), Ruka mew (ruka/), the apps hub (apps/) and the about page (acerca/) are separate pages: never cache them as the game page,
      and leave the dictionary's files to its own service worker */

@@ -1,0 +1,9 @@
+{
+ "items": [
+  {
+   "id": "2026-12-01T23:25:44",
+   "es": "El analizador reconoce mejor las palabras con -le, las palabras con tilde y muestra la raíz tal como está escrita.",
+   "en": "The analyser now handles -le forms and accented words better, and shows the root as the word spells it."
+  }
+ ]
+}

@@ -18,6 +18,18 @@ El sitio funciona como app instalable (PWA): en Android, Chrome ofrece «Instala
 
 `tools/make_site.py` arma `index.html`, el manifiesto, los íconos y `sw.js` a partir del archivo del juego.
 
+## Novedades (avisos de actualización)
+
+Cada app avisa a los jugadores cuando se actualiza: `novedades.js` lee el `novedades.json` de la app al abrirla y muestra las entradas que el jugador todavía no ha visto; si la app se reemplazó mientras estaba abierta y no hay entrada nueva, ofrece recargar. Con «🔔 Avisarme», en Chrome y Edge con la app instalada, `novedades_sw.js` revisa el archivo unas dos veces al día y muestra una notificación aunque la app esté cerrada (en iPhone y Firefox el aviso aparece al abrirla). Sin servidor y sin cuentas.
+
+**Con cada actualización que los jugadores deban conocer, agrega una entrada y súbela junto con el cambio:**
+
+```
+python3 tools/novedad.py juego|diccionario|verbos|ruka "Texto breve en español." "Short text in English."
+```
+
+Una frase para jugadores (qué pueden hacer o ver ahora), no cómo se hizo. `tools/novedades.js` y `tools/novedades_sw.js` son copias para `make_site.py`; el mismo archivo está en Kewün Newen (`www/`) y en el centro de apps (brogers36/apps), que reúne los avisos de las cinco apps.
+
 ## Derechos
 
 El analizador morfológico que usa el diccionario (`diccionario/motor.js`) es © 2026 Brandon M. A. Rogers, todos los derechos

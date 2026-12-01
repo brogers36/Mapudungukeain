@@ -12,7 +12,8 @@ head = '''<meta name="theme-color" content="#14122a">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mapudungun">
 '''
-tail = '''<button id="pwaInstall" hidden style="position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;background:#c8322f;color:#f3efe6;border:0;border-radius:999px;padding:12px 18px;font:700 1rem 'Atkinson Hyperlegible',system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer">Instalar la app</button>
+tail = '''<script src="novedades.js" data-app="juego" data-name="Mapudungukeaiñ Fill Püle" data-feed="novedades.json" data-lang-key="mpk_lang" defer></script>
+<button id="pwaInstall" hidden style="position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;background:#c8322f;color:#f3efe6;border:0;border-radius:999px;padding:12px 18px;font:700 1rem 'Atkinson Hyperlegible',system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer">Instalar la app</button>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(()=>{});
   /* also install the dictionary's offline copy, so the dictionary opens without internet even if it was never opened
@@ -51,7 +52,7 @@ s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + head, 1).re
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'index.html'), 'w').write(s)
 here = os.path.dirname(os.path.abspath(__file__))
-for f in ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']:
+for f in ['novedades.js', 'novedades_sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']:
     shutil.copy(os.path.join(here, f), out)
 open(os.path.join(out, 'sw.js'), 'w').write(open(os.path.join(here, 'sw.js')).read().replace('__VERSION__', time.strftime('%Y%m%d%H%M%S')))
 print('built', out)
