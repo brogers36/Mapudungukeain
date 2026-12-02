@@ -17,7 +17,8 @@
     var r=P.apply(this,arguments);
     try{
       if(r && !r.words && r.m && r.m.length>1 && String(r.root||'').toLowerCase()==='tu' && r.m[0].f==='w' && r.m[0].slot===31)
-        return Object.assign({},r,{root:'tuw',m:r.m.slice(1),dataRule:'tuw- root (build186b ruling)'});
+        { var o=Object.assign({},r,{root:'tuw',m:r.m.slice(1),dataRule:'tuw- root (build186b ruling)'}), sg=['tuw'].concat(o.m.map(function(z){return z.f;})).join('-').replace(/[()]/g,'');
+          if(o.alts) o.alts=o.alts.filter(function(a){ return !(a && String(a.seg).replace(/[()]/g,'')===sg); }); return o; }
     }catch(e){}
     return r;
   };
