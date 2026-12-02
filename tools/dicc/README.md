@@ -44,6 +44,11 @@ desde build 186b o posterior, borrar la capa y sus dos líneas en `worker.js` y 
 `order:2A-before-NRLD`), *fürene-mo-a-n*, y la lectura 2A ofrecida como alternativa en -mu-a-n de 1sg (analizador builds
 187-189). Al reconstruir `motor.js` desde build 189 o posterior, borrarla igual que la anterior.
 
+`diccionario/motor_kutran.js` (2026-12-02) es otra capa, cargada después de `motor_2a.js`: *kutran-(n)ge-* con el
+-nge- verbalizador (posición 36), las raíces compuestas enteras *piwkeye-*, *kutranpiwkeye-* y *kutranyepiwke-* (con *che*
+incorporado dentro de la raíz) y *kutran-yem* como sustantivo + -yem (analizador build 190a). Al reconstruir `motor.js`
+desde build 190a o posterior, borrarla igual que las anteriores.
+
 ## Ejemplos
 
 `build_examples.js` toma del corpus AVENUE hasta tres oraciones por raíz (solo mapudungun, sin cambio de código al

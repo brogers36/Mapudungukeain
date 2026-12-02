@@ -8,6 +8,8 @@ try { importScripts('motor_dictamenes.js'); } catch (e) {}
 try { importScripts('motor_cond.js'); } catch (e) {}
 /* 2nd-person agent -mu/-mo (pe-mu-yu, ferene-mo-a-iñ, parser builds 187-189): a layer over the engine */
 try { importScripts('motor_2a.js'); } catch (e) {}
+/* the kutran / piwke family (kutran-(n)ge-, piwkeye-, kutranyepiwke-, parser build 190a): a layer over the engine */
+try { importScripts('motor_kutran.js'); } catch (e) {}
 const SYS = {uni: 'unificado', azu: 'azumchefe', rag: 'ragileo'};
 onmessage = ev => {
   const {id, word, sys, prev} = ev.data; let r = null;
