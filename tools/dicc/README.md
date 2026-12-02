@@ -39,6 +39,11 @@ esté en el analizador.
 «proceder de» (no *tu-w-ün*), *pital* «hospital» y *femechi* / *vemechi* como una sola palabra. Al reconstruir `motor.js`
 desde build 186b o posterior, borrar la capa y sus dos líneas en `worker.js` y `sw_template.js`.
 
+`diccionario/motor_2a.js` (2026-12-02) es otra capa, cargada después de `motor_cond.js`: el agente de 2.a persona
+-mu/-mo (posición 6) ante -yu/-iñ, con o sin el futuro -a- (*pe-mu-yu*, *ferene-mo-a-iñ*, posiciones 6, 9, 2, marcado
+`order:2A-before-NRLD`), *fürene-mo-a-n*, y la lectura 2A ofrecida como alternativa en -mu-a-n de 1sg (analizador builds
+187-189). Al reconstruir `motor.js` desde build 189 o posterior, borrarla igual que la anterior.
+
 ## Ejemplos
 
 `build_examples.js` toma del corpus AVENUE hasta tres oraciones por raíz (solo mapudungun, sin cambio de código al
