@@ -1,7 +1,7 @@
 /* Constructor de verbos: offline support. The page, the interface (app.js, app.css), the rules (reglas.js), the roots (raices.js) and the data (datos.js) are fetched from the
    network first and revalidated, so an edit pushed to GitHub arrives as soon as there is a connection, and are served
    from the cache when offline. Only caches named verbos-* are managed here; the game and the dictionary keep their own. */
-const CACHE = 'verbos-v6';
+const CACHE = 'verbos-v7';
 /* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
 self.NOV_FEEDS = [['verbos', 'Constructor de verbos', 'novedades.json', 'icon-192.png', './']];
 try { importScripts('../novedades_sw.js'); } catch (e) {}

@@ -2,7 +2,7 @@
    The game page is fetched from the network first, so updates arrive as soon as there is a connection,
    and served from the cache when offline. Icons and Google Fonts are served from the cache.
    Only caches named mapudungukeain-* are managed here; the dictionary keeps its own (nemulkawe-*). */
-const CACHE = 'mapudungukeain-v202612012339';
+const CACHE = 'mapudungukeain-v202612020009';
 /* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
 self.NOV_FEEDS = [['juego', 'Mapudungukeaiñ Fill Püle', 'novedades.json', 'icon-192.png', './']];
 try { importScripts('novedades_sw.js'); } catch (e) {}

@@ -12,7 +12,7 @@
       return FEEDS.reduce(function (p, f) {
         return p.then(function () {
           var url = new URL(f[2], self.registration.scope).href;
-          return fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          return fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'n=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
             var items = ((j && j.items) || []).filter(function (i) { return i && i.id; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; });
             if (!items.length) return;
             return c.match(key(f[0])).then(function (r) { return r ? r.json() : {}; }).then(function (st) {

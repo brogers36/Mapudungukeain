@@ -31,6 +31,15 @@
   var LKEY = D.langKey || 'mpk_lang';
   var RELOAD = D.reload !== '0';
   var STATE = 'nov-state';
+  /* notices began on 2026-12-01: a player who used the apps before then and opens one for the first time since sees what came
+     after that date; a brand-new visitor starts with everything counted as seen */
+  var SINCE = '2026-12-01T23:30:00';
+  function returning() {
+    try { for (var i = 0; i < localStorage.length; i++) if (/^(mpk_|kw_|apps-lang|nemulkawe|verbos|ruka)/.test(localStorage.key(i) || '')) return true; } catch (e) {}
+    return false;
+  }
+  /* GitHub Pages lets its servers reuse a copy for up to ten minutes: a unique query string makes them fetch the new one */
+  function bust(u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 'n=' + Date.now(); }
 
   function lang() {
     try { var v = (localStorage.getItem(LKEY) || '').replace(/"/g, ''); if (/^en/.test(v)) return 'en'; if (/^es/.test(v)) return 'es'; } catch (e) {}
@@ -137,15 +146,18 @@
   var lastCheck = 0, busy = false;
   function sorted(j) { return ((j && j.items) || []).filter(function (i) { return i && i.id; }).sort(function (a, b) { return a.id < b.id ? 1 : a.id > b.id ? -1 : 0; }); }
   function check(force) {
-    if (busy || (!force && Date.now() - lastCheck < 30 * 60 * 1000) || navigator.onLine === false || box) return Promise.resolve(false);
+    if (busy || (!force && Date.now() - lastCheck < 5 * 60 * 1000) || navigator.onLine === false || box) return Promise.resolve(false);
     busy = true; lastCheck = Date.now();
     return Promise.all(FEEDS.map(function (f) {
-      return fetch(f[2], { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      return fetch(bust(f[2]), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
         .then(function (j) {
           var items = sorted(j);
           if (!items.length) return null;
           return readState(f[0]).then(function (st) {
-            if (!st.seen) { st.seen = items[0].id; return writeState(f[0], st).then(function () { return null; }); }
+            if (!st.seen) {
+              st.seen = returning() ? SINCE : items[0].id;
+              if (st.seen === items[0].id || !items.some(function (i) { return i.id > st.seen; })) return writeState(f[0], st).then(function () { return null; });
+            }
             var fresh = items.filter(function (i) { return i.id > st.seen; });
             return fresh.length ? { app: f[0], name: f[1], items: fresh, st: st } : null;
           });
