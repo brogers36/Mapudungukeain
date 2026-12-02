@@ -1267,6 +1267,53 @@ function genInv(n){
   return shuffle(pool).slice(0,n);
 }
 
+// ===== Avanzado lesson on -lu: "the one who…" and "when / on…" (Smeets: subject nominalizer, slot 4) =====
+// Every form is attested in AVENUE (M-line counts in the comments); glosses follow the AVENUE Spanish tier.
+Object.assign(GRAM,{
+ lu:{G:{
+   "nielu":["el que tiene / cuando tiene","the one who has / when (she/he) has"],                         // 690
+   "mülelu":["el que está (ahí) / estando","the one who is (there) / being there"],                      // 614
+   "kimlu":["el que sabe","the one who knows"],                                                          // 260
+   "kimnolu":["el que no sabe / por no saber","the one who doesn't know / not knowing"],                 // 183
+   "akulu":["cuando llegó / al llegar","when she/he arrived / on arriving"],                             // 97
+   "tripalu":["al salir / el que salió","on going out / the one who went out"],                          // 96
+   "kutranlu":["cuando se enfermó / el enfermo","when she/he fell ill / the sick one"],                 // 90
+   "nienolu":["el que no tiene","the one who has none"],                                                 // 71
+   "rupalu":["que pasó / al pasar (tripantu rupalu «el año que pasó»)","that passed / on passing (tripantu rupalu 'the year that passed')"], // 65
+   "amulu":["cuando fue / el que fue","when she/he went / the one who went"],                            // 62
+   "mülekelu":["lo que suele haber / el que vive (ahí)","what there usually is / the one who lives (there)"], // 60
+   "kimngelu":["lo que se sabe / cuando se supo","what is known / when it was found out"],              // 26
+   "elungelu":["al que le dieron / cuando le dieron","the one who was given / when she/he was given"],   // 18
+   "mülefulu":["lo que había (antes)","what there used to be"],                                         // 18
+   "machingelu":["la que es machi","the one who is a machi"],                                            // 17
+   "mongelu":["el que vive, los vivos","the one who lives, the living"],                                 // 17
+   "niey":["tiene / tenía","she/he has / had"],                                                          // 437
+   "nielay":["no tiene / no tenía","she/he doesn't / didn't have"],                                      // 360
+   "niele":["si tiene / cuando tenga","if / when she/he has"],                                           // 64
+   "müley":["hay; está (ahí)","there is; she/he is (there)"],                                            // 1985
+   "mülele":["si está / cuando esté","if / when she/he is (there)"],                                     // 102
+   "mülefuy":["estaba (y ya no está)","she/he was there (and no longer is)"],                           // 517
+   "kimi":["sabe / sabía","she/he knows / knew"],                                                        // 387
+   "kimlay":["no sabe / no sabía","she/he doesn't / didn't know"],                                       // 624
+   "kimngey":["se sabe","it is known"],                                                                  // 14
+   "akuy":["llega / llegó","she/he arrives / arrived"],                                                  // 323
+   "akulay":["no llega / no llegó","she/he doesn't / didn't arrive"],                                    // 51
+   "tripay":["sale / salió","she/he goes / went out"],                                                   // 567
+   "kutrani":["está / estaba enfermo","she/he is / was sick"],                                           // 408
+   "rupay":["pasa / pasó","it passes / passed"],                                                         // 412
+   "amuy":["va / fue","she/he goes / went"],                                                             // 531
+   "mülekey":["suele haber; suele estar","there usually is; she/he is usually there"],                   // 193
+   "elungey":["le dieron, se le da","she/he was given, is given"],                                       // 80
+   "machingey":["es machi","she is a machi"],                                                            // 9
+   "mongey":["vive, está vivo","she/he lives, is alive"]},                                               // 238
+  L:[["nielu",["niey","niele","nielay"]],["mülelu",["müley","mülele","mülefulu"]],["kimlu",["kimi","kimnolu","kimngelu"]],
+     ["kimnolu",["kimlay","kimlu","nienolu"]],["akulu",["akuy","akulay","amulu"]],["tripalu",["tripay","rupalu","akulu"]],
+     ["kutranlu",["kutrani","mongelu","kimnolu"]],["nienolu",["nielay","nielu","kimnolu"]],["rupalu",["rupay","tripalu","mülefulu"]],
+     ["amulu",["amuy","akulu","tripalu"]],["mülekelu",["mülekey","mülelu","mülefulu"]],["kimngelu",["kimngey","kimlu","elungelu"]],
+     ["elungelu",["elungey","kimngelu","nielu"]],["mülefulu",["mülefuy","mülekelu","mülelu"]],["machingelu",["machingey","mongelu","kimlu"]],
+     ["mongelu",["mongey","machingelu","mülelu"]]]}
+});
+
 // ===== Two Kimche lessons on the unreal condition: -fu-l- (fule) and -lle-fu-l- (llefule) =====
 // Every form is attested in AVENUE (counts from avtypes.json in the comments); none is built by rule.
 Object.assign(GRAM,{
@@ -2069,6 +2116,10 @@ const STAGES = [
     examples:()=>[0,1,2].map(p=>aspForm(ASP_VERBS[2],"le",p)).concat([0,1,2].map(p=>aspForm(ASP_VERBS[1],"le",p))),
     rule:{es:"<b>-le-</b> presenta la acción en curso o como un estado: <b>dungu-le-n</b> “estoy hablando”. Solo, <b>-le-</b> es presente; para el pasado se agrega <b>-fu-</b>: <b>dungu-le-fu-n</b> “estaba hablando”. Compara con <b>-ke-</b>: <b>dungu-ke-n</b> “suelo / solía hablar”.",
           en:"<b>-le-</b> presents the action as ongoing or as a state: <b>dungu-le-n</b> “I am speaking”. On its own <b>-le-</b> is present; for the past add <b>-fu-</b>: <b>dungu-le-fu-n</b> “I was speaking”. Compare <b>-ke-</b>: <b>dungu-ke-n</b> “I usually speak / used to speak”."}},
+  { id:"lu", mt:"-lu: kimlu, akulu", es:"El que…, cuando…: -lu", en:"The one who…, when…: -lu", kind:"verb",
+    gen:()=>genGram("lu",8), examples:()=>gramExamples("lu").filter(x=>/lu$/.test(x.m)).slice(0,8),
+    rule:{es:"<b>-lu</b> convierte el verbo en una palabra que nombra a quien hace la acción: <b>kim-lu</b> “el que sabe”, <b>nie-lu</b> “el que tiene”, <b>machi-nge-lu</b> “la que es machi”. Va al final, donde iría la persona (<b>kim-i</b> “sabe”, <b>kim-lu</b> “el que sabe”). En AVENUE también dice cuándo o por qué pasa algo: <b>winka aku-lu faw</b> “cuando los winka llegaron acá”, <b>kutran-lu iñche</b> “cuando me enfermé”, <b>kim-no-lu</b> “por no saber”. La negación es <b>-no-</b>, no <b>-la-</b>: <b>kim-no-lu</b> “el que no sabe”, <b>nie-no-lu</b> “el que no tiene”. Con <b>-nge-</b> nombra a quien recibe la acción: <b>elu-nge-lu</b> “al que le dieron”, <b>kim-nge-lu</b> “lo que se sabe”. Puede llevar <b>-ke-</b> y <b>-fu-</b>: <b>müle-ke-lu</b> “lo que suele haber”, <b>müle-fu-lu</b> “lo que había”.",
+          en:"<b>-lu</b> turns the verb into a word naming whoever does the action: <b>kim-lu</b> “the one who knows”, <b>nie-lu</b> “the one who has”, <b>machi-nge-lu</b> “the one who is a machi”. It goes at the end, where the person ending would go (<b>kim-i</b> “she/he knows”, <b>kim-lu</b> “the one who knows”). In AVENUE it also says when or why something happens: <b>winka aku-lu faw</b> “when the winka arrived here”, <b>kutran-lu iñche</b> “when I fell ill”, <b>kim-no-lu</b> “not knowing”. Its negation is <b>-no-</b>, not <b>-la-</b>: <b>kim-no-lu</b> “the one who doesn't know”, <b>nie-no-lu</b> “the one who has none”. With <b>-nge-</b> it names the one the action is done to: <b>elu-nge-lu</b> “the one who was given (something)”, <b>kim-nge-lu</b> “what is known”. It can take <b>-ke-</b> and <b>-fu-</b>: <b>müle-ke-lu</b> “what there usually is”, <b>müle-fu-lu</b> “what there used to be”."}},
   { id:"imp", mt:"-nge, -chi, -pe", es:"Imperativo", en:"Commands", kind:"verb",
     gen:()=>genImp(8),
     examples:()=>[0,1,2].map(k=>impForm(IMP_VERBS[0],k)).concat([0,1,2].map(k=>impForm(IMP_VERBS[1],k))),
