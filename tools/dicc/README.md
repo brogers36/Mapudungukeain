@@ -34,6 +34,11 @@ analizador, incluidos «presente o pasado» para las formas sin marca de tiempo 
 murió» (2026-11-09). `motor_patches.js` y `motor_edits.json` quedan vacíos; úsalos solo para un dictamen que todavía no
 esté en el analizador.
 
+`diccionario/motor_dictamenes.js` (2026-12-01) es una capa sobre `motor.js`, cargada por `worker.js` antes de
+`motor_cond.js`, con los dictámenes del analizador build 186b que `motor.js` (build 185) todavía no trae: *tuw-ün*
+«proceder de» (no *tu-w-ün*), *pital* «hospital» y *femechi* / *vemechi* como una sola palabra. Al reconstruir `motor.js`
+desde build 186b o posterior, borrar la capa y sus dos líneas en `worker.js` y `sw_template.js`.
+
 ## Ejemplos
 
 `build_examples.js` toma del corpus AVENUE hasta tres oraciones por raíz (solo mapudungun, sin cambio de código al
