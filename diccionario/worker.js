@@ -2,14 +2,8 @@
    prev is the word before it in a phrase (tañi tremoleken: after a possessive the -n form is the nominaliser);
    message out: {id, r:{root, morphs, gl, wclass, mean, who}} or r:null. */
 importScripts('stub.js', 'motor.js');
-/* analyst rulings not yet rebuilt into motor.js (tuw-ün, pital 'hospital', femechi as one word): a layer over the engine */
-try { importScripts('motor_dictamenes.js'); } catch (e) {}
 /* conditional transitive endings (pe-e-l-i, pe-mu-l-i, pe-e-l-i-mew ...): a layer over the engine; the analyser still works without it */
 try { importScripts('motor_cond.js'); } catch (e) {}
-/* 2nd-person agent -mu/-mo (pe-mu-yu, ferene-mo-a-iñ, parser builds 187-189): a layer over the engine */
-try { importScripts('motor_2a.js'); } catch (e) {}
-/* the kutran / piwke family (kutran-(n)ge-, piwkeye-, kutranyepiwke-, parser build 190a): a layer over the engine */
-try { importScripts('motor_kutran.js'); } catch (e) {}
 const SYS = {uni: 'unificado', azu: 'azumchefe', rag: 'ragileo'};
 onmessage = ev => {
   const {id, word, sys, prev} = ev.data; let r = null;
