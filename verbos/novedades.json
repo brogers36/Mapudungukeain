@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "id": "2026-12-03T22:24:25",
+   "es": "Al elegir -pa- o -pu- con verbos como kim-, müle-, fente- o ina-, el constructor dice qué significa esa combinación según ejemplos de AVENUE codificados a mano.",
+   "en": "When you pick -pa- or -pu- with verbs such as kim-, müle-, fente- or ina-, the builder says what that combination means, from hand-coded AVENUE examples."
+  },
+  {
    "id": "2026-12-01T23:25:44",
    "es": "El constructor tiene ahora las raíces de Augusta (1916) y del diccionario.",
    "en": "The builder now includes the roots from Augusta (1916) and the dictionary."
