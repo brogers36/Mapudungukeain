@@ -41,6 +41,9 @@ persona -mu/-mo, builds 187-189) y `motor_kutran.js` (*kutran-(n)ge-*, *piwkeye-
 *kutran-yem*). Las tres capas se borraron. Comprobado en los 95.661 tipos de AVENUE: el nuevo `motor.js` con `motor_cond.js`
 da exactamente los mismos análisis (raíz, morfos, posiciones, glosas, alternativas) que la pila anterior de cinco archivos.
 `motor_cond.js` (terminaciones transitivas del condicional) sigue siendo una capa aparte, cargada después de `motor.js`.
+`motor_am.js` (2026-12-03) es otra capa, cargada después de `motor_cond.js`: glosa -pu- (posición 17) como LOC y trae los
+dictámenes de la build 191 del analizador (estudio del movimiento asociado y muestra de Coña 1930) como análisis ya calculados
+para las 541 formas que cambian. Hay que incorporarla a `motor.js` en la próxima reconstrucción.
 
 ## Ejemplos
 

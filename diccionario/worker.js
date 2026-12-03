@@ -4,6 +4,8 @@
 importScripts('stub.js', 'motor.js');
 /* conditional transitive endings (pe-e-l-i, pe-mu-l-i, pe-e-l-i-mew ...): a layer over the engine; the analyser still works without it */
 try { importScripts('motor_cond.js'); } catch (e) {}
+/* analyst rulings of parser build 191 (associated-motion study, Coña 1930 sample) and -pu- glossed LOC: a layer over the engine */
+try { importScripts('motor_am.js'); } catch (e) {}
 const SYS = {uni: 'unificado', azu: 'azumchefe', rag: 'ragileo'};
 onmessage = ev => {
   const {id, word, sys, prev} = ev.data; let r = null;
