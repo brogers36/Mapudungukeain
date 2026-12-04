@@ -200,7 +200,10 @@ const Img = (()=>{ let dbp=null; const open=()=>dbp||(dbp=new Promise((res,rej)=
 const Remote = {
   mode:"remote",
   async _f(path,opt){ const r=await fetch(TRAWUN_API.replace(/\/$/,"")+path,Object.assign({headers:{"Content-Type":"application/json"}},opt||{}));
-    let b=null; try{ b=await r.json(); }catch(e){} if(!r.ok) throw Object.assign(new Error((b&&b.error)||("HTTP "+r.status)),{status:r.status,body:b}); return b; },
+    let b=null; try{ b=await r.json(); }catch(e){}
+    /* the server doesn't know this phone's key (the service was set up again, or the nickname was removed): forget it and ask for a nickname again */
+    if(r.status===401 && b && b.error==="unknown" && !/^\/admin/.test(path)){ Me.clear(); REJOIN=true; setTimeout(render,0); }
+    if(!r.ok) throw Object.assign(new Error((b&&b.error)||("HTTP "+r.status)),{status:r.status,body:b}); return b; },
   _adm(){ return {"Content-Type":"application/json","X-Admin":sessionStorage.getItem("trawun_admin")||""}; },
   join(nick){ return this._f("/join",{method:"POST",body:JSON.stringify({nick})}); },
   /* the last lists seen are kept on the phone, so Trawün still shows them without internet */
@@ -222,6 +225,7 @@ const Remote = {
   notifyTest(){ return this._f("/admin/notify-test",{method:"POST",headers:this._adm(),body:"{}"}); },
   async adminImg(id){ const r=await fetch(TRAWUN_API.replace(/\/$/,"")+"/admin/img/"+id,{headers:this._adm()}); return r.ok?URL.createObjectURL(await r.blob()):null; }
 };
+let REJOIN=false;   /* set when the server no longer knew this phone's nickname */
 const Store = TRAWUN_API ? Remote : Local;
 const EDIT_WINDOW = 24*3600000;   /* own messages can be edited for 24 hours after sending (the server checks too) */
 function blobToB64(b){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]); r.onerror=rej; r.readAsDataURL(b); }); }
@@ -288,6 +292,7 @@ function rulesHTML(){ return `<ul style="margin:0;padding-left:20px;display:flex
 function joinHTML(){ return `<section class="panel">
     <h2>${L("Entra al trawün","Join the trawün")}</h2>
     <p>${L("Trawün es una reunión. Elige un apodo para conversar y compartir.","A trawün is a gathering. Choose a nickname to chat and share.")}</p>
+    ${REJOIN?`<p class="note warn">${L("Trawün se renovó y ya no reconoce tu apodo en este teléfono. Elige tu apodo otra vez (puede ser el mismo) para seguir enviando mensajes.","Trawün was renewed and no longer recognises your nickname on this phone. Choose your nickname again (it can be the same one) to keep sending messages.")}</p>`:""}
     <label for="nick">${L("Tu apodo","Your nickname")}</label>
     <input type="text" id="nick" maxlength="20" autocomplete="off" placeholder="${L("por ejemplo: Pewen22","for example: Pewen22")}">
     <h3>${L("Normas","Rules")}</h3>${rulesHTML()}
@@ -300,7 +305,7 @@ function bindJoin(){
   n.oninput=ok; a.onchange=ok;
   b.onclick=async()=>{ const nick=n.value.trim(); const pp=privacyProblem(nick); if(pp){ m.textContent=pp; return; }
     b.disabled=true; m.textContent=L("Entrando…","Joining…");
-    try{ const me=await Store.join(nick); Me.set(me); render(); }
+    try{ const me=await Store.join(nick); REJOIN=false; Me.set(me); render(); }
     catch(e){ m.textContent=e.status===409?L("Ese apodo ya está en uso.","That nickname is taken."):!e.status?L("Para entrar la primera vez hace falta internet.","Joining the first time needs internet."):L("No se pudo entrar. Intenta de nuevo.","Couldn't join. Try again."); b.disabled=false; } };
 }
 
@@ -382,7 +387,7 @@ function chatPane(me){
   s.onclick=async()=>{ const v=t.value.trim(); if(!v) return; const pp=privacyProblem(v); if(pp){ cm.textContent=pp; return; }
     s.disabled=true; cm.textContent="";
     try{ await Store.send(me,ch,v); t.value=""; await loadMsgs(me,true); }
-    catch(e){ cm.textContent=!e.status?L("Sin conexión: el mensaje no se envió. Inténtalo cuando tengas internet.","Offline: the message wasn't sent. Try again when you have internet."):e.status===429?L("Más despacio: espera unos segundos.","Slow down: wait a few seconds."):(e.body&&e.body.error==="blocked")?L("Tu apodo está bloqueado.","Your nickname is blocked."):L("No se pudo enviar.","Couldn't send."); }
+    catch(e){ cm.textContent=!e.status?L("Sin conexión: el mensaje no se envió. Inténtalo cuando tengas internet.","Offline: the message wasn't sent. Try again when you have internet."):e.status===429?L("Más despacio: espera unos segundos.","Slow down: wait a few seconds."):(e.body&&e.body.error==="blocked")?L("Tu apodo está bloqueado.","Your nickname is blocked."):L("No se pudo enviar","Couldn't send")+" ("+e.message+")."; }
     s.disabled=false; t.focus(); };
   $("#msgs").onclick=e=>{ const w=e.target.closest(".w"); if(w){ window.open(dictLink(w.dataset.w),"_blank","noopener"); return; }
     const r=e.target.closest("[data-rep]"); if(r) report(me,"msg",r.dataset.rep);
