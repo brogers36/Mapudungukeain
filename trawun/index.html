@@ -199,7 +199,12 @@ const Img = (()=>{ let dbp=null; const open=()=>dbp||(dbp=new Promise((res,rej)=
 /* ---------- store: shared (Cloudflare Worker, see tools/trawun/README.md) ---------- */
 const Remote = {
   mode:"remote",
-  async _f(path,opt){ const r=await fetch(TRAWUN_API.replace(/\/$/,"")+path,Object.assign({headers:{"Content-Type":"application/json"}},opt||{}));
+  async _f(path,opt){
+    /* give up after 20 s, so a request that never gets an answer ends in a message instead of a button that does nothing */
+    const ac=window.AbortController?new AbortController():null, tm=ac?setTimeout(()=>ac.abort(),20000):0;
+    let r; try{ r=await fetch(TRAWUN_API.replace(/\/$/,"")+path,Object.assign({headers:{"Content-Type":"application/json"}},opt||{},ac?{signal:ac.signal}:{})); }
+    catch(e){ throw Object.assign(new Error(e&&e.name==="AbortError"?"timeout":"network"),{status:0,net:true}); }
+    finally{ clearTimeout(tm); }
     let b=null; try{ b=await r.json(); }catch(e){}
     /* the server doesn't know this phone's key (the service was set up again, or the nickname was removed): forget it and ask for a nickname again */
     if(r.status===401 && b && b.error==="unknown" && !/^\/admin/.test(path)){ Me.clear(); REJOIN=true; setTimeout(render,0); }
@@ -385,9 +390,10 @@ function chatPane(me){
   const t=$("#txt"), s=$("#send"), cm=$("#cmsg");
   t.onkeydown=e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); s.click(); } };
   s.onclick=async()=>{ const v=t.value.trim(); if(!v) return; const pp=privacyProblem(v); if(pp){ cm.textContent=pp; return; }
-    s.disabled=true; cm.textContent="";
-    try{ await Store.send(me,ch,v); t.value=""; await loadMsgs(me,true); }
-    catch(e){ cm.textContent=!e.status?L("Sin conexión: el mensaje no se envió. Inténtalo cuando tengas internet.","Offline: the message wasn't sent. Try again when you have internet."):e.status===429?L("Más despacio: espera unos segundos.","Slow down: wait a few seconds."):(e.body&&e.body.error==="blocked")?L("Tu apodo está bloqueado.","Your nickname is blocked."):L("No se pudo enviar","Couldn't send")+" ("+e.message+")."; }
+    s.disabled=true; cm.textContent=L("Enviando…","Sending…");
+    try{ await Store.send(me,ch,v); t.value=""; cm.textContent=""; await loadMsgs(me,true).catch(()=>{}); }
+    catch(e){ cm.textContent=e.message==="timeout"?L("El servidor de Trawün no respondió en 20 segundos: el mensaje no se envió. Si estás en una red de trabajo o de universidad, puede que bloquee Trawün; prueba con los datos del teléfono.","Trawün's server didn't answer within 20 seconds: the message wasn't sent. A work or university network may block Trawün; try your phone's mobile data."):
+      !e.status?L("No se pudo llegar al servidor de Trawün: el mensaje no se envió. Revisa tu conexión; si estás en una red de trabajo o de universidad, prueba con los datos del teléfono.","Couldn't reach Trawün's server: the message wasn't sent. Check your connection; on a work or university network, try your phone's mobile data."):e.status===429?L("Más despacio: espera unos segundos.","Slow down: wait a few seconds."):(e.body&&e.body.error==="blocked")?L("Tu apodo está bloqueado.","Your nickname is blocked."):L("No se pudo enviar","Couldn't send")+" ("+e.message+")."; }
     s.disabled=false; t.focus(); };
   $("#msgs").onclick=e=>{ const w=e.target.closest(".w"); if(w){ window.open(dictLink(w.dataset.w),"_blank","noopener"); return; }
     const r=e.target.closest("[data-rep]"); if(r) report(me,"msg",r.dataset.rep);
