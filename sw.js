@@ -2,12 +2,13 @@
    The game page is fetched from the network first, so updates arrive as soon as there is a connection,
    and served from the cache when offline. Icons and Google Fonts are served from the cache.
    Only caches named mapudungukeain-* are managed here; the dictionary keeps its own (nemulkawe-*). */
-const CACHE = 'mapudungukeain-v202612040241';
+const CACHE = 'mapudungukeain-v202612072021';
 /* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
 self.NOV_FEEDS = [['juego', 'Mapudungukeaiñ Fill Püle', 'novedades.json', 'icon-192.png', './']];
 try { importScripts('novedades_sw.js'); } catch (e) {}
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
-  './trawun/', './trawun/figura.js'];   /* Trawün opens offline too, showing the last messages and posts it saw */
+  './trawun/', './trawun/figura.js',
+  './img/lof/bg-lelfun.webp', './img/lof/bg-lafkenmapu.webp', './img/lof/bg-pewenmapu.webp', './img/lof/bg-puelmapu.webp', './img/lof/bg-willimapu.webp', './img/lof/lafken.webp', './img/lof/ko.webp', './img/lof/lewfu.webp', './img/lof/mawun.webp', './img/lof/mawida.webp', './img/lof/wampo.webp', './img/lof/pewen.webp'];   /* the Lof's painted art, so it shows offline */   /* Trawün opens offline too, showing the last messages and posts it saw */
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

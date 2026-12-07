@@ -3607,19 +3607,19 @@ const lfOx=(x,y,c,d)=>`<g transform="translate(${x} ${y})"><path d="M-12 -9 V0 M
 
 const LOF=[
  {id:"mawida",m:"mawida",es:"monte",en:"wooded hills",price:20,x:316,y:116,k:1,z:1,vb:"-50 -34 100 38",
-  s:`<path d="M-50 2 Q-30 -16 -6 -14 Q20 -22 50 2Z" fill="#3c653d"/>${[[-38,-4,7],[-28,-9,8],[-17,-12,9],[-6,-13,8],[5,-15,10],[16,-15,9],[27,-12,8],[37,-7,7],[-22,-4,7],[0,-6,8],[22,-5,7]].map(([a,b,r])=>`<ellipse cx="${a}" cy="${b-r*.6}" rx="${r*.75}" ry="${r}" fill="#2b4f31"/><ellipse cx="${a+r*.25}" cy="${b-r*.75}" rx="${r*.42}" ry="${r*.7}" fill="#3f6e43"/>`).join("")}`,
+  s:`<image href="img/lof/mawida.webp" x="-50" y="-13.75" width="100" height="15.25"/>`,
   ma:"Mawida mew umawtuy ngürü.",ses:"En el monte duerme el zorro.",sen:"The fox sleeps in the woods."},
  {id:"lafken",m:"lafken",es:"lago, mar",en:"lake, sea",price:35,x:0,y:0,abs:1,z:2,vb:"30 110 140 30",
-  s:`<ellipse cx="100" cy="125" rx="68" ry="10.5" fill="#9fb27a"/><ellipse cx="100" cy="124.6" rx="64" ry="8.6" fill="url(#lfLake)"/><g stroke="#e6f1fb" stroke-linecap="round" opacity=".55" class="lf-shim"><path d="M62 122 h14 M90 125 h22 M124 121 h10 M78 128 h12"/></g><g stroke="#56743a" stroke-width="1" stroke-linecap="round"><path d="M38 125 l-1 -6 M40 125 l1 -7 M42 126 l0 -5 M160 124 l1 -6 M162 125 l-1 -5"/></g>`,
+  s:`<image href="img/lof/lafken.webp" x="30" y="115.67" width="140" height="18.67" preserveAspectRatio="none"/>`,
   ma:"Lafken mew müley challwa.",ses:"En el lago hay peces.",sen:"There are fish in the lake."},
  {id:"wampo",m:"wampo",es:"bote, canoa",en:"canoe",price:25,x:82,y:125.5,z:3,req:"lafken",vb:"-16 -6 32 9",
-  s:`<path d="M-15 -2 Q-13 2 0 2 Q13 2 15 -2 L13.5 -3 H-13.5Z" fill="#6b4a2e"/><path d="M-12.5 -3 Q0 -1.4 12.5 -3" stroke="#3b2717" stroke-width="1" fill="none"/><path d="M-11 -2.6 L9 -2.6" stroke="#9a7048" stroke-width=".6"/><path d="M-12 3 Q0 5 12 3" stroke="#e6f1fb" stroke-width=".6" opacity=".6" fill="none"/>`,
+  s:`<image href="img/lof/wampo.webp" x="-15" y="-4.4" width="30" height="6.38" preserveAspectRatio="none"/>`,
   ma:"Wampo mew miawkefuiñ.",ses:"Andábamos en bote.",sen:"We used to go about by canoe."},
  {id:"pewen",m:"pewen",es:"araucaria",en:"monkey-puzzle tree",price:25,x:30,y:142,sh:10,hz:0,vb:"-36 -114 72 118",
-  s:`<path d="M-3.6 0 L-1.8 -96 H1.8 L3.6 0Z" fill="#5b4331"/><path d="M1.2 -94 L2.8 0" stroke="#86664a" stroke-width="1.1"/><path d="M-2 -30 h-2 M2 -46 h2 M-2 -60 h-2 M2 -70 h2" stroke="#4a3626" stroke-width="1.2"/><path d="M-33 -78 Q-34 -98 0 -110 Q34 -98 33 -78 Q16 -84 0 -82 Q-16 -84 -33 -78Z" fill="#1f4029"/><path d="M0 -84 Q-15.0 -87 -30 -80 q-2 -4 -1 -8" stroke="#244a30" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -84 Q-15.0 -87 -30 -80" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -84 Q15.0 -87 30 -80 q2 -4 1 -8" stroke="#244a30" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -84 Q15.0 -87 30 -80" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -90 Q-16.0 -93 -32 -86 q-2 -4 -1 -8" stroke="#2b5838" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -90 Q-16.0 -93 -32 -86" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -90 Q16.0 -93 32 -86 q2 -4 1 -8" stroke="#2b5838" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -90 Q16.0 -93 32 -86" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -96 Q-15.0 -99 -30 -92 q-2 -4 -1 -8" stroke="#336543" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -96 Q-15.0 -99 -30 -92" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -96 Q15.0 -99 30 -92 q2 -4 1 -8" stroke="#336543" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -96 Q15.0 -99 30 -92" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -102 Q-12.0 -105 -24 -98 q-2 -4 -1 -8" stroke="#3c7249" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -102 Q-12.0 -105 -24 -98" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -102 Q12.0 -105 24 -98 q2 -4 1 -8" stroke="#3c7249" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -102 Q12.0 -105 24 -98" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -107 Q-7.5 -110 -15 -103 q-2 -4 -1 -8" stroke="#4a8456" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -107 Q-7.5 -110 -15 -103" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -107 Q7.5 -110 15 -103 q2 -4 1 -8" stroke="#4a8456" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M0 -107 Q7.5 -110 15 -103" stroke="#7fb27f" stroke-width=".7" stroke-dasharray="1.2 1.6" fill="none" opacity=".5"/><path d="M0 -80 Q-8 -78 -12 -72 q-1 -3 1 -5 M0 -76 Q7 -75 11 -70 q1 -3 -1 -5" stroke="#2b5838" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  s:`<image href="img/lof/pewen.webp" x="-34.2" y="-112" width="68.4" height="112" preserveAspectRatio="none"/>`,
   ma:"Pewen mew müley ngülliw.",ses:"En el pewen hay piñones.",sen:"There are pine nuts in the pewen."},
- {id:"ko",m:"ko",es:"agua, estero",en:"water, stream",price:20,x:0,y:0,abs:1,z:4,vb:"10 118 140 122",
-  s:`<path d="M134 124 Q120 132 106 139 Q84 150 70 160 Q50 175 42 190 Q30 212 18 240 L64 240 Q66 214 72 190 Q80 174 92 162 Q106 150 118 142 Q130 134 140 126Z" fill="#5f7f3a" opacity=".55" transform="translate(-1.5 1.5)"/><path d="M134 124 Q120 132 106 139 Q84 150 70 160 Q50 175 42 190 Q30 212 18 240 L64 240 Q66 214 72 190 Q80 174 92 162 Q106 150 118 142 Q130 134 140 126Z" fill="url(#lfRiver)"/><g stroke="#e6f1fb" stroke-linecap="round" opacity=".6" class="lf-shim"><path d="M108 143 l-6 3 M84 158 l-8 5 M62 180 l-6 6 M48 206 l-5 9 M40 226 l-3 8"/></g><g stroke="#56743a" stroke-width="1.1" stroke-linecap="round"><path d="M16 236 l-2 -8 M19 237 l1 -9 M38 196 l-3 -7 M41 194 l0 -7 M66 214 l2 -8 M69 213 l-1 -7 M96 162 l2 -6"/></g>`,
+ {id:"ko",m:"ko",es:"agua, estero",en:"water, stream",price:20,x:0,y:0,abs:1,z:4,vb:"0 110 360 130",
+  s:`<image href="img/lof/ko.webp" x="0" y="0" width="360" height="240"/>`,
   ma:"Ñi kawellu pütokoy ko.",ses:"Mi caballo tomó agua.",sen:"My horse drank water."},
  {id:"kachilla",m:"kachilla",es:"trigo",en:"wheat",price:25,x:262,y:131,vb:"-50 -18 100 22",
   s:`<path d="M-48 0 Q-44 -12 -30 -14 H32 Q46 -12 48 0Z" fill="#c9a24c"/><path d="M-44 -3 Q-40 -11 -28 -12 H30 Q42 -11 44 -3Z" fill="#dcb95f"/><g stroke="#a98235" stroke-width=".8" opacity=".8">${Array.from({length:22},(_,i)=>`<path d="M${-42+i*4} ${-2-(i%3)} l${(i%2)?.8:-.8} -5"/>`).join("")}</g><g fill="#efd486">${Array.from({length:14},(_,i)=>`<ellipse cx="${-36+i*5.4}" cy="${-12+(i%2)}" rx=".9" ry="1.8"/>`).join("")}</g>`,
@@ -3716,7 +3716,7 @@ LOF.push(
  {id:"lil",env:"lafkenmapu",m:"lil",es:"peñasco",en:"rocky crag",price:25,x:46,y:146,sh:0,hz:0,vb:"-46 -56 92 60",
   s:`<path d="M-40 0 Q-42 -20 -30 -34 Q-20 -50 -6 -46 Q6 -54 16 -40 Q30 -30 34 -12 Q36 -4 40 0Z" fill="#6f6a64"/><path d="M-40 0 Q-42 -20 -30 -34 Q-24 -40 -18 -40 Q-28 -24 -24 0Z" fill="#57524d"/><path d="M-6 -46 Q6 -54 16 -40 Q8 -42 0 -38Z" fill="#8a857e"/><path d="M-30 -28 Q-10 -34 12 -28 M-34 -14 Q0 -20 30 -12" stroke="#4e4a45" stroke-width="1" fill="none" opacity=".6"/><path d="M-20 -43 Q-6 -52 6 -48 Q14 -46 18 -40 Q4 -45 -20 -43Z" fill="#4f7a43"/><path d="M-44 1 Q-30 -2.4 -16 1 T16 1 T44 1" stroke="#f3f7fa" stroke-width="1.6" fill="none" opacity=".85" class="lf-shim"/>`,
   ma:"Kiñe fücha lil müley.",ses:"Hay un gran peñasco.",sen:"There is a big rocky crag."},
- {id:"challwa",env:"lafkenmapu",m:"challwa",es:"peces",en:"fish",price:15,x:250,y:118,k:1,z:1,sh:0,vb:"-14 -16 48 22",
+ {id:"challwa",env:"lafkenmapu",m:"challwa",es:"peces",en:"fish",price:15,x:250,y:106,k:1,z:1,sh:0,vb:"-14 -16 48 22",
   s:`${[[0,0,25],[24,4,-20]].map(([x,y,r])=>`<g transform="translate(${x} ${y})"><path d="M-10 1 Q0 -12 10 -1" stroke="#e6f1fb" stroke-width=".8" stroke-dasharray="1.6 1.6" fill="none"/><g transform="translate(3 -8) rotate(${r})"><path d="M-6 0 Q0 -4 6 0 Q0 4 -6 0Z" fill="#8aa6b8"/><path d="M-6 0 Q0 2 6 0 Q0 4 -6 0Z" fill="#e6eef2"/><path d="M6 0 L10 -3.4 L9 0 L10 3.4Z" fill="#6e8ea2"/><circle cx="-3.6" cy="-.6" r=".7" fill="#14122a"/></g><path d="M-12 1.6 q2 -2 4 0 M8 1.6 q2 -2 4 0" stroke="#e6f1fb" stroke-width=".8" fill="none"/></g>`).join("")}`,
   ma:"Fentren challwa müley lafken mew.",ses:"Hay muchos peces en el mar.",sen:"There are lots of fish in the sea."},
  {id:"ñamku",env:"lafkenmapu",m:"ñamku",es:"aguilucho",en:"hawk",price:20,x:150,y:40,k:1,z:0,sh:0,vb:"-22 -4 44 12",
@@ -3737,20 +3737,20 @@ LOF.push(
  {id:"trayenko",env:"pewenmapu",m:"trayenko",es:"cascada",en:"waterfall",price:30,x:56,y:146,sh:0,hz:0,vb:"-32 -62 64 66",
   s:`<path d="M-30 0 L-26 -50 Q-18 -60 -8 -58 L-7 -40 H7 L8 -58 Q20 -60 26 -48 L30 0Z" fill="#6f6a64"/><path d="M-30 0 L-26 -50 Q-22 -55 -16 -57 Q-22 -30 -20 0Z" fill="#57524d"/><path d="M-7.4 -57 Q0 -59 7.4 -57 V-1 H-7.4Z" fill="#d6ecf8"/>${[-5,-2.4,0,2.6,5].map((x,i)=>`<path d="M${x} -56 V-2" stroke="#fff" stroke-width="${i%2?1.4:.8}" class="lf-shim"/>`).join("")}${[[-20,-56,6],[-12,-59,5],[14,-59,5],[22,-52,6],[-24,-30,4],[24,-26,4]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.7}" fill="#3f6a3d"/>`).join("")}<ellipse cx="0" cy="0" rx="17" ry="3.6" fill="#4b80bd"/><ellipse cx="0" cy="-1.4" rx="10" ry="2.6" fill="#f3f7fa" opacity=".7"/>`,
   ma:"Kiñe trayenko müley mawida mew.",ses:"Hay una cascada en el monte.",sen:"There is a waterfall in the woods."},
- {id:"lewfü",env:"pewenmapu",m:"lewfü",es:"río",en:"river",price:30,x:0,y:0,abs:1,z:2,vb:"100 116 170 124",
-  s:`<path d="M248 122 Q236 128 224 132 Q196 142 186 156 Q174 172 150 188 Q126 204 116 240 L156 240 Q162 212 180 196 Q204 178 214 162 Q224 148 240 138 Q252 130 258 122Z" fill="#5f7f3a" opacity=".5" transform="translate(-1.5 1.5)"/><path d="M248 122 Q236 128 224 132 Q196 142 186 156 Q174 172 150 188 Q126 204 116 240 L156 240 Q162 212 180 196 Q204 178 214 162 Q224 148 240 138 Q252 130 258 122Z" fill="url(#lfRiver)"/><g stroke="#e6f1fb" stroke-linecap="round" fill="none" opacity=".6" class="lf-shim"><path d="M234 132 q-8 4 -14 6 M200 156 q-6 8 -12 12 M166 190 q-10 6 -16 12 M140 214 q-4 6 -6 12"/></g>`,
+ {id:"lewfü",env:"pewenmapu",m:"lewfü",es:"río",en:"river",price:30,x:0,y:0,abs:1,z:2,vb:"0 90 360 150",
+  s:`<image href="img/lof/lewfu.webp" x="0" y="0" width="360" height="240"/>`,
   ma:"Lewfü mew müley challwa.",ses:"En el río hay peces.",sen:"There are fish in the river."},
  {id:"pewentu",env:"pewenmapu",m:"pewen",es:"bosque de pewen",en:"pewen grove",price:35,x:306,y:150,sh:0,hz:0,vb:"-50 -104 100 112",
   s:`<g transform="translate(-24 4) scale(.68)">${lfL("pewen")}</g><g transform="translate(26 6) scale(.6)">${lfL("pewen")}</g><g transform="scale(.9)">${lfL("pewen")}</g>`,
   ma:"Fentren pewen müley.",ses:"Hay muchos pewen.",sen:"There are many pewen trees."},
- {id:"ngülliw",env:"pewenmapu",m:"ngülliw",es:"piñones",en:"pine nuts",price:20,x:276,y:198,sh:12,req:"pewentu",vb:"-14 -18 28 20",
+ {id:"ngülliw",env:"pewenmapu",m:"ngülliw",es:"piñones",en:"pine nuts",price:20,x:112,y:198,sh:12,req:"pewentu",vb:"-14 -18 28 20",
   s:`${[[-6,-10],[-2,-12],[2,-11],[6,-10],[-4,-8],[0,-9],[4,-8]].map(([x,y])=>`<path d="M${x} ${y-3}C${x+2} ${y-1.6} ${x+2} ${y+1.6} ${x} ${y+3}C${x-2} ${y+1.6} ${x-2} ${y-1.6} ${x} ${y-3}Z" fill="#9a5a2e"/><path d="M${x} ${y-2} v3" stroke="#c9884e" stroke-width=".5"/>`).join("")}<path d="M-10 -8 L-8 0 H8 L10 -8Z" fill="#a8824a"/><path d="M-9.4 -5.4 H9.4 M-8.8 -2.6 H8.8" stroke="#7a5a30" stroke-width=".8"/><path d="M-6 -8 V0 M-2 -8 V0 M2 -8 V0 M6 -8 V0" stroke="#c49a62" stroke-width=".6"/><path d="M11 0 C12.6 -1.6 13 -3 12 -4.6 C10.6 -3.6 10 -1.6 11 0Z" fill="#9a5a2e"/>`,
   ma:"Ñi kuku afümi ngülliw.",ses:"Mi abuela coció piñones.",sen:"My grandmother cooked pine nuts."},
  {id:"pangi",env:"pewenmapu",m:"pangi",es:"puma",en:"puma",price:30,x:104,y:168,sh:0,vb:"-28 -24 56 32",s:lfPangi,
   ma:"Pangi umawtuy mawida mew.",ses:"El puma duerme en el monte.",sen:"The puma sleeps in the woods."},
- {id:"choyke",env:"pewenmapu",m:"choyke",es:"ñandú",en:"rhea",price:25,x:214,y:186,sh:14,vb:"-18 -42 34 44",s:lfChoyke,
+ {id:"choyke",env:"pewenmapu",m:"choyke",es:"ñandú",en:"rhea",price:25,x:44,y:216,sh:14,vb:"-18 -42 34 44",s:lfChoyke,
   ma:"Kiñe choyke lefi.",ses:"Un ñandú corrió.",sen:"A rhea ran."},
- {id:"pw-ruka",env:"pewenmapu",m:"ruka",es:"casa",en:"house",price:30,x:170,y:150,sh:44,vb:"-46 -78 92 82",s:lfL("ruka"),
+ {id:"pw-ruka",env:"pewenmapu",m:"ruka",es:"casa",en:"house",price:30,x:150,y:148,sh:44,vb:"-46 -78 92 82",s:lfL("ruka"),
   ma:"Pewenmapu mew müley ñi ruka.",ses:"Mi casa está en la tierra del pewen.",sen:"My house is in pewen country."},
  /* ---- puelmapu: the plains east of the Andes ---- */
  {id:"luan",env:"puelmapu",m:"luan",es:"guanacos",en:"guanacos",price:30,x:96,y:162,sh:16,vb:"-20 -42 50 46",
@@ -3776,10 +3776,10 @@ LOF.push(
   ma:"Willimapu mew müley ñi ruka.",ses:"Mi casa está en Willimapu.",sen:"My house is in Willimapu."},
  {id:"wi-pudu",env:"willimapu",m:"püdü",es:"pudú",en:"pudu",price:25,x:112,y:198,sh:12,vb:"-14 -18 30 20",s:lfPudu,
   ma:"Kiñe püdü müley mawida mew.",ses:"Hay un pudú en el monte.",sen:"There is a pudu in the woods."},
- {id:"wi-wampo",env:"willimapu",m:"wampo",es:"bote, canoa",en:"canoe",price:25,x:262,y:124,k:.9,z:3,sh:0,vb:"-27 -10 54 15",
+ {id:"wi-wampo",env:"willimapu",m:"wampo",es:"bote, canoa",en:"canoe",price:25,x:300,y:103,k:.6,z:3,sh:0,vb:"-27 -10 54 15",
   s:`<g transform="scale(1.7)">${lfL("wampo")}</g>`,
   ma:"Ñi chaw niey kiñe wampo.",ses:"Mi padre tiene un bote.",sen:"My father has a canoe."},
- {id:"mawün",env:"willimapu",m:"mawün",es:"lluvia",en:"rain",price:20,x:0,y:0,abs:1,z:999,vb:"0 0 360 120",s:lfRain,
+ {id:"mawün",env:"willimapu",m:"mawün",es:"lluvia",en:"rain",price:20,x:0,y:0,abs:1,z:999,vb:"0 0 360 120",s:`<image href="img/lof/mawun.webp" x="0" y="0" width="360" height="240" opacity=".9" pointer-events="none"/>`,
   ma:"Mawüy Willimapu mew.",ses:"Llovió en Willimapu.",sen:"It rained in Willimapu."}
 );
 const lfK=p=>p.k||Math.min(1.12,.56+.52*(p.y-118)/112);
@@ -3787,7 +3787,9 @@ const lfPiece=(p,sel)=>`<g transform="translate(${p.x} ${p.y})${p.abs?"":` scale
 const lfThumb=p=>`<svg viewBox="${p.vb}" aria-hidden="true">${p.s}</svg>`;
 const LF_TUFTS=[[30,150],[150,140],[248,150],[320,170],[110,200],[176,226],[236,196],[26,214],[340,232],[270,186],[90,232],[200,134],[300,140],[140,232]];
 const lfTufts=(c,pts)=>`<g stroke="${c}" stroke-width=".9" stroke-linecap="round">${pts.map(([a,b])=>`<path d="M${a} ${b} l-2 -4 M${a+1} ${b} l0 -5 M${a+2} ${b} l2 -4"/>`).join("")}</g>`;
-function lofBg(env){
+/* painted landscapes (img/lof/bg-*.webp) cover the drawn ones, which show while a picture loads or if it is missing */
+const lofBg=env=>lofBgSvg(env)+`<image href="img/lof/bg-${env}.webp" width="360" height="240" preserveAspectRatio="xMidYMid slice"/>`;
+function lofBgSvg(env){
   const tufts=LF_TUFTS;
   if(env==="lafkenmapu") return `<rect width="360" height="240" fill="url(#lfSky)"/>
     <circle cx="70" cy="70" r="40" fill="url(#lfSun)"/><circle cx="70" cy="70" r="11" fill="#fff3c4"/>
