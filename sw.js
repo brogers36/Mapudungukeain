@@ -2,13 +2,13 @@
    The game page is fetched from the network first, so updates arrive as soon as there is a connection,
    and served from the cache when offline. Icons and Google Fonts are served from the cache.
    Only caches named mapudungukeain-* are managed here; the dictionary keeps its own (nemulkawe-*). */
-const CACHE = 'mapudungukeain-v202612072034';
+const CACHE = 'mapudungukeain-v202612072037';
 /* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
 self.NOV_FEEDS = [['juego', 'Mapudungukeaiñ Fill Püle', 'novedades.json', 'icon-192.png', './']];
 try { importScripts('novedades_sw.js'); } catch (e) {}
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './trawun/', './trawun/figura.js',
-  './img/lof/achawall.webp', './img/lof/bg-lafkenmapu.webp', './img/lof/bg-lelfun.webp', './img/lof/bg-pewenmapu.webp', './img/lof/bg-puelmapu.webp', './img/lof/bg-willimapu.webp', './img/lof/challa.webp', './img/lof/kachilla.webp', './img/lof/kawellu.webp', './img/lof/ko.webp', './img/lof/kudi.webp', './img/lof/kutral.webp', './img/lof/lafken.webp', './img/lof/lawen.webp', './img/lof/lewfu.webp', './img/lof/mamull.webp', './img/lof/manke.webp', './img/lof/mansana.webp', './img/lof/mansun.webp', './img/lof/mawida.webp', './img/lof/mawun.webp', './img/lof/palin.webp', './img/lof/pewen.webp', './img/lof/ponu.webp', './img/lof/ruka.webp', './img/lof/sanwe.webp', './img/lof/tregul.webp', './img/lof/trewa.webp', './img/lof/ufisa.webp', './img/lof/wa.webp', './img/lof/waka.webp', './img/lof/wampo.webp', './img/lof/witral.webp'];   /* the Lof's painted art, so it shows offline */   /* Trawün opens offline too, showing the last messages and posts it saw */
+  './img/lof/achawall.webp', './img/lof/bg-lafkenmapu.webp', './img/lof/bg-lelfun.webp', './img/lof/bg-pewenmapu.webp', './img/lof/bg-puelmapu.webp', './img/lof/bg-willimapu.webp', './img/lof/challa.webp', './img/lof/challwa.webp', './img/lof/challwafe.webp', './img/lof/kachilla.webp', './img/lof/kawellu.webp', './img/lof/ko.webp', './img/lof/kudi.webp', './img/lof/kutral.webp', './img/lof/lafken.webp', './img/lof/lawen.webp', './img/lof/lewfu.webp', './img/lof/lil.webp', './img/lof/mamull.webp', './img/lof/manke.webp', './img/lof/mansana.webp', './img/lof/mansun.webp', './img/lof/mawida.webp', './img/lof/mawun.webp', './img/lof/narki.webp', './img/lof/palin.webp', './img/lof/pewen.webp', './img/lof/ponu.webp', './img/lof/ruka.webp', './img/lof/sanwe.webp', './img/lof/trayenko.webp', './img/lof/tregul.webp', './img/lof/trewa.webp', './img/lof/ufisa.webp', './img/lof/wa.webp', './img/lof/waka.webp', './img/lof/wampo.webp', './img/lof/witral.webp'];   /* the Lof's painted art, so it shows offline */   /* Trawün opens offline too, showing the last messages and posts it saw */
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
