@@ -174,7 +174,38 @@ const fits=(it,p)=>!(p.blades&&it.slot==="hand") && (it.for.includes(p.type)||it
 
 function shd(h,a){ const n=parseInt(h.slice(1),16); let r=n>>16,g=n>>8&255,b=n&255; const f=a<0?0:255,t=Math.abs(a);
   r=Math.round(r+(f-r)*t); g=Math.round(g+(f-g)*t); b=Math.round(b+(f-b)*t); return "#"+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1); }
+/* ===== Painted Vestuario (img/vest): characters and items painted on one 1024x1536 template, so they line up.
+   Painted pieces are placed in template pixels (PM maps them onto the 120x170 stage); pieces not painted yet keep their
+   drawing, moved onto the painted body with VM. A character without a painting keeps the drawn figure. ===== */
+const VI=(typeof location!=="undefined"&&/\/trawun\//.test(location.pathname)?"../":"")+"img/vest/";
+const PM="matrix(.10417 0 0 .10417 6.67 8)", VM="matrix(1.103 0 0 1.06 -6.18 -17)";
+const P_ART={"lonko": "lonko", "machi": "machi", "palife": "palife", "ülkantufe": "ulkantufe", "weychafe": "weychafe", "Leftraru": "leftraru", "kuku": "kuku", "ngenpin": "ngenpin", "witralfe": "witralfe", "pichi domo": "pichi-domo", "pichi wentru": "pichi-wentru", "lawentuchefe": "lawentuchefe", "Pascual Koña": "pascual-kona", "Janequeo": "janequeo", "Külapang": "kulapang", "rütrafe": "rutrafe", "kimelfe": "kimelfe", "challwafe": "challwafe", "laku": "laku"};
+const I_ART={"trarilonko": [408.5, 46.0, 205.0, 61.5], "trarilonko-lana": [380.0, 38.0, 262.0, 189.2], "trarilonko-kallfu": [380.0, 40.0, 262.0, 227.8], "trarilonko-karu": [346.0, 52.0, 330.0, 331.9], "chumpiru": [311.0, -16.0, 400.0, 111.2], "panu": [381.0, 13.0, 256.0, 398.0], "ngutrowe": [393.0, 8.0, 236.0, 138.8], "chaway": [408.5, 175.0, 205.0, 93.4], "llangka": [346.0, 268.0, 330.0, 418.7], "llangka-kallfu": [341.0, 272.0, 340.0, 328.2], "llangka-kelu": [338.5, 272.0, 345.0, 393.8], "trapelakucha": [416.0, 282.0, 190.0, 441.9], "shikill": [426.0, 278.0, 170.0, 195.2], "tupu": [463.0, 300.0, 96.0, 345.9], "kupam": [309.0, 273.0, 400.0, 1102.0], "chiripa": [301.0, 617.0, 405.0, 584.0], "chiripa-kelu": [300.0, 616.0, 408.0, 587.0], "trariwe": [287.0, 615.0, 450.0, 86.0], "trariwe-kallfu": [286.0, 613.0, 452.0, 88.0], "trariwe-karu": [286.0, 613.0, 451.0, 89.0], "trariwe-kuru": [287.0, 613.0, 450.0, 88.0], "trariwe-chod": [287.0, 615.0, 450.0, 87.0], "chamallwe": [338.5, 708.0, 345.0, 121.0], "makun": [24.0, 263.0, 974.0, 967.0], "makun-kuru": [21.0, 260.0, 982.0, 975.0], "makun-kallfu": [23.0, 262.0, 978.0, 968.0], "makun-karu": [22.0, 261.0, 981.0, 971.0], "makun-lig": [19.0, 260.0, 985.0, 972.0]};
+const BG_ART=["mawida", "pewen", "ruka", "lafken", "tripantu", "wingkul", "rayen", "palin", "pukem", "trayenko", "kuyen", "puelmapu", "lewfu", "willimapu"];
+const PET_IMG={"pet-choyke":`<ellipse cx="20" cy="163.4" rx="13" ry="2.4" fill="#0e0c1f" opacity=".4"/><image href="${VI}pet-choyke.webp" x="7.40" y="123.40" width="25.19" height="40" preserveAspectRatio="none"/>`,"pet-luan":`<ellipse cx="20" cy="163.4" rx="13" ry="2.4" fill="#0e0c1f" opacity=".4"/><image href="${VI}pet-luan.webp" x="8.34" y="123.40" width="23.33" height="40" preserveAspectRatio="none"/>`};
+PEOPLE.forEach(p=>{ if(P_ART[p.id]) p.art=P_ART[p.id]; });
+ITEMS.forEach(it=>{ if(I_ART[it.id]) it.art=I_ART[it.id]; if(it.slot==="bg"&&BG_ART.includes(it.id.slice(3))) it.bgart=it.id.slice(3); });
+const bgSvg=it=>it.bgart?`<image href="${VI}bg-${it.bgart}.webp" width="120" height="170" preserveAspectRatio="xMidYMid slice"/>`:it.svg;
+const petSvg=it=>PET_IMG[it.id]||it.svg;
+const artImg=it=>`<image href="${VI}i-${it.id}.webp" x="${it.art[0]}" y="${it.art[1]}" width="${it.art[2]}" height="${it.art[3]}" preserveAspectRatio="none"/>`;
+/* the picture of one item on its own (shop and lessons) */
+function itemThumb(it,cls){
+  const a=cls?` class="${cls}"`:"";
+  if(it.art) return `<svg viewBox="${it.art.join(" ")}"${a} aria-hidden="true">${artImg(it)}</svg>`;
+  if(it.bgart) return `<svg viewBox="0 0 120 170"${a} aria-hidden="true">${bgSvg(it)}</svg>`;
+  if(PET_IMG[it.id]) return `<svg viewBox="0 118 40 50"${a} aria-hidden="true">${petSvg(it)}</svg>`;
+  return `<svg viewBox="${it.vb}"${a} aria-hidden="true">${it.svg}</svg>`;
+}
+function paintedFig(p,outfit,vb){
+  const bgIt=ITEMS.find(i=>i.id===outfit.bg), petIt=ITEMS.find(i=>i.id===outfit.pet);
+  const layers=SLOT_ORDER.filter(s=>s!=="pet").map(s=>{const it=ITEMS.find(i=>i.id===outfit[s]); if(!it) return "";
+    return it.art?`<g transform="${PM}">${artImg(it)}</g>`:`<g transform="${VM}">${it.svg}</g>`;}).join("");
+  const sc=p.child?` transform="translate(60 167) scale(.84) translate(-60 -167)"`:"";
+  return `<svg viewBox="${vb||"0 0 120 170"}" role="img" aria-label="${esc(p.id)}">${bgIt?bgSvg(bgIt):""}<ellipse cx="60" cy="166.4" rx="${p.child?22:28}" ry="3.6" fill="#0e0c1f" opacity=".45"/>
+    <g${sc}><g transform="${PM}"><image href="${VI}p-${p.art}.webp" width="1024" height="1536"/></g>${layers}</g>${petIt?petSvg(petIt):""}</svg>`;
+}
 function figureSVG(p,outfit){
+  if(p.art) return paintedFig(p,outfit);
   const domo=p.type==="domo", sk=p.skin, skD=shd(sk,-.22), skL=shd(sk,.18), hr=p.hair, hrL=shd(hr,.28), lk=p.look||{}, SH=lk.shirt||"#d9d0bd", SHD=lk.shirt?shd(lk.shirt,-.16):"#b9ae97", SHL=lk.shirt?shd(lk.shirt,.12):"#ece5d4", PA=lk.pants||"#3b3548", PAD=shd(PA,-.25),
     FW={oval:.95,round:1.04,wide:1.08,long:.92}[lk.face]||1, FH={oval:1.05,round:.98,wide:.96,long:1.08}[lk.face]||1;
   const braid=x=>Array.from({length:9},(_,i)=>`<ellipse cx="${x+(i%2?.9:-.9)}" cy="${42+i*5.2}" rx="3.3" ry="3.1" fill="${hr}"/><path d="M${x-2.4} ${41+i*5.2} q2.4 2 4.6 .4" stroke="${hrL}" stroke-width=".7" fill="none"/>`).join("")+`<path d="M${x-2.4} 88 h4.8 l-.6 3 h-3.6Z" fill="#c8322f"/><path d="M${x-1.6} 91 l-.6 4 M${x} 91 v4.4 M${x+1.6} 91 l.6 4" stroke="#c8322f" stroke-width=".8"/>`;
@@ -226,7 +257,7 @@ function figureSVG(p,outfit){
   const cs=p.child?.74:1, sc=`transform="translate(60 163) scale(${(cs*(lk.build||1)).toFixed(3)} ${(cs*(lk.h||1)).toFixed(3)}) translate(-60 -163)"`;
   const hand=(x,f)=>`<g transform="translate(${x} 106) scale(${f} 1)"><path d="M-3.6 -4.6 Q-5.4 -.4 -3.4 3.6 Q0 6 3.4 3.4 Q5 0 3.6 -4.6Z" fill="${sk}"/><path d="M3.6 -3 q2.6 .6 2 3.4" stroke="${sk}" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M-3.4 3.6 Q0 6 3.4 3.4" stroke="${skD}" stroke-width=".8" fill="none"/></g>`;
   return `<svg viewBox="0 0 120 170" role="img" aria-label="${esc(p.id)}">
-    ${bgIt?bgIt.svg:""}<ellipse cx="60" cy="161" rx="${p.child?22:30}" ry="4.4" fill="#0e0c1f" opacity=".5"/><g ${sc}><g transform="translate(60 36) scale(${FW} ${FH}) translate(-60 -36)">${hairBack}</g>
+    ${bgIt?bgSvg(bgIt):""}<ellipse cx="60" cy="161" rx="${p.child?22:30}" ry="4.4" fill="#0e0c1f" opacity=".5"/><g ${sc}><g transform="translate(60 36) scale(${FW} ${FH}) translate(-60 -36)">${hairBack}</g>
     <path d="M48.4 110 L50 155 Q50 157.6 52.4 157.6 H56 Q57.6 157.4 57.6 155 L58.6 110Z" fill="${PA}"/><path d="M55.6 112 L55.2 156" stroke="${PAD}" stroke-width="2.4"/>
     <path d="M61.4 110 L62.4 155 Q62.4 157.6 64.6 157.6 H68 Q70 157.4 70 155 L71.6 110Z" fill="${PA}"/><path d="M64.6 112 L65 156" stroke="${PAD}" stroke-width="2.4"/>
     <path d="M46.6 158.6 Q46.4 154.6 51.6 154.4 L57.8 155 Q59.4 159 56.4 160.6 H48.4 Q46.8 160.2 46.6 158.6Z" fill="#2a2433"/><path d="M73.4 158.6 Q73.6 154.6 68.4 154.4 L62.2 155 Q60.6 159 63.6 160.6 H71.6 Q73.2 160.2 73.4 158.6Z" fill="#2a2433"/>
@@ -251,7 +282,7 @@ function figureSVG(p,outfit){
     ${FHR[lk.fh]||""}${extras}${hair}${elder}</g>${layers}${p.blades?`<g><rect x="29" y="101" width="10" height="7" rx="1.5" fill="#6e5a4a"/><path d="M29.5 103.5 H38.5 M29.5 106 H38.5" stroke="#3a2e2a" stroke-width=".8"/>
            <path d="M31 108 L37 108 L35.5 132 L34 135 L32.5 132Z" fill="#d7dbe2" stroke="#9aa1ad" stroke-width=".6"/><path d="M35.6 109 L34.6 130" stroke="#f4f6f9" stroke-width=".8"/>
            <rect x="81" y="101" width="10" height="7" rx="1.5" fill="#6e5a4a"/><path d="M81.5 103.5 H90.5 M81.5 106 H90.5" stroke="#3a2e2a" stroke-width=".8"/>
-           <path d="M83 108 L89 108 L87.5 132 L86 135 L84.5 132Z" fill="#d7dbe2" stroke="#9aa1ad" stroke-width=".6"/><path d="M87.6 109 L86.6 130" stroke="#f4f6f9" stroke-width=".8"/></g>`:""}</g>${petIt?petIt.svg:""}</svg>`;
+           <path d="M83 108 L89 108 L87.5 132 L86 135 L84.5 132Z" fill="#d7dbe2" stroke="#9aa1ad" stroke-width=".6"/><path d="M87.6 109 L86.6 130" stroke="#f4f6f9" stroke-width=".8"/></g>`:""}</g>${petIt?petSvg(petIt):""}</svg>`;
 }
 window.FIG={PEOPLE:PEOPLE,ITEMS:ITEMS,figureSVG:figureSVG,fits:fits};
 })();
