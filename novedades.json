@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "id": "2026-12-08T01:12:46",
+   "es": "Vestuario: los compañeros ahora están pintados (perro, gato, gallina, oveja, caballo, vaca y pudú), y los trarilonko se ajustan a cada cara.",
+   "en": "Vestuario: companions are now painted (dog, cat, hen, sheep, horse, cow and pudu), and trarilonko fit each face."
+  },
+  {
    "id": "2026-12-08T01:09:15",
    "es": "Vestuario completo con arte pintado: Kallfürüngi, el kolü makuñ y los seis ikülla.",
    "en": "The Vestuario is now fully painted: Kallfürüngi, the kolü makuñ and the six ikülla."
