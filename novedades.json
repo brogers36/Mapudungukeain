@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "id": "2026-12-08T01:21:01",
+   "es": "Vestuario: trutruka, kullkull, pifilka, chincol y zorro pintados; la figura ya no queda tapada al desplazar la lista.",
+   "en": "Vestuario: painted trutruka, kullkull, pifilka, sparrow and fox; the figure no longer gets covered when you scroll the list."
+  },
+  {
    "id": "2026-12-08T01:12:46",
    "es": "Vestuario: los compañeros ahora están pintados (perro, gato, gallina, oveja, caballo, vaca y pudú), y los trarilonko se ajustan a cada cara.",
    "en": "Vestuario: companions are now painted (dog, cat, hen, sheep, horse, cow and pudu), and trarilonko fit each face."
