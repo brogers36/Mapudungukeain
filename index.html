@@ -1340,6 +1340,31 @@ Object.assign(GRAM,{
      ["iñche am trekayawkefulu",["alün tripantu am amulu","iñche am kimpanolu","fill kutran am mülelu"]]]}
 });
 
+// ===== Avanzado lesson on impeditive -fu- (Smeets 2008: 26.8, slot 8): the event took place but the expected result
+// did not follow, or a lasting situation has ended. Every sentence is attested in AVENUE (trimmed where the line runs
+// on); glosses follow the AVENUE Spanish tier.
+Object.assign(GRAM,{
+ fu:{G:{
+   "Amufuy escuelamu, asümlay tüfi.":["Iba a la escuela, pero no aprendía.","He went to school, but he didn't learn."],
+   "Anümkefun, feyta anülay.":["Lo plantaba, pero no brotó.","I would plant it, but it didn't sprout."],
+   "Ka femkafun welu, ngelay ñi chumun.":["También hice eso, pero no me hizo nada.","I did that too, but it did nothing for me."],
+   "Amukefun welu, chemlan.":["Iba, pero no me mejoré nada.","I kept going, but I didn't get any better."],
+   "Femkefun welu, femwekelan.":["Así lo hacía, pero ya no lo hago.","I used to do it that way, but I don't anymore."],
+   "Mülefuy ka, newe ngewelay.":["Había, pero ahora ya casi no hay.","There used to be some, but now there's hardly any."],
+   "Felefuy, feula ngewelay feychi dungu.":["Así era, pero ahora ya no hay esas cosas.","That's how it was, but those things are gone now."],
+   "Mülekefuy welu, amutuy kuyfi.":["Había, pero se fueron hace tiempo.","There used to be some, but they left long ago."],
+   "Niekafun, ñami.":["Lo tenía, pero se perdió.","I still had it, but it got lost."]},
+  L:[["Amufuy escuelamu, asümlay tüfi.",["Amukefun welu, chemlan.","Anümkefun, feyta anülay.","Femkefun welu, femwekelan."]],
+     ["Anümkefun, feyta anülay.",["Amufuy escuelamu, asümlay tüfi.","Niekafun, ñami.","Ka femkafun welu, ngelay ñi chumun."]],
+     ["Ka femkafun welu, ngelay ñi chumun.",["Amukefun welu, chemlan.","Femkefun welu, femwekelan.","Anümkefun, feyta anülay."]],
+     ["Amukefun welu, chemlan.",["Ka femkafun welu, ngelay ñi chumun.","Amufuy escuelamu, asümlay tüfi.","Mülekefuy welu, amutuy kuyfi."]],
+     ["Femkefun welu, femwekelan.",["Felefuy, feula ngewelay feychi dungu.","Ka femkafun welu, ngelay ñi chumun.","Amukefun welu, chemlan."]],
+     ["Mülefuy ka, newe ngewelay.",["Mülekefuy welu, amutuy kuyfi.","Felefuy, feula ngewelay feychi dungu.","Niekafun, ñami."]],
+     ["Felefuy, feula ngewelay feychi dungu.",["Mülefuy ka, newe ngewelay.","Femkefun welu, femwekelan.","Mülekefuy welu, amutuy kuyfi."]],
+     ["Mülekefuy welu, amutuy kuyfi.",["Mülefuy ka, newe ngewelay.","Niekafun, ñami.","Amufuy escuelamu, asümlay tüfi."]],
+     ["Niekafun, ñami.",["Mülefuy ka, newe ngewelay.","Anümkefun, feyta anülay.","Felefuy, feula ngewelay feychi dungu."]]]}
+});
+
 // ===== Intermedio II lesson on the question particle am (Smeets 2008: 32.2) =====
 // Every question is attested in AVENUE (spelling unified as in the game: l'awen' -> lawen); glosses follow the
 // AVENUE Spanish tier. Distractors are other questions of the lesson, so the learner tells them apart by the
@@ -2247,6 +2272,10 @@ const STAGES = [
     gen:()=>genGram("amlu",8), examples:()=>gramExamples("amlu").slice(0,8),
     rule:{es:"En una pregunta <b>am</b> pide un dato más preciso; en una afirmación, junto con un verbo en <b>-lu</b>, da la <b>causa</b>: “como…”, “ya que…”. <b>am</b> va temprano en la frase, después de la primera palabra, y el verbo termina en <b>-lu</b>: <b>iñchiñ am kim-no-lu</b> “como nosotros no sabemos”, <b>alün tripantu am amu-lu</b> “como han pasado muchos años”. Después suele venir lo que pasa por eso, a menudo con <b>feymu</b> “por eso”: <b>ew am kure-nge-lu iñche, …</b> “como ya me había casado, …”.",
           en:"In a question <b>am</b> asks for a more precise answer; in a statement, together with a verb in <b>-lu</b>, it gives the <b>reason</b>: “since…”, “as…”. <b>am</b> comes early, after the first word, and the verb ends in <b>-lu</b>: <b>iñchiñ am kim-no-lu</b> “since we don't know”, <b>alün tripantu am amu-lu</b> “since many years have gone by”. What follows is the result, often with <b>feymu</b> “so, therefore”: <b>ew am kure-nge-lu iñche, …</b> “since I had already married, …”."}},
+  { id:"fu", mt:"-fu-: amufuy, welu…", es:"Lo hizo, pero…: -fu-", en:"It happened, but…: -fu-", kind:"verb",
+    gen:()=>genGram("fu",8), examples:()=>gramExamples("fu").slice(0,8),
+    rule:{es:"<b>-fu-</b> dice que algo pasó, pero <b>no tuvo el resultado esperado</b>: <b>amu-fu-y escuelamu, asüm-la-y</b> “iba a la escuela, pero no aprendía”. Por eso muchas veces sigue <b>welu</b> “pero” y lo que salió mal: <b>femka-fu-n welu, ngelay ñi chumun</b>. Con algo que dura (tener, haber, ser así), <b>-fu-</b> dice que eso <b>ya terminó</b>: <b>müle-fu-y</b> “había (y ya no hay)”, <b>fele-fu-y</b> “así era”. Con <b>-ke-</b> es la costumbre de antes: <b>femke-fu-n</b> “así lo hacía”. Compara <b>amuy</b> “fue” con <b>amufuy</b> “fue (pero…)”. Muchas gramáticas llaman a <b>-fu-</b> pasado o copretérito; Smeets lo llama <b>impeditivo</b>.",
+          en:"<b>-fu-</b> says something happened but <b>did not have the expected result</b>: <b>amu-fu-y escuelamu, asüm-la-y</b> “he went to school, but he didn't learn”. So it is often followed by <b>welu</b> “but” and what went wrong: <b>femka-fu-n welu, ngelay ñi chumun</b>. With something lasting (having, being there, being so), <b>-fu-</b> says it <b>has ended</b>: <b>müle-fu-y</b> “there was (and there no longer is)”, <b>fele-fu-y</b> “that's how it was”. With <b>-ke-</b> it is a past habit: <b>femke-fu-n</b> “I used to do it”. Compare <b>amuy</b> “he went” with <b>amufuy</b> “he went (but…)”. Many grammars call <b>-fu-</b> a past tense; Smeets calls it the <b>impeditive</b>."}},
   { id:"imp", mt:"-nge, -chi, -pe", es:"Imperativo", en:"Commands", kind:"verb",
     gen:()=>genImp(8),
     examples:()=>[0,1,2].map(k=>impForm(IMP_VERBS[0],k)).concat([0,1,2].map(k=>impForm(IMP_VERBS[1],k))),
