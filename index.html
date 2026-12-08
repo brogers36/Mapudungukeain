@@ -1315,6 +1315,31 @@ Object.assign(GRAM,{
      ["mongelu",["mongey","machingelu","mülelu"]]]}
 });
 
+// ===== Avanzado lesson on am + -lu "since, as" (Smeets 2008: 32.2: in affirmative sentences am has causal meaning;
+// Salas 2006: 161-165, -lu ... am "because"). Every clause is attested in AVENUE (spelling unified as in the game:
+// inche -> iñche, l'awen' -> lawen); glosses follow the AVENUE Spanish tier.
+Object.assign(GRAM,{
+ amlu:{G:{
+   "iñche am kimpanolu":["como yo no lo conocía","since I didn't know it"],
+   "iñchiñ am kimnolu":["como nosotros no sabemos","since we don't know"],
+   "tüfa am newe iwekanolu":["como ahora ya casi no se come","since nowadays it is hardly eaten anymore"],
+   "kuyfi am femkenolu che":["como antes la gente no hacía esto","since long ago people didn't do this"],
+   "kuyfi am ngekenofulu feychi chadi":["como antes no había esa sal","since long ago there was no such salt"],
+   "fill kutran am mülelu":["como hay mucha enfermedad","since there is so much illness"],
+   "itrofill am mülefulu montañamu":["como había de todo en la montaña","since there was everything in the forest"],
+   "alün tripantu am amulu":["como han pasado muchos años","since many years have gone by"],
+   "iñche am trekayawkefulu":["como yo andaba caminando","since I used to walk around"]},
+  L:[["iñche am kimpanolu",["iñchiñ am kimnolu","iñche am trekayawkefulu","kuyfi am femkenolu che"]],
+     ["iñchiñ am kimnolu",["iñche am kimpanolu","fill kutran am mülelu","tüfa am newe iwekanolu"]],
+     ["tüfa am newe iwekanolu",["kuyfi am femkenolu che","iñchiñ am kimnolu","alün tripantu am amulu"]],
+     ["kuyfi am femkenolu che",["kuyfi am ngekenofulu feychi chadi","tüfa am newe iwekanolu","iñche am kimpanolu"]],
+     ["kuyfi am ngekenofulu feychi chadi",["kuyfi am femkenolu che","itrofill am mülefulu montañamu","fill kutran am mülelu"]],
+     ["fill kutran am mülelu",["itrofill am mülefulu montañamu","kuyfi am ngekenofulu feychi chadi","iñchiñ am kimnolu"]],
+     ["itrofill am mülefulu montañamu",["fill kutran am mülelu","alün tripantu am amulu","iñche am trekayawkefulu"]],
+     ["alün tripantu am amulu",["iñche am trekayawkefulu","tüfa am newe iwekanolu","itrofill am mülefulu montañamu"]],
+     ["iñche am trekayawkefulu",["alün tripantu am amulu","iñche am kimpanolu","fill kutran am mülelu"]]]}
+});
+
 // ===== Intermedio II lesson on the question particle am (Smeets 2008: 32.2) =====
 // Every question is attested in AVENUE (spelling unified as in the game: l'awen' -> lawen); glosses follow the
 // AVENUE Spanish tier. Distractors are other questions of the lesson, so the learner tells them apart by the
@@ -2218,6 +2243,10 @@ const STAGES = [
     gen:()=>genGram("lu",8), examples:()=>gramExamples("lu").filter(x=>/lu$/.test(x.m)).slice(0,8),
     rule:{es:"<b>-lu</b> convierte el verbo en una palabra que nombra a quien hace la acción: <b>kim-lu</b> “el que sabe”, <b>nie-lu</b> “el que tiene”, <b>machi-nge-lu</b> “la que es machi”. Va al final, donde iría la persona (<b>kim-i</b> “sabe”, <b>kim-lu</b> “el que sabe”). En AVENUE también dice cuándo o por qué pasa algo: <b>winka aku-lu faw</b> “cuando los winka llegaron acá”, <b>kutran-lu iñche</b> “cuando me enfermé”, <b>kim-no-lu</b> “por no saber”. La negación es <b>-no-</b>, no <b>-la-</b>: <b>kim-no-lu</b> “el que no sabe”, <b>nie-no-lu</b> “el que no tiene”. Con <b>-nge-</b> nombra a quien recibe la acción: <b>elu-nge-lu</b> “al que le dieron”, <b>kim-nge-lu</b> “lo que se sabe”. Puede llevar <b>-ke-</b> y <b>-fu-</b>: <b>müle-ke-lu</b> “lo que suele haber”, <b>müle-fu-lu</b> “lo que había”.",
           en:"<b>-lu</b> turns the verb into a word naming whoever does the action: <b>kim-lu</b> “the one who knows”, <b>nie-lu</b> “the one who has”, <b>machi-nge-lu</b> “the one who is a machi”. It goes at the end, where the person ending would go (<b>kim-i</b> “she/he knows”, <b>kim-lu</b> “the one who knows”). In AVENUE it also says when or why something happens: <b>winka aku-lu faw</b> “when the winka arrived here”, <b>kutran-lu iñche</b> “when I fell ill”, <b>kim-no-lu</b> “not knowing”. Its negation is <b>-no-</b>, not <b>-la-</b>: <b>kim-no-lu</b> “the one who doesn't know”, <b>nie-no-lu</b> “the one who has none”. With <b>-nge-</b> it names the one the action is done to: <b>elu-nge-lu</b> “the one who was given (something)”, <b>kim-nge-lu</b> “what is known”. It can take <b>-ke-</b> and <b>-fu-</b>: <b>müle-ke-lu</b> “what there usually is”, <b>müle-fu-lu</b> “what there used to be”."}},
+  { id:"amlu", mt:"am … -lu", es:"Como…, ya que…: am + -lu", en:"Since…, as…: am + -lu", kind:"verb",
+    gen:()=>genGram("amlu",8), examples:()=>gramExamples("amlu").slice(0,8),
+    rule:{es:"En una pregunta <b>am</b> pide un dato más preciso; en una afirmación, junto con un verbo en <b>-lu</b>, da la <b>causa</b>: “como…”, “ya que…”. <b>am</b> va temprano en la frase, después de la primera palabra, y el verbo termina en <b>-lu</b>: <b>iñchiñ am kim-no-lu</b> “como nosotros no sabemos”, <b>alün tripantu am amu-lu</b> “como han pasado muchos años”. Después suele venir lo que pasa por eso, a menudo con <b>feymu</b> “por eso”: <b>ew am kure-nge-lu iñche, …</b> “como ya me había casado, …”.",
+          en:"In a question <b>am</b> asks for a more precise answer; in a statement, together with a verb in <b>-lu</b>, it gives the <b>reason</b>: “since…”, “as…”. <b>am</b> comes early, after the first word, and the verb ends in <b>-lu</b>: <b>iñchiñ am kim-no-lu</b> “since we don't know”, <b>alün tripantu am amu-lu</b> “since many years have gone by”. What follows is the result, often with <b>feymu</b> “so, therefore”: <b>ew am kure-nge-lu iñche, …</b> “since I had already married, …”."}},
   { id:"imp", mt:"-nge, -chi, -pe", es:"Imperativo", en:"Commands", kind:"verb",
     gen:()=>genImp(8),
     examples:()=>[0,1,2].map(k=>impForm(IMP_VERBS[0],k)).concat([0,1,2].map(k=>impForm(IMP_VERBS[1],k))),
