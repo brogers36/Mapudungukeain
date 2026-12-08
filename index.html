@@ -1315,6 +1315,38 @@ Object.assign(GRAM,{
      ["mongelu",["mongey","machingelu","mülelu"]]]}
 });
 
+// ===== Intermedio II lesson on the question particle am (Smeets 2008: 32.2) =====
+// Every question is attested in AVENUE (spelling unified as in the game: l'awen' -> lawen); glosses follow the
+// AVENUE Spanish tier. Distractors are other questions of the lesson, so the learner tells them apart by the
+// question word and the verb.
+Object.assign(GRAM,{
+ am:{G:{
+   "Chem pingi am?":["¿Cómo se llama, entonces?","So what is it called?"],
+   "Chew am müli tañi püñeñ?":["¿Y dónde está mi hija?","So where is my daughter?"],
+   "Chumal am ngillatukefuy che?":["¿Para qué hacía rogativas la gente?","What did people pray (ngillatun) for?"],
+   "Chungelu am llükakeymi?":["¿Por qué te da miedo?","Why are you afraid?"],
+   "Chumimi am?":["¿Qué te pasó?","What happened to you?"],
+   "Chem kutran am nieymi?":["¿Qué enfermedad tienes?","What illness do you have?"],
+   "Chem dungu am miawülimi?":["¿Qué asunto andas trayendo?","What business brings you around?"],
+   "Iñi am kimi?":["¿Quién sabrá?","Who knows?"],
+   "Fey chemmu am?":["¿Y eso por qué?","And why is that?"],
+   "Chumlefuymi am?":["¿Cómo has estado?","How have you been?"],
+   "Niy lawen am?":["¿Tiene remedio?","Is there a remedy for it?"],
+   "Kom kümelkaley am?":["¿Están todos bien?","Is everyone well?"]},
+  L:[["Chem pingi am?",["Chem kutran am nieymi?","Iñi am kimi?","Chumimi am?"]],
+     ["Chew am müli tañi püñeñ?",["Chem pingi am?","Kom kümelkaley am?","Chumlefuymi am?"]],
+     ["Chumal am ngillatukefuy che?",["Chungelu am llükakeymi?","Fey chemmu am?","Chem dungu am miawülimi?"]],
+     ["Chungelu am llükakeymi?",["Chumal am ngillatukefuy che?","Chumimi am?","Fey chemmu am?"]],
+     ["Chumimi am?",["Chumlefuymi am?","Chungelu am llükakeymi?","Chem kutran am nieymi?"]],
+     ["Chem kutran am nieymi?",["Niy lawen am?","Chem dungu am miawülimi?","Chumimi am?"]],
+     ["Chem dungu am miawülimi?",["Chem kutran am nieymi?","Chumal am ngillatukefuy che?","Chew am müli tañi püñeñ?"]],
+     ["Iñi am kimi?",["Fey chemmu am?","Chem pingi am?","Chew am müli tañi püñeñ?"]],
+     ["Fey chemmu am?",["Iñi am kimi?","Chungelu am llükakeymi?","Chumal am ngillatukefuy che?"]],
+     ["Chumlefuymi am?",["Chumimi am?","Kom kümelkaley am?","Chem pingi am?"]],
+     ["Niy lawen am?",["Kom kümelkaley am?","Chem kutran am nieymi?","Chumimi am?"]],
+     ["Kom kümelkaley am?",["Niy lawen am?","Chumlefuymi am?","Chew am müli tañi püñeñ?"]]]}
+});
+
 // ===== Experto lessons on two noun-forming suffixes: -fe "the one who does it (as a trade or habit)" and
 // -we "the place or the means for doing it" (Smeets: agentive and instrumental nominalizers).
 // Every form is attested in AVENUE (M-line counts in the comments, spellings unified as in the game:
@@ -2020,6 +2052,10 @@ const STAGES = [
   { id:"chem", mt:"Chem?", es:"Palabras para preguntar", en:"Question words", kind:"scene", words:[
     {m:"chem",es:"¿qué?",en:"what?"},{m:"iney",es:"¿quién?",en:"who?"},{m:"chew",es:"¿dónde?",en:"where?"},
     {m:"chumül",es:"¿cuándo?",en:"when?"},{m:"chumngelu",es:"¿por qué?",en:"why?"},{m:"tunten",es:"¿cuánto(s)?",en:"how much? how many?"}]},
+  { id:"am", mt:"Chem am?", es:"Preguntar con am", en:"Asking with am", kind:"verb",
+    gen:()=>genGram("am",8), examples:()=>gramExamples("am").slice(0,8),
+    rule:{es:"<b>am</b> es una partícula que acompaña muchas preguntas. Se usa cuando quien pregunta ya sabe algo de la situación y quiere un dato más preciso, o para mostrar sorpresa: <b>Chem pingi am?</b> “¿Cómo se llama, entonces?”, <b>Chew am müli tañi püñeñ?</b> “¿Y dónde está mi hija?”. Suele ir después de la palabra para preguntar (<b>chem am</b>, <b>chew am</b>, <b>chumal am</b>) o al final (<b>Chumlefuymi am?</b>). También sirve en preguntas de sí o no: <b>Niy lawen am?</b> “¿Tiene remedio?”. En español se parece a “pues”, “entonces” o “acaso”. (<b>iñi</b> es otra forma de <b>iney</b> “¿quién?”.)",
+          en:"<b>am</b> is a particle that goes with many questions. Speakers use it when they already know something about the situation and want a more precise answer, or to show surprise: <b>Chem pingi am?</b> “So what is it called?”, <b>Chew am müli tañi püñeñ?</b> “So where is my daughter?”. It usually follows the question word (<b>chem am</b>, <b>chew am</b>, <b>chumal am</b>) or comes at the end (<b>Chumlefuymi am?</b>). It also works in yes/no questions: <b>Niy lawen am?</b> “Is there a remedy for it?”. In English it is close to “so…?” or “then…?”. (<b>iñi</b> is another form of <b>iney</b> “who?”.)"}},
   { id:"adj", mt:"Pu dungu ñi felen", es:"Cómo son las cosas", en:"Describing things", kind:"pic", words:[
     {m:"pichi",pic:{svg:ICON.small},es:"pequeño",en:"small"},{m:"fücha",pic:{svg:ICON.big},es:"grande",en:"big"},
     {m:"küme",pic:"👍",es:"bueno",en:"good"},{m:"kochi",pic:"😋🍯",es:"dulce",en:"sweet"},
