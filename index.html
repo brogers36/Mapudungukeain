@@ -1315,6 +1315,67 @@ Object.assign(GRAM,{
      ["mongelu",["mongey","machingelu","mülelu"]]]}
 });
 
+// ===== Experto lessons on two noun-forming suffixes: -fe "the one who does it (as a trade or habit)" and
+// -we "the place or the means for doing it" (Smeets: agentive and instrumental nominalizers).
+// Every form is attested in AVENUE (M-line counts in the comments, spellings unified as in the game:
+// l'awen' -> lawen, chilkatuwe -> chillkatuwe, weupife -> wewpife); glosses follow the AVENUE Spanish tier.
+Object.assign(GRAM,{
+ fe:{G:{
+   "lawentuchefe":["el que da remedios a la gente","the one who gives people remedies (healer)"],        // 70
+   "ngütamchefe":["componedor de huesos","bonesetter"],                                                  // 22
+   "ngillatufe":["el que hace la rogativa (ngillatun)","the one who leads the ngillatun prayer"],        // 15
+   "weñefe":["ladrón","thief"],                                                                          // 12
+   "püñeñelchefe":["partera","midwife"],                                                                 // 12
+   "wewpife":["orador","orator, public speaker"],                                                        // 9
+   "dungumachife":["el que habla por la machi","the machi's spokesman"],                                 // 4
+   "kudefe":["jugador, apostador","player, gambler"],                                                    // 3
+   "pütufe":["tomador, el que bebe","drinker"],                                                          // 6
+   "kimeltuchefe":["profesor, el que enseña","teacher"],                                                 // 3
+   "chillkatufe":["estudioso, el que estudia","scholar, one who studies"],                               // 2
+   "lawentun":["curar con remedios","to treat with remedies"],                                           // 60
+   "ngillatun":["la rogativa; hacer rogativa","the ngillatun prayer; to pray"],                          // 293
+   "ngillatuwe":["lugar de la rogativa","the place of the ngillatun"],                                   // 23
+   "wewpin":["el discurso (wewpin)","the formal speech (wewpin)"],                                       // 8
+   "kuden":["jugar, apostar","to play, to gamble"],                                                      // 4
+   "pütun":["beber, tomar","to drink"],                                                                  // 4
+   "kimeltuwe":["para enseñar; kimeltuwe ruka: casa donde se enseña","for teaching; kimeltuwe ruka: house where one is taught"], // 6
+   "chillkatuwe":["para estudiar; chillkatuwe ruka: escuela","for studying; chillkatuwe ruka: school"],  // 23
+   "chillkatun":["estudiar","to study"],                                                                 // 5
+   "machi":["machi","machi"]},                                                                           // 2642
+  L:[["lawentuchefe",["lawentun","ngütamchefe","püñeñelchefe"]],["ngütamchefe",["lawentuchefe","püñeñelchefe","ngillatufe"]],
+     ["püñeñelchefe",["ngütamchefe","lawentuchefe","kimeltuchefe"]],["ngillatufe",["ngillatun","ngillatuwe","wewpife"]],
+     ["weñefe",["kudefe","pütufe","wewpife"]],["wewpife",["wewpin","ngillatufe","dungumachife"]],["kudefe",["kuden","weñefe","pütufe"]],
+     ["pütufe",["pütun","kudefe","weñefe"]],["kimeltuchefe",["kimeltuwe","chillkatufe","chillkatuwe"]],
+     ["dungumachife",["machi","wewpife","ngillatufe"]],["chillkatufe",["chillkatuwe","kimeltuchefe","chillkatun"]]]},
+ we:{G:{
+   "ngillatuwe":["lugar de la rogativa (ngillatun)","the place where the ngillatun prayer is held"],     // 23
+   "chillkatuwe":["para estudiar; chillkatuwe ruka: escuela","for studying; chillkatuwe ruka: school"],  // 23
+   "mongewe":["lo que da para vivir, el sustento","means of living, livelihood"],                        // 16
+   "paliwe":["cancha de palin","palin field"],                                                           // 6
+   "papeltuwe":["para el estudio; papeltuwe ruka: escuela","for schooling; papeltuwe ruka: school"],    // 6
+   "kimeltuwe":["para enseñar; kimeltuwe ruka: casa donde se enseña","for teaching; kimeltuwe ruka: house where one is taught"], // 6
+   "rapituwe":["(remedio) para vomitar","(remedy) for vomiting"],                                       // 4
+   "piwketuwe":["(remedio) para el corazón","(remedy) for the heart"],                                   // 4
+   "trariwe":["faja, lo que amarra","sash, what ties"],                                                  // 3
+   "ngillatun":["la rogativa; hacer rogativa","the ngillatun prayer; to pray"],                          // 293
+   "ngillatufe":["el que hace la rogativa","the one who leads the ngillatun prayer"],                    // 15
+   "chillkatun":["estudiar","to study"],                                                                 // 5
+   "chillkatufe":["estudioso, el que estudia","scholar, one who studies"],                               // 2
+   "kimeltun":["enseñanza; enseñar","teaching; to teach"],                                               // 6
+   "kimeltuchefe":["profesor, el que enseña","teacher"],                                                 // 3
+   "papel":["papel","paper"],                                                                            // 140
+   "palin":["el palin (el juego)","palin (the game)"],                                                   // 12
+   "rapin":["vomitar","to vomit"],                                                                       // 28
+   "piwke":["corazón","heart"],                                                                          // 221
+   "mongen":["la vida; vivir","life; to live"],                                                          // 1337
+   "trari":["lo amarro / lo amarré","I tie / tied it"],                                                  // 27
+   "lawentuchefe":["el que da remedios a la gente","the one who gives people remedies (healer)"]},       // 70
+  L:[["ngillatuwe",["ngillatun","ngillatufe","paliwe"]],["chillkatuwe",["chillkatun","chillkatufe","kimeltuwe"]],
+     ["papeltuwe",["papel","chillkatufe","kimeltuchefe"]],["kimeltuwe",["kimeltun","kimeltuchefe","chillkatuwe"]],
+     ["paliwe",["palin","ngillatuwe","trariwe"]],["rapituwe",["rapin","piwketuwe","lawentuchefe"]],
+     ["piwketuwe",["piwke","rapituwe","mongewe"]],["mongewe",["mongen","piwketuwe","trariwe"]],["trariwe",["trari","paliwe","mongewe"]]]}
+});
+
 // ===== Two Kimche lessons on the unreal condition: -fu-l- (fule) and -lle-fu-l- (llefule) =====
 // Every form is attested in AVENUE (counts from avtypes.json in the comments); none is built by rule.
 Object.assign(GRAM,{
@@ -2133,6 +2194,14 @@ const STAGES = [
     examples:()=>DERIV.map(d=>({m:`${d.n} → ${d.n+d.suf}`,es:d.es,en:d.en})),
     rule:{es:"Un sustantivo se vuelve verbo. Con <b>-n</b> (tras consonante <b>-ün</b>) se hace o se produce lo que nombra: <b>ruka → rukan</b> “hacer una casa”. Con <b>-tu-n</b> se consume o se usa: <b>kofke → kofketun</b> “comer pan”. Compara <b>kofken</b> “hacer pan”.",
           en:"A noun becomes a verb. With <b>-n</b> (<b>-ün</b> after a consonant) you make or produce what it names: <b>ruka → rukan</b> “to build a house”. With <b>-tu-n</b> you consume or use it: <b>kofke → kofketun</b> “to eat bread”. Compare <b>kofken</b> “to make bread”."}},
+  { id:"fe", mt:"-fe: weñefe, wewpife", es:"El que lo hace: -fe", en:"The one who does it: -fe", kind:"verb",
+    gen:()=>genGram("fe",8), examples:()=>gramExamples("fe").slice(0,8),
+    rule:{es:"<b>-fe</b> nombra a la persona que hace algo por oficio o por costumbre: <b>ngillatu-fe</b> “el que hace la rogativa”, <b>wewpi-fe</b> “orador”, <b>weñe-fe</b> “ladrón”. Con <b>-che-</b> (gente) antes, es quien lo hace a otras personas: <b>lawen-tu-che-fe</b> “el que da remedios a la gente”, <b>kimel-tu-che-fe</b> “profesor”. Así se llaman también varios personajes del Vestuario: <b>pali-fe</b>, <b>witral-fe</b>, <b>challwa-fe</b>. Compara <b>-lu</b>: <b>kim-lu</b> es “el que sabe” ahora; <b>-fe</b> es quien lo hace siempre.",
+          en:"<b>-fe</b> names the person who does something as a trade or a habit: <b>ngillatu-fe</b> “the one who leads the prayer”, <b>wewpi-fe</b> “orator”, <b>weñe-fe</b> “thief”. With <b>-che-</b> (people) before it, it is someone who does it for others: <b>lawen-tu-che-fe</b> “the one who gives people remedies”, <b>kimel-tu-che-fe</b> “teacher”. Several Vestuario characters are named this way: <b>pali-fe</b>, <b>witral-fe</b>, <b>challwa-fe</b>. Compare <b>-lu</b>: <b>kim-lu</b> is “the one who knows” now; <b>-fe</b> is someone who always does it."}},
+  { id:"we", mt:"-we: paliwe, ngillatuwe", es:"El lugar o el medio: -we", en:"The place or the means: -we", kind:"verb",
+    gen:()=>genGram("we",8), examples:()=>gramExamples("we").slice(0,8),
+    rule:{es:"<b>-we</b> nombra el lugar donde se hace algo o el medio con que se hace: <b>ngillatu-we</b> “lugar de la rogativa”, <b>pali-we</b> “cancha de palin”, <b>trari-we</b> “faja” (lo que amarra). Muchas veces va antes de otra palabra: <b>chillkatu-we ruka</b> “casa de estudio, escuela”, <b>rapi-tu-we lawen</b> “remedio para vomitar”. Compara las tres: <b>ngillatun</b> la acción, <b>ngillatu-fe</b> la persona, <b>ngillatu-we</b> el lugar.",
+          en:"<b>-we</b> names the place where something is done or the means it is done with: <b>ngillatu-we</b> “the place of the prayer”, <b>pali-we</b> “palin field”, <b>trari-we</b> “sash” (what ties). It often comes before another word: <b>chillkatu-we ruka</b> “house of study, school”, <b>rapi-tu-we lawen</b> “remedy for vomiting”. Compare all three: <b>ngillatun</b> the act, <b>ngillatu-fe</b> the person, <b>ngillatu-we</b> the place."}},
   { id:"fi", mt:"-fi-", es:"Objeto de 3.ª persona", en:"Third-person object", kind:"verb",
     gen:()=>genFi(8),
     examples:()=>[0,1,2].map(p=>fiForm(FI[0],false,p)).concat([0,1,2].map(p=>fiForm(FI[0],true,p)),[0,1,2].map(p=>fiForm(FI[4],false,p))),
