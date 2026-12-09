@@ -800,7 +800,7 @@ function cards(set,dir){
       <div class="flip" id="card" role="button" tabindex="0" aria-label="${L("Voltear la tarjeta","Flip the card")}"><div class="face">
         ${e.pic?`<span class="pic">${esc(e.pic)}</span>`:""}<p class="prompt" style="padding:0;background:none"><span class="big">${esc(front)}</span></p>
         <p class="muted" id="backS">${L("Toca para ver","Tap to reveal")}</p></div></div>
-      <div class="row" id="gr" style="justify-content:center" hidden><button class="btn ghost" id="no">${L("Otra vez","Again")}</button><button class="btn" id="yes">${L("Lo sabía","I knew it")}</button></div>`;
+      <div class="row" id="gr" style="justify-content:center" hidden><button class="btn ghost" id="no">${L("Otra vez","Again")}</button><button class="btn" id="yes">${L("Lo sé","I know it")}</button></div>`;
     bindCommon();
     const c=document.getElementById("card"); const rev=()=>{ document.getElementById("backS").innerHTML=`<span style="font-size:1.25rem;color:var(--ink)">${esc(backS)}</span>`; document.getElementById("gr").hidden=false; };
     c.onclick=rev; c.onkeydown=ev=>{ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); rev(); } };
