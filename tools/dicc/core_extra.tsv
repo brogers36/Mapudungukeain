@@ -144,7 +144,7 @@ rume	rume	adv	muy; (con negación) ni, nunca	very; (with negation) not even, nev
 reke	reke	posp	como, parecido a	like, similar to	func
 mew	mew	posp	en, a, por, con (posposición)	in, at, by, with (postposition)	func
 nga	nga	part	partícula de énfasis	emphatic particle	func
-am	am	part	partícula de pregunta o énfasis	question or emphasis particle	func
+am	-	part	partícula de pregunta o énfasis	question or emphasis particle	func
 anta	-	part	pues, entonces (partícula)	so, then (particle)	func
 piam	piam	part	dicen que, se cuenta que	they say, it is told	func
 newe	newe	adv	(con negación) no mucho, no muy	(with negation) not much, not very	func
@@ -193,3 +193,6 @@ lawentuchefe	-	s	administrador de medicina a la gente (lawen-tu- + che + -fe)	on
 lawentun	-	v	administrar o usar medicina (lawen + -tu-)	to administer or use medicine (lawen + -tu-)	plant
 pital	-	s	hospital (del español); pital mu «en, cerca del hospital»	hospital (from Spanish); pital mu "at, near the hospital"	lugar
 femechi	-	adv	así, de esa manera	like that, that way	func
+kay	-	conj	y, también; pues	and, also; then, well	func
+yen	yen	v	llevar	to carry, to take (along)	verb
+lewfü	ḻewfü	s	río	river	nat

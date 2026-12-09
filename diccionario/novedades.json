@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "id": "2026-12-09T00:21:16",
+   "es": "Las palabras frecuentes muestran ahora su sentido común primero (rume, kay, yen, lewfü), con traducción al inglés, y se limpiaron textos dañados del escaneo de Augusta.",
+   "en": "Common words now show their everyday sense first (rume, kay, yen, lewfü), with English, and damaged text from the Augusta scan was cleaned up."
+  },
+  {
    "id": "2026-12-03T22:12:42",
    "es": "El analizador glosa -pu- como locativo (LOC, «allá») y ya no como «hacia acá»; ngellipu-/llellipu- «rogar» queda entero, depue es la palabra española «después», y formas como fele-ru-pu-y muestran el compuesto -rpu-.",
    "en": "The analyser now glosses -pu- as the locative (LOC, 'there') rather than 'hither'; ngellipu-/llellipu- 'pray' stays whole, depue is Spanish 'después', and forms like fele-ru-pu-y show the composite -rpu-."

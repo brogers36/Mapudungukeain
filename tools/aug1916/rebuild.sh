@@ -27,5 +27,6 @@ python3 align.py $O/raw.json $S/keys2019.json $O/al.json
 python3 build16.py $O/al.json $S/avenue_words.json $S/keys2019.json $O/e16.json
 python3 confirm.py $O/e16.json $S/keys2019.json $DIG $O/e16c.json
 python3 finish16.py $O/e16c.json $O
+python3 limpieza16.py $O/augusta1916_entries.json $O/limpieza.tsv
 python3 build_es16.py $O/raw2.json $S/avenue_words.json $S/keys2019.json $O/augusta1916_entries.json $O/augusta1916_es.json
 echo "rebuilt in $O"

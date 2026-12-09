@@ -15,6 +15,7 @@ El diccionario (`diccionario/`) es una app aparte que vive en el mismo sitio que
 | `loan_stems.json`, `loan_en.tsv` | las 246 raíces tomadas del español que conoce el analizador, con su forma principal, variantes e inglés |
 | `motor_patches.js`, `motor_edits.json` | dictámenes aplicados a la copia del analizador que usa el diccionario |
 | `rootfreq.json` | frecuencia en el corpus AVENUE sumada por raíz |
+| `sentidos.tsv` | qué homógrafo de Augusta se queda con la frecuencia de su raíz (los demás quedan en 0), y significados breves e inglés corregidos de palabras frecuentes |
 | `revisiones.json` | (opcional) las decisiones exportadas desde la copia maestra |
 
 ## Derechos

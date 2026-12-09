@@ -41,6 +41,11 @@ def short(t):
     t = re.sub(r'^((?:(?:s|n|tr|r|a|adj|adv|partíc|interj|rec|ger|num|pron|conj|c|v|ant|t)\.\s*,?\s*(?:y\s+)?)+)', lambda m: m.group(1).replace(',', ' '), t)
     t = re.sub(r'^=\s*([^\s.,;]+)[.,]?\s*$', r'▹ \1', t)
     t = re.sub(r'^\((?:del esp\.|de |ger\. de|rz\.|probabl\.|lit\.|pl\.)[^)]*\)\s*', '', t.strip())
+    # an opening note in parentheses ((der. de ad), (comp. de ...), (rz. castell.), (V. Dükon)) is skipped: its abbreviation
+    # point used to end the short meaning there, leaving «(der» or «(comp» (2026-12-08)
+    t = re.sub(r'^((?:(?:s|n|tr|r|a|adj|adv|partíc|interj|rec|ger|num|pron|conj|c|v|ant|t)\.\s*,?\s*(?:y\s+)?)*)(?:\((?:der|comp|rz|ru|rL|prob|probabl|V|v|expr|expres|exp|adj|U|Ú|contracc|pl)\.[^()]*\)|\(ant\.\s[^()]+\))[\s,]*', r'\1', t)
+    m = re.match(r'^V\.\s*([^\s.,;]+)', LABS.sub('', t).strip())   # «V. traf.»: Augusta's «véase»
+    if m and len(LABS.sub('', t)) < 60: return 'Véase la gramática de Augusta' if m.group(1) == 'Gr' else 'Véase ' + m.group(1)
     m = re.match(r'^▹\s*([^.;]+)', LABS.sub('', t))
     if m and len(LABS.sub('', t)) < 60: return 'Véase ' + m.group(1).strip()
     t = re.sub(r'^[\s:;,.·]+', '', LABS.sub('', t))   # no stray punctuation left by a stripped label
@@ -176,6 +181,27 @@ def ocrfix(t):
     return re.sub(r'[A-Za-zÁÉÍÓÚÑÜáéíóúñüḻṉṯ]+', lambda m: OCRFIX.get(m.group(0).lower(), m.group(0)) if m.group(0).lower() in OCRFIX else m.group(0), t)
 for e in A:
     if e.get('o') is None: e['d'] = ocrfix(e['d']); e['s'] = ocrfix(e['s'])
+# senses of frequent words (sentidos.tsv): which homograph keeps the AVENUE count, and fixed short meanings and English
+nsen = 0
+if os.path.exists(P('sentidos.tsv')):
+    SEN = {}
+    for line in open(P('sentidos.tsv'), encoding='utf-8'):
+        if not line.strip() or line.startswith('#'): continue
+        c = (line.rstrip('\n').split('\t') + [''] * 5)[:5]
+        SEN[c[0]] = c
+    for e in A:
+        c = SEN.get(e['id'])
+        if not c: continue
+        if c[1] != '': e['f'] = int(c[1])
+        if c[2]: e['p'] = c[2]
+        if c[3]: e['s'] = c[3]
+        if c[4]: e['en'] = c[4]
+        nsen += 1
+    miss = set(SEN) - {e['id'] for e in A}
+    if miss: print('sentidos.tsv: ids not found', sorted(miss))
+for e in A:   # «= mollfün»: Augusta's equivalence
+    m = re.fullmatch(r'= ([^\s,;()]+)', e['s'])
+    if m and not e['en']: e['en'] = 'same as ' + m.group(1)
 # reviewer decisions
 nrev = 0
 for e in core + A:

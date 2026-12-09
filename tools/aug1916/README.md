@@ -15,6 +15,7 @@ python3 align.py raw.json keys2019.json al.json # forma de cada titular y subfor
 python3 build16.py al.json avenue_words.json keys2019.json e16.json   # una entrada por titular y subforma; ortografía a Unificado
 python3 confirm.py e16.json keys2019.json DIGITAL.json e16c.json     # confirma cada titular por su definición
 python3 finish16.py e16c.json .                 # augusta1916_entries.json, augusta1916_verified.json
+python3 limpieza16.py augusta1916_entries.json limpieza.tsv   # subformas mal ubicadas, formas ilegibles, etiquetas
 ```
 
 `keys2019.json` es solo la lista ordenada de titulares de la edición digital (formas de palabras) y `DIGITAL.json` se
@@ -52,6 +53,14 @@ además el **Suplemento al tomo I** (13 páginas), que el del Internet Archive n
 - `ocrtrain/`: modelo de Tesseract entrenado con el alfabeto de Augusta (`aug.traineddata`), sus líneas y su
   transcripción. Desde noviembre de 2026 los dos ejemplares se leen con ese modelo y no con `spa`; `rebuild.sh` corre
   todos los pasos (las dos votaciones, el Suplemento, `split.py` … `build_es16.py`) en una carpeta aparte.
+
+## Limpieza (`limpieza16.py`, diciembre de 2026)
+
+- Subformas que la alineación dejó bajo una terminación sola (chi, pun, pum, nün, tun, lün) vuelven a su grupo
+  (fenṯechi, fenṯedüngun, fenṯepun, fenṯepuṉ, fenṯenün, pichiwün, düngulün).
+- «[forma ilegible en el escaneo]» se quita cuando el texto que sigue ya da la forma; la subentrada se elimina cuando
+  solo queda la marca y una palabra suelta; en los demás casos queda y el informe la lista para revisarla en el escaneo.
+- Etiquetas impresas dos veces («s.. la red») y «—=» por «=».
 
 ## Límites conocidos
 

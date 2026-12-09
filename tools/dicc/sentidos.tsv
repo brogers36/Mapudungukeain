@@ -1,0 +1,129 @@
+# Senses of frequent Augusta words (2026-12-08). The AVENUE count belongs to a root, and build_dict.py gives it to every
+# headword with that root: rume 'angosto' and rumen 'pasar allá' got the 8,562 uses of rume 'ni, siquiera'. Here the
+# count stays with the sense speakers use and the other homographs get 0; short meanings and English are fixed where
+# the scan or the drafted English landed on the wrong sense. Empty field = keep.
+# id	f	p	s	en
+a:feyün	0			same as fein
+a:ka~3	0		partícula interpuesta: todavía	(within a verb) still
+a:rume	0			narrow
+a:rume~2				at least, even; (with negation) not even
+a:rume~3				extremely, very
+a:rumen	0
+a:küme	0
+a:pun	0		llegar allá (= puwün)	to arrive there (= puwün)
+a:pichi	0			a shrub (Fabiana imbricata)
+a:welun	0
+a:welu		conj	pero, mas
+a:kay			y, pues	and; then, well
+a:kay~2	0			chupón (Greigia sphacelata), a spiny bromeliad
+a:mapun	0
+a:chawün	0
+a:wedan	0
+a:weda			malo
+a:kon	0
+a:kon~2	0			opponent (in a game)
+a:rupa	0			(after an adjective) of the thickness or width stated
+a:rupa~2				time (occasion), as in 'three times'
+a:tun	0			to jump toward someone; to spin the spindle with the fingers; to blink
+a:petun	0
+a:ya~2	0			to sin, to offend
+a:we~3	0			ugh! (displeasure)
+a:chewün	0
+a:longkon	0
+a:kachun	0
+a:mu~2	0			(in some areas) very
+a:me~2	0			animal dung
+a:ke				(after attributive adjectives) partitive plural: some; (within a verb) habitually
+a:ke~2	0			liver (of animals)
+a:mollfüñün	0			same as mollfün
+a:dew	0			huique, a very poisonous shrub
+a:dew~2				already (short for dewma)
+a:dew~3				made, finished
+a:dewün				to be finished, to be done
+a:pütrü~2	0			same as pütrü
+a:man~2	0			to make offers to someone
+a:wünün	0
+a:wüño				palin stick (hooked at one end, to drive the ball)
+a:wüñon			tener su principio; volver	to originate; to come back, to return
+a:maw	0			rope of ñocha or üweñ fiber
+a:mawün	0
+a:müchay~2	0			michay shrub (a barberry)
+a:pan	0			to go with the current
+a:mon~2	0			the postposition mew used as a verb (Panguipulli)
+a:künu	0			speaking through the nose
+a:künu~2				(within a verb) to do first or meanwhile; to help do
+a:lewfü	0			(proper name) an ancestral spirit the machi invoke
+a:am	0			the shadow or soul of a dead person
+a:chüllüm	0
+a:trar			el pus	pus; milky sap
+a:trarün			atar, amarrar; echar pus	to tie, to fasten; to fester
+a:ye				(within a verb) pluralizes the subject of intransitive verbs
+a:tu			partícula interpuesta: vuelta al estado anterior	(within a verb) back, again: return to a former state
+a:pe			partícula de duda (quizás)
+a:femün			hacer así, hacerlo
+a:felen			ser así, estar así
+a:chumün			hacer qué, estar cómo
+a:küpa			(antepuesto a verbos) querer, tener ganas de
+a:ina			junto a, cerca de; la cercanía
+a:ma			partícula interpuesta (véase la gramática de Augusta)
+a:mo				= mew, mu (in, at)
+a:püd		adj
+a:püdün				to be or become thick
+a:yafün				to be more, to be left over
+a:pür				immediately, suddenly
+a:pür~2				dyed
+a:püra			raíz de püran, subir
+a:pukemün			pasar el invierno
+a:pülku			chicha, bebida
+a:afkentu			sin cesar, continuamente
+a:kako			pelado (trigo o cebada para mote)
+a:perimontun			tener visiones
+a:pepika			= pepi
+a:ilon			comer carne (= ilotun)
+a:allush		adj
+a:fachi			Véase fa	See fa
+a:entun			sacar (también nentun)
+a:fewla			ahora
+a:ngülam			el consejo
+a:awar			el haba
+a:pidku			Véase pishku
+a:engün			ellos, ellas (más de dos)
+a:engu			ellos dos, ellas dos
+a:ama			= kam ta
+a:anta			= kamta (pues, entonces)	then, well (= kamta)
+a:chunten			= tunten (¿cuánto?)	how much? how many? (= tunten)
+a:alü				much, a lot
+a:alwe				the dead; the soul of a dead person
+a:are				heat; fever
+a:are~2				very hot, warm
+a:datun				to cure, to treat with medicine
+a:din				to reach (= fin)
+a:fin			alcanzar (= din)	to reach (= din)
+a:doy				more
+a:fachantü				today, this day
+a:falta				(re falta) in vain, for nothing
+a:foye			el canelo (foyge)	canelo, the sacred tree (Drimys winteri)
+a:fukuñ				liver (Huapi)
+a:ngünen~2				deceit, cunning, lie
+a:ngilla				(before verbs) to have something done, to order
+a:kompañün				to accompany
+a:kulantun				same as kulanün; to set fires
+a:küpalme				same as küpal (lineage)
+a:lüfün				to burn, to be burning
+a:llam				poetic form of lamngen (sister)
+a:llellipun				to beg, to pray (= ngellipun)
+a:müñan				to fit (= fein, trafün)
+a:müte				very, a lot
+a:minche				under, beneath
+a:nentu				same as entu (in all its derivatives)
+a:pütrün				to be plentiful; very much
+a:piti				= pichi, püchü (small)
+a:reñman				to hit on, to find by luck
+a:run				to pass (see wün)
+a:rüle				cold with a cough
+a:rüme~2				(after an adjective) of the width or thickness stated
+a:te				(regional) = ti, chey, chi
+a:traf				next to, joined to, beside
+a:wawan~2				to begin to flower (maize)
+a:weya				= wesha (bad)
+a:yamün			respetar, temer (= llükan)	to respect; to fear
