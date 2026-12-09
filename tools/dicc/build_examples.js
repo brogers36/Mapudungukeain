@@ -36,7 +36,7 @@ const cache=new Map();
 function parseRoot(w){ if(cache.has(w)) return cache.get(w); let root=null;
   try{ let r=M.parse43(w,'',3,false); if(r&&!r.nvRule){ const k=M.inferCat(r.root); if(k){ const r2=M.parse43(w,k,3,false); if(r2&&!r2.nvRule) r=r2; } } if(r&&r.root) root=fold(String(r.root)); }catch(e){}
   cache.set(w,root); return root; }
-const byRoot=new Map(); let kept=0;
+const byRoot=new Map(), usable=[]; let kept=0;
 for(const p of pairs){
   if(/<\*?SPA>|<|\[|\(\(|\*|\?\?|#/.test(clean(p.m))||!p.c||/<|\[|\?\?/.test(p.c)) continue;
   const mm=clean(p.m), cc=p.c.replace(/\s+/g,' ').trim();
@@ -45,11 +45,20 @@ for(const p of pairs){
   if(words.slice(1).some(w=>/^[A-ZÑÜ]/.test(w))) continue;
   if(/\d/.test(mm)||/^[.…]/.test(mm)||/^[.…]|\.\.\./.test(cc)) continue;
   if(words.some(w=>SPANISH.has(fold(w).replace(/[^a-zñü]/g,'')))) continue;
-  kept++;
+  kept++; usable.push({mm,cc,words,f:p.f,v:p.v});
   const seen=new Set();
   for(const w of words){ const lw=w.toLowerCase().replace(/'/g,''); if(lw.length<2) continue; const root=parseRoot(lw); if(!root||!roots.has(root)||seen.has(root)) continue; seen.add(root);
     const score=Math.abs(words.length-7)+(/[.!?]$/.test(mm)?0:2)+(/[.!?]$/.test(cc)?0:1);
     let a=byRoot.get(root); if(!a) byRoot.set(root,a=[]); a.push({m:mm,c:cc,w,f:p.f,v:p.v,s:score}); }
+}
+// frequent headwords (20+ uses) whose roots got no sentence because the parser reads them another way (femechi as
+// fem-e-chi, allwe as all-we): sentences where the headword itself is a word (2026-12-08)
+const has=h=>{ const c=cite(h); return c.some(x=>byRoot.has(x)); };
+for(const e of [...D.core.filter(e=>!e.ph),...D.aug.filter(e=>e.o!=='L')]){
+  const h=fold(e.m!=null?e.m:e.h); if((e.f||0)<20||/\s/.test(h)||has(h)) continue;
+  for(const u of usable){ const w=u.words.find(w=>fold(w).replace(/[^a-zñü]/g,'')===h); if(!w) continue;
+    let a=byRoot.get(h); if(!a) byRoot.set(h,a=[]);
+    a.push({m:u.mm,c:u.cc,w,f:u.f,v:u.v,s:Math.abs(u.words.length-7)+(/[.!?]$/.test(u.mm)?0:2)+(/[.!?]$/.test(u.cc)?0:1)}); }
 }
 const EX={};
 for(const [root,a] of byRoot){ a.sort((x,y)=>x.s-y.s||x.m.length-y.m.length); const pick=[], files=new Set(), seenM=new Set();

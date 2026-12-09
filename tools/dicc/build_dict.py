@@ -189,16 +189,27 @@ if os.path.exists(P('sentidos.tsv')):
         if not line.strip() or line.startswith('#'): continue
         c = (line.rstrip('\n').split('\t') + [''] * 5)[:5]
         SEN[c[0]] = c
-    for e in A:
+    for e in core + A:
         c = SEN.get(e['id'])
         if not c: continue
         if c[1] != '': e['f'] = int(c[1])
+        if c[1] == '0': e['nx'] = 1   # no corpus examples: the root's sentences are the other sense's
         if c[2]: e['p'] = c[2]
         if c[3]: e['s'] = c[3]
         if c[4]: e['en'] = c[4]
         nsen += 1
-    miss = set(SEN) - {e['id'] for e in A}
+    miss = set(SEN) - {e['id'] for e in core + A}
     if miss: print('sentidos.tsv: ids not found', sorted(miss))
+# painted pictures from the game (imagenes.tsv): on the core entry and, unless marked '-', on Augusta's first entry
+if os.path.exists(P('imagenes.tsv')):
+    for line in open(P('imagenes.tsv'), encoding='utf-8'):
+        if not line.strip() or line.startswith('#'): continue
+        c = line.rstrip('\n').split('\t'); w, src = c[0], '../img/' + c[1] + '.webp'
+        for e in core:
+            if e['m'] == w: e['img'] = src
+        if len(c) < 3 or c[2] != '-':
+            for e in A:
+                if e['id'] == 'a:' + w: e['img'] = src
 for e in A:   # «= mollfün»: Augusta's equivalence
     m = re.fullmatch(r'= ([^\s,;()]+)', e['s'])
     if m and not e['en']: e['en'] = 'same as ' + m.group(1)

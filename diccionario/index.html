@@ -133,6 +133,7 @@ a.mw{color:var(--ink);text-decoration:underline;text-decoration-color:var(--teal
 .star{all:unset;cursor:pointer;font-size:1.5rem;line-height:1;color:var(--muted)}
 .star[aria-pressed="true"]{color:var(--gold)}
 .pic{font-size:3rem;line-height:1}
+.art{width:104px;height:104px;object-fit:contain;border-radius:10px}
 /* hub */
 .hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:560px){.hub{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -333,7 +334,7 @@ function loadEJ(){ if(EJ) return Promise.resolve(EJ); if(ejLoading) return ejLoa
 const foldEx=s=>String(s||"").toLowerCase().replace(/[()']/g,"").replace(/v/g,"f").normalize("NFD").replace(/[\u0300-\u0302\u0304-\u0307\u0309-\u036f]/g,"").normalize("NFC");
 function exampleRoots(e){ const c=h=>{ h=foldEx(h); const o=[h]; if(/[aeiouü]n$/.test(h)) o.push(h.slice(0,-1)); if(/ün$/.test(h)) o.push(h.slice(0,-2)); return o; };
   return e.m!=null?c(e.m):[foldEx(e.r)].concat(c(e.h)); }
-function examplesHTML(e){ if(!EJ) return ""; const seen=new Set(), ex=[];
+function examplesHTML(e){ if(!EJ||e.nx) return "";   /* nx: a rare sense whose root's sentences belong to another sense */ const seen=new Set(), ex=[];
   for(const r of exampleRoots(e)) (EJ[r]||[]).forEach(x=>{ if(!seen.has(x[0])&&ex.length<3){ seen.add(x[0]); ex.push(x); } });
   if(!ex.length) return "";
   const mark=(m,w)=>esc(m).replace(new RegExp("(^|[^\\p{L}'])("+esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\p{L}'])","u"),"$1<b>$2</b>");
@@ -678,7 +679,7 @@ function entry(id){
     <div class="entry-h">
       <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap">
         <div><p class="pos">${esc([posName(e.p),core&&e.t?themeName(e.t):""].filter(Boolean).join(" · "))||"&nbsp;"}</p><h2>${esc(G(hw))}</h2></div>
-        <div class="row" style="flex-wrap:nowrap">${e.pic?`<span class="pic" aria-hidden="true">${esc(e.pic)}</span>`:""}
+        <div class="row" style="flex-wrap:nowrap">${e.img?`<img class="art" src="${esc(e.img)}" alt="" loading="lazy" onerror="this.remove()">`:e.pic?`<span class="pic" aria-hidden="true">${esc(e.pic)}</span>`:""}
           <button class="star" id="star" aria-pressed="${isSaved}" aria-label="${L("Guardar en Mis palabras","Save to My words")}">${isSaved?"★":"☆"}</button></div>
       </div>
       <p class="other-g">${others}</p>

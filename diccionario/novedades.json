@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "id": "2026-12-09T00:31:04",
+   "es": "Muchas entradas muestran ahora las pinturas del juego (animales, plantas, ropa e instrumentos), y todas las palabras frecuentes tienen oraciones de ejemplo del habla.",
+   "en": "Many entries now show the game's paintings (animals, plants, clothing and instruments), and every frequent word has example sentences from speech."
+  },
+  {
    "id": "2026-12-09T00:21:16",
    "es": "Las palabras frecuentes muestran ahora su sentido común primero (rume, kay, yen, lewfü), con traducción al inglés, y se limpiaron textos dañados del escaneo de Augusta.",
    "en": "Common words now show their everyday sense first (rume, kay, yen, lewfü), with English, and damaged text from the Augusta scan was cleaned up."

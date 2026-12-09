@@ -1,6 +1,6 @@
 /* Tañi Nemülkawe: offline support. The page and data are fetched from the network first, so updates arrive as soon as
    there is a connection, and served from the cache when offline. The parser engine (motor.js) is cached too and revalidated on each load. */
-const CACHE = 'nemulkawe-202612081200';
+const CACHE = 'nemulkawe-202612090030';
 /* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
 self.NOV_FEEDS = [['diccionario', 'Tañi Nemülkawe', 'novedades.json', 'icon-192.png', './']];
 try { importScripts('../novedades_sw.js'); } catch (e) {}
@@ -32,6 +32,11 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate' && inScope && sub) {
     e.respondWith(fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./' + sub + 'index.html', copy)); } return r; })
       .catch(() => caches.match('./' + sub + 'index.html')));
+    return;
+  }
+  /* the game's painted pictures shown on entries (../img/): stored the first time they are seen, so they stay offline */
+  if (url.origin === location.origin && url.pathname.startsWith(scope.pathname.replace(/[^/]+\/$/, 'img/')) && /\.webp$/.test(url.pathname)) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return r; })));
     return;
   }
   /* the verb app's files used by that page live outside this folder (../verbos/): network first, revalidated, cached for offline */

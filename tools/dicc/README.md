@@ -15,6 +15,7 @@ El diccionario (`diccionario/`) es una app aparte que vive en el mismo sitio que
 | `loan_stems.json`, `loan_en.tsv` | las 246 raíces tomadas del español que conoce el analizador, con su forma principal, variantes e inglés |
 | `motor_patches.js`, `motor_edits.json` | dictámenes aplicados a la copia del analizador que usa el diccionario |
 | `rootfreq.json` | frecuencia en el corpus AVENUE sumada por raíz |
+| `imagenes.tsv` | las pinturas del juego (`img/`) que se muestran en las entradas: palabra, imagen; el service worker las guarda al verlas |
 | `sentidos.tsv` | qué homógrafo de Augusta se queda con la frecuencia de su raíz (los demás quedan en 0), y significados breves e inglés corregidos de palabras frecuentes |
 | `revisiones.json` | (opcional) las decisiones exportadas desde la copia maestra |
 
@@ -48,7 +49,7 @@ para las 541 formas que cambian. Hay que incorporarla a `motor.js` en la próxim
 
 ## Ejemplos
 
-`build_examples.js` toma del corpus AVENUE hasta tres oraciones por raíz (solo mapudungun, sin cambio de código al
+`build_examples.js` toma del corpus AVENUE hasta tres oraciones por raíz (y, para las palabras de 20 usos o más que el analizador lee de otra manera, como femechi, oraciones donde aparece la palabra misma) (solo mapudungun, sin cambio de código al
 español, sin nombres propios, de 3 a 12 palabras) y escribe `diccionario/ejemplos.js`.
 
 ## Reconstruir
