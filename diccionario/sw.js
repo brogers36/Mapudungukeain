@@ -1,6 +1,6 @@
 /* Tañi Nemülkawe: offline support. The page and data are fetched from the network first, so updates arrive as soon as
    there is a connection, and served from the cache when offline. The parser engine (motor.js) is cached too and revalidated on each load. */
-const CACHE = 'nemulkawe-202612090030';
+const CACHE = 'nemulkawe-202612081200';
 /* novedades: tells players about updates (novedades.js in the page; background check and notification click in novedades_sw.js) */
 self.NOV_FEEDS = [['diccionario', 'Tañi Nemülkawe', 'novedades.json', 'icon-192.png', './']];
 try { importScripts('../novedades_sw.js'); } catch (e) {}
