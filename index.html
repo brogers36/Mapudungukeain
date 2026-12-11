@@ -1605,6 +1605,35 @@ Object.assign(GRAM,{
      ["sakifali",["ayüfali","kimfalki","ayüy"]],["ayüfali",["ayüy","sakifali","kinfali"]]]}
 });
 
+// ===== Experto lesson on optional third-person number (Smeets 2008: 179-180, §25 slot 2: "With a third person subject
+// number marking is optional"; it tends to be left out when number is shown by pu, a quantity word or the context).
+// Every sentence is attested in AVENUE (trimmed where the line runs on); glosses follow the AVENUE Spanish tier.
+Object.assign(GRAM,{
+ pl3:{G:{
+   "Femkellefuy ta pu che.":["Eso hacían las personas.","That's what people did."],
+   "Pantalontuy pu domo che.":["Las mujeres usan pantalones.","The women wear trousers."],
+   "Konki kolegiomu tañi pu koñi.":["Mis hijos entraron al colegio.","My children went into school."],
+   "Ayekey pu wechekeche.":["Se ríen los jóvenes.","The young people laugh."],
+   "Nütramkay ta pu wentru.":["Conversan los hombres.","The men talk."],
+   "Tremi tañi pu püñeñ.":["Crecieron mis hijos.","My children grew up."],
+   "Petu kimlay ta pu wingka.":["Todavía no saben los wingka.","The wingka still don't know."],
+   "Kom kümeley ñi pu che.":["Toda mi gente está bien.","All my people are well."],
+   "Küpalingün tachi pu wingka.":["Lo trajeron estos wingka.","These wingka brought it."],
+   "Ka ti pu wingka pilangün.":["Los wingka tampoco lo dicen.","The wingka don't say so either."],
+   "Pu püñeñ chew rume miawafuyngün.":["Los hijos, por donde sea que anden.","The children, wherever they may go."]},
+  L:[["Femkellefuy ta pu che.",["Ka ti pu wingka pilangün.","Nütramkay ta pu wentru.","Konki kolegiomu tañi pu koñi."]],
+     ["Pantalontuy pu domo che.",["Konki kolegiomu tañi pu koñi.","Ayekey pu wechekeche.","Tremi tañi pu püñeñ."]],
+     ["Konki kolegiomu tañi pu koñi.",["Nütramkay ta pu wentru.","Petu kimlay ta pu wingka.","Ayekey pu wechekeche."]],
+     ["Ayekey pu wechekeche.",["Petu kimlay ta pu wingka.","Konki kolegiomu tañi pu koñi.","Nütramkay ta pu wentru."]],
+     ["Nütramkay ta pu wentru.",["Ayekey pu wechekeche.","Petu kimlay ta pu wingka.","Femkellefuy ta pu che."]],
+     ["Tremi tañi pu püñeñ.",["Pu püñeñ chew rume miawafuyngün.","Konki kolegiomu tañi pu koñi.","Ayekey pu wechekeche."]],
+     ["Petu kimlay ta pu wingka.",["Ayekey pu wechekeche.","Femkellefuy ta pu che.","Pu püñeñ chew rume miawafuyngün."]],
+     ["Kom kümeley ñi pu che.",["Pu püñeñ chew rume miawafuyngün.","Femkellefuy ta pu che.","Ka ti pu wingka pilangün."]],
+     ["Küpalingün tachi pu wingka.",["Tremi tañi pu püñeñ.","Femkellefuy ta pu che.","Nütramkay ta pu wentru."]],
+     ["Ka ti pu wingka pilangün.",["Femkellefuy ta pu che.","Pu püñeñ chew rume miawafuyngün.","Nütramkay ta pu wentru."]],
+     ["Pu püñeñ chew rume miawafuyngün.",["Petu kimlay ta pu wingka.","Küpalingün tachi pu wingka.","Konki kolegiomu tañi pu koñi."]]]}
+});
+
 // ===== Kimche stage: suffix combinations (all forms parse cleanly in the user's parser) =====
 const COMBOS=[
   {seg:["pe","me","fi","ñ"],es:"voy / fui a verlo",en:"I go / went to see it"},
@@ -2301,6 +2330,10 @@ const STAGES = [
     examples:()=>[0,1,2].map(p=>fiForm(FI[0],false,p)).concat([0,1,2].map(p=>fiForm(FI[0],true,p)),[0,1,2].map(p=>fiForm(FI[4],false,p))),
     rule:{es:"<b>-fi-</b> marca un objeto de 3.ª persona: <b>pe-fi-ñ</b> “lo veo / lo vi”. Persona: <b>-ñ</b> (yo), <b>-mi</b> (tú), nada (él/ella). La negación <b>-la-</b> va antes: <b>pe-la-fi-ñ</b> “no lo veo / no lo vi”. Ojo: sin otra marca, un verbo de evento como <b>pe-</b> o <b>ngilla-</b> se entiende en pasado.",
           en:"<b>-fi-</b> marks a third-person object: <b>pe-fi-ñ</b> “I see / saw it”. Person: <b>-ñ</b> (I), <b>-mi</b> (you), nothing (she/he). Negation <b>-la-</b> comes first: <b>pe-la-fi-ñ</b> “I don't / didn't see it”. Note: with no other marker, an event verb like <b>pe-</b> or <b>ngilla-</b> is read as past."}},
+  { id:"pl3", mt:"pu che amuy / amuyngün", es:"Ellos: el plural es opcional", en:"They: the plural is optional", kind:"verb",
+    gen:()=>genGram("pl3",8), examples:()=>gramExamples("pl3").slice(0,8),
+    rule:{es:"En 1.ª y 2.ª persona el número siempre se marca: <b>amun</b> “fui”, <b>amuiñ</b> “fuimos”. En 3.ª persona <b>no es obligatorio</b>: <b>amuy</b> puede ser “fue” o “fueron”, y <b>-ngün</b> (<b>amuyngün</b>) o <b>engün</b> después del verbo lo dicen solo cuando hace falta. Cuando el plural ya se ve en la frase, con <b>pu</b>, con <b>kom</b> o por el contexto, lo normal es dejar el verbo sin <b>-ngün</b>: <b>nütramkay ta pu wentru</b> “conversan los hombres”, <b>tremi tañi pu püñeñ</b> “crecieron mis hijos”. Las dos formas son correctas: <b>küpalingün tachi pu wingka</b> “lo trajeron estos wingka” también se dice. Smeets (2008) observa que unos hablantes casi siempre ponen <b>-ngün</b> y otros lo dejan fuera a menudo.",
+          en:"In the 1st and 2nd person number is always marked: <b>amun</b> “I went”, <b>amuiñ</b> “we went”. In the 3rd person it is <b>not obligatory</b>: <b>amuy</b> can mean “she/he went” or “they went”, and <b>-ngün</b> (<b>amuyngün</b>) or <b>engün</b> after the verb says “they” only when it is needed. When the plural already shows in the sentence, with <b>pu</b>, with <b>kom</b> or from the context, the verb usually stays without <b>-ngün</b>: <b>nütramkay ta pu wentru</b> “the men talk”, <b>tremi tañi pu püñeñ</b> “my children grew up”. Both are correct: <b>küpalingün tachi pu wingka</b> “these wingka brought it” is said too. Smeets (2008) notes that some speakers almost always use <b>-ngün</b> and others often leave it out."}},
   { id:"ael", mt:"ñi … -ael", es:"Para que…, quiero que…", en:"So that…, I want you to…", kind:"verb",
     gen:()=>genAel(8),
     examples:()=>["Fey ta mi chillkatuael","Ayün mi küpayael","Müley ñi amuael","Tüfa mi iyael"].map(aelForm).concat([{m:"mi chillkatu-a-el",es:"(lo que) vas a estudiar",en:"(what) you will study"},{m:"mi chillkatu-ke-el",es:"(lo que) estudias",en:"(what) you study"}]),
