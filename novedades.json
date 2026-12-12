@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "id": "2026-12-12T01:44:20",
+   "es": "Nueva lección de Kimche, más larga que las demás: -e-t-ew, «lo que me hizo él» (Ngünechen tañi kuydatueteu, «Ngünechen me cuida»).",
+   "en": "New Kimche lesson, longer than the others: -e-t-ew, “what she/he did to me” (Ngünechen tañi kuydatueteu, “Ngünechen looks after me”)."
+  },
+  {
    "id": "2026-12-11T19:03:58",
    "es": "Nueva lección de Experto: en tercera persona el plural es opcional (nütramkay ta pu wentru, «conversan los hombres»).",
    "en": "New Expert lesson: in the third person the plural is optional (nütramkay ta pu wentru, “the men talk”)."
@@ -144,11 +149,6 @@
    "id": "2026-12-02T21:08:52",
    "es": "Lección nueva en Avanzado: -lu, «el que…» y «cuando…» (kimlu, akulu, elungelu).",
    "en": "New lesson in Advanced: -lu, 'the one who…' and 'when…' (kimlu, akulu, elungelu)."
-  },
-  {
-   "id": "2026-12-01T23:25:44",
-   "es": "Plantilla verbal: toca una posición para ver qué significa cada sufijo.",
-   "en": "Verb template: tap a slot to see what each suffix does."
   }
  ]
 }
