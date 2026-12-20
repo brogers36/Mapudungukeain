@@ -19,7 +19,7 @@ function setup(cfg){
   const row=[[.15,62],[.9,148],[.5,232]];   /* [depth in the ground band, centre x]: spread over the left 60%, the hero stands at 320 */
   const foes=pick.map(([id,name,fly,w,h],i)=>{ const W=w*sc,H=h*sc, foot=(B.g0+band*row[i][0])*224, cx=row[i][1];
     const bot=fly?Math.min(foot-48,foot-H*.35):foot;
-    return {id:"foes/"+id,name,fly:!!fly,hp:cfg.hp,left:cfg.hp,x:cx-W/2,y:bot-H,w:W,h:H,z:Math.round(foot)}; });
+    return {id:"foes/"+id,name,fly:!!fly,flip:B.g!=="petu",hp:cfg.hp,left:cfg.hp,x:cx-W/2,y:bot-H,w:W,h:H,z:Math.round(foot)}; });
   const hfoot=(B.g0+band*.6)*224;
   return {bg:"img/kewun/bg/"+bg+".webp",foes,hero:{x:322-HERO.w*HERO.sc/2,y:hfoot-HERO.h*HERO.sc,w:HERO.w*HERO.sc,z:Math.round(hfoot)}};
 }
@@ -62,7 +62,7 @@ function draw(){
   app.innerHTML=`${backLink()}
     <div class="wy-top"><b>Weychan · Kewün Newen</b><span class="wy-r"><button class="wy-mute" id="wy-mute" type="button" aria-label="${L2("Sonido","Sound")}">${K().muted?"🔇":"🔊"}</button><span class="wy-h" id="wy-h" aria-label="newen ${A.hearts}/${c.hearts}"></span></span></div>
     <div class="wy-stage" id="wy-stage" style="background-image:url('${A.set.bg}')">
-      ${A.foes.map((f,i)=>`<button class="wy-foe${f.fly?" fly":""}" data-i="${i}" style="left:${pct(f.x,400)};top:${pct(f.y,224)};width:${pct(f.w,400)};z-index:${f.z}" aria-label="${esc(f.name)}">
+      ${A.foes.map((f,i)=>`<button class="wy-foe${f.fly?" fly":""}${f.flip?"":" nf"}" data-i="${i}" style="left:${pct(f.x,400)};top:${pct(f.y,224)};width:${pct(f.w,400)};z-index:${f.z}" aria-label="${esc(f.name)}">
           <span class="wy-name">${esc(f.name)}</span><span class="wy-hp"><i></i></span><img src="${IMG(f.id)}" alt=""></button>`).join("")}
       <div class="wy-hero" id="wy-hero" style="left:${pct(A.set.hero.x,400)};top:${pct(A.set.hero.y,224)};width:${pct(A.set.hero.w,400)};z-index:${A.set.hero.z}"><img id="wy-hi" src="${IMG(c.hero+"-0")}" alt="${esc(c.heroName)}"></div>
       <div class="wy-say" id="wy-say"></div>
