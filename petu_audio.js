@@ -527,5 +527,6 @@ function sfx(n){
 document.addEventListener('visibilitychange',()=>{try{if(!AU.c)return;if(document.hidden)AU.c.suspend();else if(!AU.muted)AU.c.resume()}catch(e){}});
 addEventListener('pagehide',()=>{try{AU.c&&AU.c.suspend()}catch(e){}});
 
+
 window.KAU_petu={init:auInit,play:playSong,stop:()=>{AU.song=null;AU.name=null},sfx,toggle:toggleMute,get muted(){return AU.muted},has:n=>!!SONGS[n]};
 })();

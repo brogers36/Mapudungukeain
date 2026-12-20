@@ -1,5 +1,5 @@
 /* © 2026 Brandon M. A. Rogers. Todos los derechos reservados.
-   Kuyfi Mapu's own sound engine and songs (all original), copied unchanged from that game (src/audio.js, src/kuymusic.js)
+   Kuyfi Mapu's own sound engine and songs (all original), copied unchanged from that game (src/audio.js + src/kuymusic.js)
    for the Weychan arena, wrapped so its names do not clash with the learning game's. */
 (function(){
 const MUTE_KEY='mpk_wymute';
@@ -682,6 +682,7 @@ addEventListener('pagehide',()=>{try{AU.c&&AU.c.suspend()}catch(e){}});
   for(const [r,bt] of [['pukem','kyBattle'],['pewun','kyBattle'],['kpres','kyBattle'],['deep','kyBattle'],['kuyfi2','kyBattle'],['walung','kyBattle2'],['rimu','kyBattle2'],['eddy','kyBattle2']])
     SONGSET[r]=Object.assign({},SONGSET[r]||{},{battle:bt,boss:'kyBoss'});
 })();
+
 
 window.KAU_kuy={init:auInit,play:playSong,stop:()=>{AU.song=null;AU.name=null},sfx,toggle:toggleMute,get muted(){return AU.muted},has:n=>!!SONGS[n]};
 })();

@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "id": "2026-12-20T18:43:03",
+   "es": "Weychan: 21 paisajes nuevos (el fondo del mar, cuevas, la ciudad, el metro, el lof y más), los wekufü de Petu Mongeleiñ redibujados, y niveles: cada victoria sube un nivel y cada 10 niveles te espera un füta wekufü, un wekufü enorme con mucho más newen y su propia música.",
+   "en": "Weychan: 21 new landscapes (the sea floor, caves, the city, the metro, the lof and more), Petu Mongeleiñ's wekufü redrawn, and levels: every win is a level, and every 10 levels a füta wekufü awaits, a huge wekufü with much more newen and its own music."
+  },
+  {
    "id": "2026-12-20T18:32:28",
    "es": "Weychan ahora tiene música de batalla: la de Kewün Newen, Kuyfi Mapu o Petu Mongeleiñ, según de qué juego vengan el paisaje y los wekufü.",
    "en": "Weychan now has battle music: Kewün Newen's, Kuyfi Mapu's or Petu Mongeleiñ's, matching the game the landscape and wekufü come from."
@@ -144,11 +149,6 @@
    "id": "2026-12-07T20:37:29",
    "es": "Más arte pintado en el Lof: el peñasco, los peces, el pescador, el gato y la cascada.",
    "en": "More painted art in the Lof: the rocky crag, the fish, the fisherman, the cat and the waterfall."
-  },
-  {
-   "id": "2026-12-07T20:34:40",
-   "es": "Los animales del Lof ahora están pintados: ovejas, perro, queltehues, bueyes, gallinas, chanchos, vaca y cóndor; también el papal y el manzano.",
-   "en": "The Lof's animals are now painted: sheep, dog, lapwings, oxen, hens, pigs, cow and condor; also the potato field and the apple tree."
   }
  ]
 }

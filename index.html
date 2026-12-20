@@ -422,7 +422,7 @@ details.all summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bot
 .wy-stage{position:relative;width:100%;aspect-ratio:400/224;background-size:cover;background-position:center;image-rendering:pixelated;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .wy-foe{position:absolute;background:none;border:0;padding:0;cursor:pointer;transition:opacity .5s,transform .15s}
 .wy-foe img{width:100%;image-rendering:pixelated;display:block;transform:scaleX(-1);filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
-.wy-foe.nf img{transform:none}
+.wy-foe.nf img{transform:none;image-rendering:auto}
 .wy-foe.fly img{animation:wybob 2.4s ease-in-out infinite}
 @keyframes wybob{0%,100%{translate:0 0}50%{translate:0 -6%}}
 .wy-foe:not(.fly)::after{content:"";position:absolute;left:15%;right:15%;bottom:-3%;height:7%;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),transparent 70%);z-index:-1}
@@ -437,8 +437,11 @@ details.all summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bot
 .wy-hero img{width:100%;image-rendering:pixelated;display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
 .wy-hero.lunge{transform:translateX(-90%)}.wy-hero.hurt{animation:wyshake .35s}
 @keyframes wyshake{0%,100%{transform:none}25%{transform:translateX(6%)}75%{transform:translateX(-6%)}}
-.wy-say{position:absolute;right:6%;top:14%;background:#fff;color:#2b1630;font-weight:800;padding:4px 10px;border-radius:10px;opacity:0;transform:scale(.6);transition:.2s;font-size:clamp(.8rem,3vw,1.1rem)}
+.wy-say{position:absolute;z-index:999;right:6%;top:14%;background:#fff;color:#2b1630;font-weight:800;padding:4px 10px;border-radius:10px;opacity:0;transform:scale(.6);transition:.2s;font-size:clamp(.8rem,3vw,1.1rem)}
 .wy-say.on{opacity:1;transform:none}
+.wy-lv{font-weight:600;font-size:.8rem;background:#3a2248;color:#fff;border-radius:8px;padding:1px 8px;margin-left:6px;white-space:nowrap}.wy-lv.boss{background:#b3262e}
+.wy-foe.boss .wy-hp{height:8px;left:20%;width:60%}.wy-foe.boss .wy-name{font-size:clamp(.7rem,2.8vw,1rem);color:#ffd27a}
+.wy-say.boss{left:0;right:0;margin:auto;width:max-content;top:6%;background:#b3262e;color:#fff;font-size:clamp(1rem,5vw,1.6rem)}
 .wy-ask{margin:10px 0 4px}.wy-back{background:#8a4fa0;color:#fff;border-radius:8px;padding:1px 8px;font-size:.8rem}
 .wy-end{text-align:center;padding:10px}.wy-end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .quizcard .qk{display:flex;flex:none}
@@ -3097,7 +3100,7 @@ function menu(){
     ].map(([id,n,d,st])=>{ const open=!st||ts>=needOf(st);
       return `<button class="xcard" id="${id}" ${open?"":"disabled"}><b>${esc(n)}</b><small>${open?esc(d):"🔒 "+t().locked(needOf(st))}</small></button>`}).join("")}</nav>
     ${window.weychan?(()=>{ const open=weychanOpen("beg"), w=(load("weychan")||{}).beg||0;
-      return `<button class="arenacard" data-arena="beg" ${open?"":"disabled"}><img src="img/kewun/millaray-1.png" alt="" class="ac-hero"><span class="qt"><b>Weychan · Kewün Newen</b><small>${open?L2("Lucha contra los wekufü de Kewün Newen con tus palabras","Fight Kewün Newen's wekufü with your words")+(w?L2(` · ganado ${w} ${w>1?"veces":"vez"}`,` · won ${w}×`):""):L2("Termina un nivel de Principiante para abrirlo","Finish a Beginner level to open it")}</small></span><img src="img/kewun/foes/kew-chonchon.png" alt="" class="ac-foe" style="transform:scaleX(-1)"></button>`; })():""}
+      return `<button class="arenacard" data-arena="beg" ${open?"":"disabled"}><img src="img/kewun/millaray-1.png" alt="" class="ac-hero"><span class="qt"><b>Weychan · Kewün Newen</b><small>${open?L2("Lucha contra los wekufü de Kewün Newen con tus palabras","Fight Kewün Newen's wekufü with your words")+L2(` · nivel ${w+1}`,` · level ${w+1}`)+((w+1)%10===0?` · <b>${G("füta wekufü")}</b>`:""):L2("Termina un nivel de Principiante para abrirlo","Finish a Beginner level to open it")}</small></span><img src="img/kewun/foes/kew-chonchon.png" alt="" class="ac-foe" style="transform:scaleX(-1)"></button>`; })():""}
     <p class="eyebrow hub-h">${L2("Aprende y practica","Learn and practice")}</p>
     <nav class="hub tools" aria-label="${L2("Aprende y practica","Learn and practice")}">${[
       ["help",t().howBtn,L2("Instrucciones","Instructions")],

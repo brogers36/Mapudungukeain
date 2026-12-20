@@ -2,26 +2,34 @@
    Weychan: battles against Kewün Newen's wekufü using the words from the levels the player has finished.
    Art from Kewün Newen, Kuyfi Mapu and Petu Mongeleiñ (img/kewun/, listed in weychan_data.js): each battle takes one
    backdrop and three wekufü from the same game. One arena per stage; this first version opens the Principiante arena only.
+   Every win is a level; every tenth level is a füta wekufü: one ordinary wekufü of that game drawn much bigger, with
+   more newen (not one of the games' own bosses).
    Right answer: the hero strikes the chosen wekufü. Wrong answer: a wekufü strikes back, the word goes to Repaso
    (logMiss) and comes back later in the same battle. Words missed in earlier lessons are asked first. */
 (function(){
 const ARENAS={
-  beg:{stage:"beg", hero:"millaray", heroName:"Millaray", hearts:5, foes:3, hp:3, first:10, again:3}
+  beg:{stage:"beg", hero:"millaray", heroName:"Millaray", hearts:5, foes:3, hp:3, first:10, again:3, bossHp:10, bossGain:20}
 };
+const level=k=>((load("weychan")||{})[k]||0)+1, isBoss=n=>n%10===0;
 const IMG=k=>"img/kewun/"+k+".png";
 /* sizes are in the backdrops' own 400 × 224 pixels; every sprite is drawn at the same scale as in its game
-   (Petu Mongeleiñ's are smaller pixel art, drawn larger) */
-const SC={kew:1.3,kuy:1.3,petu:2.1}, HERO={w:46,h:57,sc:1.3};
+   (Petu Mongeleiñ's are cut from its upgraded sheets to the size of the others) */
+const SC={kew:1.3,kuy:1.3,petu:1.3}, HERO={w:46,h:57,sc:1.3}, BOSS={w:190,h:136};
 /* a backdrop and three wekufü from the same game, so the creatures fit the place they come from */
-function setup(cfg){
+function setup(cfg,boss){
   const bgs=Object.keys(WY_BGS), bg=bgs[Math.floor(Math.random()*bgs.length)], B=WY_BGS[bg];
-  const pick=shuffle(WY_FOES[B.g]).slice(0,cfg.foes), band=B.g1-B.g0, sc=SC[B.g];
+  const pick=shuffle(WY_FOES[B.g]).slice(0,boss?1:cfg.foes), band=B.g1-B.g0, sc=SC[B.g];
+  const hfoot=(B.g0+band*.6)*224, hero={x:322-HERO.w*HERO.sc/2,y:hfoot-HERO.h*HERO.sc,w:HERO.w*HERO.sc,z:Math.round(hfoot)};
+  if(boss){ /* the füta wekufü: as big as fits the left half, feet at the front of the ground band */
+    const [id,name,fly,w,h]=pick[0], k=Math.min(BOSS.w/w,BOSS.h/h), W=w*k, H=h*k, foot=(B.g0+band*.85)*224;
+    const bot=fly?foot-26:foot;
+    return {bg:"img/kewun/bg/"+bg+".webp",bgid:bg,g:B.g,hero,
+      foes:[{id:"foes/"+id,name:"füta "+name,boss:true,fly:!!fly,flip:B.g!=="petu",hp:cfg.bossHp,left:cfg.bossHp,x:150-W/2,y:Math.max(30,bot-H),w:W,h:H,z:Math.round(foot)}]}; }
   const row=[[.15,62],[.9,148],[.5,232]];   /* [depth in the ground band, centre x]: spread over the left 60%, the hero stands at 320 */
   const foes=pick.map(([id,name,fly,w,h],i)=>{ const W=w*sc,H=h*sc, foot=(B.g0+band*row[i][0])*224, cx=row[i][1];
     const bot=fly?Math.min(foot-48,foot-H*.35):foot;
     return {id:"foes/"+id,name,fly:!!fly,flip:B.g!=="petu",hp:cfg.hp,left:cfg.hp,x:cx-W/2,y:bot-H,w:W,h:H,z:Math.round(foot)}; });
-  const hfoot=(B.g0+band*.6)*224;
-  return {bg:"img/kewun/bg/"+bg+".webp",bgid:bg,g:B.g,foes,hero:{x:322-HERO.w*HERO.sc/2,y:hfoot-HERO.h*HERO.sc,w:HERO.w*HERO.sc,z:Math.round(hfoot)}};
+  return {bg:"img/kewun/bg/"+bg+".webp",bgid:bg,g:B.g,foes,hero};
 }
 const pct=(v,of)=>(v/of*100).toFixed(2)+"%";
 let A=null;   /* the battle in progress */
@@ -31,15 +39,19 @@ const NOSND={init(){},play(){},stop(){},sfx(){},toggle(){},muted:true,has(){retu
 const K=()=>window.KAU||NOSND;   /* Kewün's effects, for every battle */
 /* the music comes from the game the backdrop and wekufü come from, each with its own engine and songs */
 const MUS={kew:()=>window.KAU, kuy:()=>window.KAU_kuy, petu:()=>window.KAU_petu};
-const SONG={"kew-coast":"battle","kew-lagoon":"battle","kew-cave":"battle","kew-field":"nagBattle","kew-pampa":"puelBattle","kew-mount":"pewBattle",
-  "kew-crater":"pewBattle","kew-forest":"wilBattle","kew-rainforest":"wilBattle","kew-fjord":"wilBattle",
-  "kuy-autumn":"kyBattle2","kuy-wheat":"kyBattle2","kuy-pampa":"kyBattle2"};
+/* the region each Kewün backdrop belongs to, as in that game (mapstate.js SONGSET): its battle and boss songs */
+const REG={laf:["battle","boss"],nag:["nagBattle","nagBoss"],pew:["pewBattle","pewBoss"],wil:["wilBattle","wilBoss"],
+  puel:["puelBattle","puelBoss"],deep:["deepBattle","deepBoss"],waria:["battle","stgoBoss1"]};
+const KREG={coast:"laf",lagoon:"laf",cave:"laf",field:"nag",sandcave:"nag",mount:"pew",crater:"pew",lavacave:"pew",
+  forest:"wil",rainforest:"wil",fjord:"wil",bluecave:"wil",pampa:"puel",deep:"deep",
+  waria:"waria",warianight:"waria",metro:"waria",feria:"waria",feriadusk:"waria",blocks:"waria",blocksday:"waria"};
 function M(){ return (A&&MUS[A.set.g]&&MUS[A.set.g]())||K(); }
-function song(){ const m=M(), id=A.set.bgid, g=A.set.g;
-  if(SONG[id]&&m.has(SONG[id])) return SONG[id];
-  if(g==="kuy") return m.has("kyBattle")?"kyBattle":"battle";
-  if(g==="petu"){ const o=["battle","nagBattle","pewBattle","wilBattle","puelBattle"].filter(n=>m.has(n)); return o[id.length%o.length]||"battle"; }
-  return "battle"; }
+function song(){ const m=M(), id=A.set.bgid, g=A.set.g, b=A.boss, ok=n=>n&&m.has(n);
+  let n;
+  if(g==="kew"){ const r=REG[KREG[id.slice(4)]]||REG.laf; n=r[b?1:0]; }
+  else if(g==="kuy") n=b?"kyBoss":(/autumn|wheat|pampa|evening/.test(id)?"kyBattle2":"kyBattle");
+  else { const o=["battle","nagBattle","pewBattle","wilBattle","puelBattle"].filter(ok); n=b?"boss":o[id.length%o.length]; }
+  return ok(n)?n:(b&&ok("boss")?"boss":"battle"); }
 function music(on){ const m=M(); Object.values(MUS).forEach(f=>{ const x=f(); if(x&&(x!==m||!on)) x.stop(); }); if(!on) return;
   if(m.muted!==K().muted) m.toggle(); m.init(); m.play(song()); }
 const SFX={hit:()=>K().sfx("hit"), hurt:()=>K().sfx("hurt"), bad:()=>K().sfx("bad"), gone:()=>K().sfx("pick"),
@@ -63,10 +75,11 @@ function start(stage){
   const cfg=ARENAS[stage]; if(!cfg) return;
   const P=pool(stage); if(P.length<4) return;
   try{ track("start/weychan-"+stage,"Weychan: "+stage); }catch(e){}
-  const set=setup(cfg);
-  A={cfg,P,queue:buildQueue(P),hearts:cfg.hearts,foes:set.foes,set,target:0,busy:false,right:0,wrong:0,over:false};
+  const lv=level(stage), boss=isBoss(lv), set=setup(cfg,boss);
+  A={cfg,P,queue:buildQueue(P),hearts:cfg.hearts,foes:set.foes,set,lv,boss,target:0,busy:false,right:0,wrong:0,over:false};
   K().init(); K().stop(); K().sfx("enc"); setTimeout(()=>{ if(A&&!A.over&&document.getElementById("wy-stage")) music(true); },350);
   draw(); ask();
+  if(boss){ const say=document.getElementById("wy-say"); say.textContent="¡"+G("Füta wekufü")+"!"; say.className="wy-say on boss"; setTimeout(()=>{ if(say.isConnected) say.className="wy-say"; },1800); }
 }
 
 function draw(){
@@ -74,9 +87,9 @@ function draw(){
   app.dataset.scr="weychan";
   __back=leave;
   app.innerHTML=`${backLink()}
-    <div class="wy-top"><b>Weychan · Kewün Newen</b><span class="wy-r"><button class="wy-mute" id="wy-mute" type="button" aria-label="${L2("Sonido","Sound")}">${K().muted?"🔇":"🔊"}</button><span class="wy-h" id="wy-h" aria-label="newen ${A.hearts}/${c.hearts}"></span></span></div>
+    <div class="wy-top"><b>Weychan · Kewün Newen <span class="wy-lv${A.boss?" boss":""}">${L2("Nivel","Level")} ${A.lv}${A.boss?" · "+G("füta wekufü"):""}</span></b><span class="wy-r"><button class="wy-mute" id="wy-mute" type="button" aria-label="${L2("Sonido","Sound")}">${K().muted?"🔇":"🔊"}</button><span class="wy-h" id="wy-h" aria-label="newen ${A.hearts}/${c.hearts}"></span></span></div>
     <div class="wy-stage" id="wy-stage" style="background-image:url('${A.set.bg}')">
-      ${A.foes.map((f,i)=>`<button class="wy-foe${f.fly?" fly":""}${f.flip?"":" nf"}" data-i="${i}" style="left:${pct(f.x,400)};top:${pct(f.y,224)};width:${pct(f.w,400)};z-index:${f.z}" aria-label="${esc(f.name)}">
+      ${A.foes.map((f,i)=>`<button class="wy-foe${f.fly?" fly":""}${f.flip?"":" nf"}${f.boss?" boss":""}" data-i="${i}" style="left:${pct(f.x,400)};top:${pct(f.y,224)};width:${pct(f.w,400)};z-index:${f.z}" aria-label="${esc(f.name)}">
           <span class="wy-name">${esc(f.name)}</span><span class="wy-hp"><i></i></span><img src="${IMG(f.id)}" alt=""></button>`).join("")}
       <div class="wy-hero" id="wy-hero" style="left:${pct(A.set.hero.x,400)};top:${pct(A.set.hero.y,224)};width:${pct(A.set.hero.w,400)};z-index:${A.set.hero.z}"><img id="wy-hi" src="${IMG(c.hero+"-0")}" alt="${esc(c.heroName)}"></div>
       <div class="wy-say" id="wy-say"></div>
@@ -148,14 +161,17 @@ async function pick(w,btn,btns){
 function end(won){
   const c=A.cfg, rec=load("weychan")||{}, k=c.stage, firstWin=won&&!rec[k];
   let gain=0; A.over=true;
-  if(won){ const hi=document.getElementById("wy-hi"); if(hi) hi.src=IMG(c.hero+"-2"); gain=firstWin?c.first:c.again; rec[k]=(rec[k]||0)+1; save("weychan",rec); nuts+=gain; save("nuts",nuts); SFX.win(); try{ track("win/weychan-"+k,"Weychan ganado"); }catch(e){} }
+  if(won){ const hi=document.getElementById("wy-hi"); if(hi) hi.src=IMG(c.hero+"-2"); gain=(firstWin?c.first:c.again)+(A.boss?c.bossGain:0); rec[k]=(rec[k]||0)+1; save("weychan",rec); nuts+=gain; save("nuts",nuts); SFX.win(); try{ track("win/weychan-"+k,"Weychan ganado"); }catch(e){} }
   else SFX.lose();
   document.getElementById("wy-q").innerHTML=`
     <div class="wy-end">
-      <h2>${won?`¡${G("Kümey")}! ${G("Amutuy kom pu wekufü")}.`:L2(`${esc(c.heroName)} se quedó sin newen`,`${esc(c.heroName)} ran out of newen`)}</h2>
-      <p>${won?L2(`Todos los wekufü se fueron. Ganaste ${gain} ngülliw.`,`All the wekufü have gone. You earned ${gain} ngülliw.`)
+      <h2>${won?`¡${G("Kümey")}! ${G(A.boss?"Amutuy ti füta wekufü":"Amutuy kom pu wekufü")}.`:L2(`${esc(c.heroName)} se quedó sin newen`,`${esc(c.heroName)} ran out of newen`)}</h2>
+      <p>${won?(A.boss?L2(`El ${G("füta wekufü")} se fue. Ganaste ${gain} ngülliw.`,`The ${G("füta wekufü")} has gone. You earned ${gain} ngülliw.`)
+                    :L2(`Todos los wekufü se fueron. Ganaste ${gain} ngülliw.`,`All the wekufü have gone. You earned ${gain} ngülliw.`))
              :L2("Las palabras que fallaste quedan en Repaso. Vuelve a intentarlo.","The words you missed are in Review. Try again.")}</p>
       <p class="note">${L2(`Aciertos: ${A.right} · Errores: ${A.wrong}`,`Right: ${A.right} · Wrong: ${A.wrong}`)}${won?` · ${purse()}`:""}</p>
+      ${won?`<p>${isBoss(A.lv+1)?L2(`<b>Nivel ${A.lv+1}: ¡un ${G("füta wekufü")}!</b> Un wekufü enorme, con mucho más newen.`,`<b>Level ${A.lv+1}: a ${G("füta wekufü")}!</b> A huge wekufü with much more newen.`)
+        :L2(`Siguiente: nivel ${A.lv+1}. ${G("Füta wekufü")} en el nivel ${Math.ceil((A.lv+1)/10)*10}.`,`Next: level ${A.lv+1}. ${G("Füta wekufü")} at level ${Math.ceil((A.lv+1)/10)*10}.`)}</p>`:""}
       <div class="row"><button class="btn" id="wy-again">${L2("Otra vez","Again")}</button><button class="btn ghost" id="wy-menu">${t().menu}</button></div>
     </div>`;
   document.getElementById("wy-again").onclick=()=>start(k);
