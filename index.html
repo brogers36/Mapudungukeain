@@ -418,10 +418,10 @@ details.all summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bot
 .arenacard{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0 10px;text-align:left;background:linear-gradient(90deg,#2b1630,#3a2248);color:#fff;border:2px solid #8a4fa0;border-radius:14px;padding:8px 12px;cursor:pointer;font:inherit}
 .arenacard small{display:block;opacity:.85}.arenacard:disabled{opacity:.45;cursor:not-allowed}
 .arenacard img{height:44px;image-rendering:pixelated}.arenacard .ac-foe{margin-left:auto}
-.wy-top{display:flex;justify-content:space-between;align-items:center;margin:6px 0}.wy-h{color:#e0405a;font-size:1.2rem;letter-spacing:2px}.wy-h .off{color:#bbb}
+.wy-top{display:flex;justify-content:space-between;align-items:center;margin:6px 0}.wy-r{display:flex;align-items:center;gap:10px}.wy-mute{background:none;border:0;font-size:1.2rem;cursor:pointer;padding:2px}.wy-h{color:#e0405a;font-size:1.2rem;letter-spacing:2px}.wy-h .off{color:#bbb}
 .wy-stage{position:relative;width:100%;aspect-ratio:400/224;background-size:cover;background-position:center;image-rendering:pixelated;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .wy-foe{position:absolute;background:none;border:0;padding:0;cursor:pointer;transition:opacity .5s,transform .15s}
-.wy-foe img{width:100%;image-rendering:pixelated;display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.wy-foe img{width:100%;image-rendering:pixelated;display:block;transform:scaleX(-1);filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
 .wy-foe.tgt img{filter:drop-shadow(0 0 3px #ffe14d) drop-shadow(0 0 2px #ffe14d)}
 .wy-foe.gone{opacity:0;pointer-events:none;transform:scale(.6)}
 .wy-foe.struck img{animation:wyflash .35s}.wy-foe.attack{transform:translateX(30%)}
@@ -479,6 +479,7 @@ button.tpl-cell{font:inherit;color:inherit;cursor:pointer}button.tpl-cell.on{out
 <main class="wrap" id="app"></main>
 <div class="band" aria-hidden="true"></div>
 
+<script src="kewun_audio.js"></script>
 <script src="weychan.js"></script>
 <script>
 // ===== Icons =====

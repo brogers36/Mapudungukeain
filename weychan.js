@@ -12,14 +12,12 @@ const ARENAS={
 const IMG=k=>"img/kewun/"+k+".png";
 let A=null;   /* the battle in progress */
 
-/* ---- sound: short synthesized effects, nothing to download ---- */
-let ac=null;
-function tone(f,d,type,vol,slide){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
-  o.type=type||"square"; o.frequency.setValueAtTime(f,t); if(slide) o.frequency.exponentialRampToValueAtTime(slide,t+d);
-  g.gain.setValueAtTime(vol||.08,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d+.02); }catch(e){} }
-const SFX={hit:()=>{tone(660,.08,"square",.07,990);setTimeout(()=>tone(220,.12,"sawtooth",.06,110),70)},
-  hurt:()=>tone(180,.25,"sawtooth",.08,60), gone:()=>{[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.12,"triangle",.07),i*90))},
-  win:()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.2,"triangle",.08),i*140))}, lose:()=>{[392,330,262].forEach((f,i)=>setTimeout(()=>tone(f,.25,"triangle",.07),i*180))}};
+/* ---- sound: Kewün Newen's own battle song and effects (kewun_audio.js) ---- */
+const K=()=>window.KAU||{init(){},play(){},stop(){},sfx(){},toggle(){},muted:true};
+const SFX={hit:()=>K().sfx("hit"), hurt:()=>K().sfx("hurt"), bad:()=>K().sfx("bad"), gone:()=>K().sfx("pick"),
+  win:()=>{K().stop();K().sfx("lvl")}, lose:()=>{K().stop();K().sfx("sleep")}};
+const leave=()=>{ K().stop(); menu(); };
+document.addEventListener("visibilitychange",()=>{ if(!A) return; if(document.hidden) K().stop(); else if(app.dataset.scr==="weychan"&&!A.over) K().play("battle"); });
 
 /* ---- the words: every word of the finished levels of this stage; ones missed before come first ---- */
 function pool(stage){
@@ -37,16 +35,17 @@ function start(stage){
   const cfg=ARENAS[stage]; if(!cfg) return;
   const P=pool(stage); if(P.length<4) return;
   try{ track("start/weychan-"+stage,"Weychan: "+stage); }catch(e){}
-  A={cfg,P,queue:buildQueue(P),hearts:cfg.hearts,foes:cfg.foes.map(f=>({...f,left:f.hp})),target:0,busy:false,right:0,wrong:0};
+  A={cfg,P,queue:buildQueue(P),hearts:cfg.hearts,foes:cfg.foes.map(f=>({...f,left:f.hp})),target:0,busy:false,right:0,wrong:0,over:false};
+  K().init(); K().stop(); K().sfx("enc"); setTimeout(()=>{ if(A&&!A.over&&app.dataset.scr==="weychan") K().play("battle"); },350);
   draw(); ask();
 }
 
 function draw(){
   const c=A.cfg;
   app.dataset.scr="weychan";
-  __back=menu;
+  __back=leave;
   app.innerHTML=`${backLink()}
-    <div class="wy-top"><b>Weychan · Kewün Newen</b><span class="wy-h" id="wy-h" aria-label="newen ${A.hearts}/${c.hearts}"></span></div>
+    <div class="wy-top"><b>Weychan · Kewün Newen</b><span class="wy-r"><button class="wy-mute" id="wy-mute" type="button" aria-label="${L2("Sonido","Sound")}">${K().muted?"🔇":"🔊"}</button><span class="wy-h" id="wy-h" aria-label="newen ${A.hearts}/${c.hearts}"></span></span></div>
     <div class="wy-stage" id="wy-stage" style="background-image:url('${c.bg}')">
       ${A.foes.map((f,i)=>`<button class="wy-foe" data-i="${i}" style="left:${8+i%2*14}%;top:${14+i*24}%;width:${f.w/4}%" aria-label="${esc(f.name)}">
           <span class="wy-name">${esc(f.name)}</span><span class="wy-hp"><i></i></span><img src="${IMG(f.id)}" alt=""></button>`).join("")}
@@ -54,6 +53,7 @@ function draw(){
       <div class="wy-say" id="wy-say"></div>
     </div>
     <div class="wy-q" id="wy-q"></div>`;
+  document.getElementById("wy-mute").onclick=e=>{ K().toggle(); e.currentTarget.textContent=K().muted?"🔇":"🔊"; if(!K().muted&&!A.over) K().play("battle"); };
   app.querySelectorAll(".wy-foe").forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(A.foes[i].left>0){ A.target=i; marks(); } });
   marks();
 }
@@ -101,7 +101,7 @@ async function pick(w,btn,btns){
     A.wrong++; logMiss(q.w,q.l);
     const live=A.foes.map((f,i)=>i).filter(i=>A.foes[i].left>0), a=live[Math.floor(Math.random()*live.length)];
     const foe=app.querySelector(`.wy-foe[data-i="${a}"]`);
-    btn.classList.add("bad","shake");
+    btn.classList.add("bad","shake"); SFX.bad();
     foe.classList.add("attack"); await wait(260); SFX.hurt();
     hi.src=IMG(c.hero+"-3"); hero.classList.add("hurt"); A.hearts--; marks();
     fb.innerHTML=coach(`<b class="bad">¡${G("Fotrü")}!</b><small>${t().wrong}: <b>${esc(G(q.w.m))}</b> · ${esc(gl(q.w))}</small>`,false);
@@ -118,7 +118,7 @@ async function pick(w,btn,btns){
 
 function end(won){
   const c=A.cfg, rec=load("weychan")||{}, k=c.stage, firstWin=won&&!rec[k];
-  let gain=0;
+  let gain=0; A.over=true;
   if(won){ const hi=document.getElementById("wy-hi"); if(hi) hi.src=IMG(c.hero+"-2"); gain=firstWin?c.first:c.again; rec[k]=(rec[k]||0)+1; save("weychan",rec); nuts+=gain; save("nuts",nuts); SFX.win(); try{ track("win/weychan-"+k,"Weychan ganado"); }catch(e){} }
   else SFX.lose();
   document.getElementById("wy-q").innerHTML=`
@@ -130,7 +130,7 @@ function end(won){
       <div class="row"><button class="btn" id="wy-again">${L2("Otra vez","Again")}</button><button class="btn ghost" id="wy-menu">${t().menu}</button></div>
     </div>`;
   document.getElementById("wy-again").onclick=()=>start(k);
-  document.getElementById("wy-menu").onclick=menu;
+  document.getElementById("wy-menu").onclick=leave;
 }
 window.weychan=start;
 })();
