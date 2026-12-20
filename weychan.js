@@ -21,17 +21,31 @@ function setup(cfg){
     const bot=fly?Math.min(foot-48,foot-H*.35):foot;
     return {id:"foes/"+id,name,fly:!!fly,flip:B.g!=="petu",hp:cfg.hp,left:cfg.hp,x:cx-W/2,y:bot-H,w:W,h:H,z:Math.round(foot)}; });
   const hfoot=(B.g0+band*.6)*224;
-  return {bg:"img/kewun/bg/"+bg+".webp",foes,hero:{x:322-HERO.w*HERO.sc/2,y:hfoot-HERO.h*HERO.sc,w:HERO.w*HERO.sc,z:Math.round(hfoot)}};
+  return {bg:"img/kewun/bg/"+bg+".webp",bgid:bg,g:B.g,foes,hero:{x:322-HERO.w*HERO.sc/2,y:hfoot-HERO.h*HERO.sc,w:HERO.w*HERO.sc,z:Math.round(hfoot)}};
 }
 const pct=(v,of)=>(v/of*100).toFixed(2)+"%";
 let A=null;   /* the battle in progress */
 
 /* ---- sound: Kewün Newen's own battle song and effects (kewun_audio.js) ---- */
-const K=()=>window.KAU||{init(){},play(){},stop(){},sfx(){},toggle(){},muted:true};
+const NOSND={init(){},play(){},stop(){},sfx(){},toggle(){},muted:true,has(){return false}};
+const K=()=>window.KAU||NOSND;   /* Kewün's effects, for every battle */
+/* the music comes from the game the backdrop and wekufü come from, each with its own engine and songs */
+const MUS={kew:()=>window.KAU, kuy:()=>window.KAU_kuy, petu:()=>window.KAU_petu};
+const SONG={"kew-coast":"battle","kew-lagoon":"battle","kew-cave":"battle","kew-field":"nagBattle","kew-pampa":"puelBattle","kew-mount":"pewBattle",
+  "kew-crater":"pewBattle","kew-forest":"wilBattle","kew-rainforest":"wilBattle","kew-fjord":"wilBattle",
+  "kuy-autumn":"kyBattle2","kuy-wheat":"kyBattle2","kuy-pampa":"kyBattle2"};
+function M(){ return (A&&MUS[A.set.g]&&MUS[A.set.g]())||K(); }
+function song(){ const m=M(), id=A.set.bgid, g=A.set.g;
+  if(SONG[id]&&m.has(SONG[id])) return SONG[id];
+  if(g==="kuy") return m.has("kyBattle")?"kyBattle":"battle";
+  if(g==="petu"){ const o=["battle","nagBattle","pewBattle","wilBattle","puelBattle"].filter(n=>m.has(n)); return o[id.length%o.length]||"battle"; }
+  return "battle"; }
+function music(on){ const m=M(); Object.values(MUS).forEach(f=>{ const x=f(); if(x&&(x!==m||!on)) x.stop(); }); if(!on) return;
+  if(m.muted!==K().muted) m.toggle(); m.init(); m.play(song()); }
 const SFX={hit:()=>K().sfx("hit"), hurt:()=>K().sfx("hurt"), bad:()=>K().sfx("bad"), gone:()=>K().sfx("pick"),
-  win:()=>{K().stop();K().sfx("lvl")}, lose:()=>{K().stop();K().sfx("sleep")}};
-const leave=()=>{ K().stop(); menu(); };
-document.addEventListener("visibilitychange",()=>{ if(!A) return; if(document.hidden) K().stop(); else if(app.dataset.scr==="weychan"&&!A.over) K().play("battle"); });
+  win:()=>{music(false);K().sfx("lvl")}, lose:()=>{music(false);K().sfx("sleep")}};
+const leave=()=>{ if(A) music(false); K().stop(); menu(); };
+document.addEventListener("visibilitychange",()=>{ if(!A) return; if(document.hidden) music(false); else if(document.getElementById("wy-stage")&&!A.over) music(true); });
 
 /* ---- the words: every word of the finished levels of this stage; ones missed before come first ---- */
 function pool(stage){
@@ -51,7 +65,7 @@ function start(stage){
   try{ track("start/weychan-"+stage,"Weychan: "+stage); }catch(e){}
   const set=setup(cfg);
   A={cfg,P,queue:buildQueue(P),hearts:cfg.hearts,foes:set.foes,set,target:0,busy:false,right:0,wrong:0,over:false};
-  K().init(); K().stop(); K().sfx("enc"); setTimeout(()=>{ if(A&&!A.over&&app.dataset.scr==="weychan") K().play("battle"); },350);
+  K().init(); K().stop(); K().sfx("enc"); setTimeout(()=>{ if(A&&!A.over&&document.getElementById("wy-stage")) music(true); },350);
   draw(); ask();
 }
 
@@ -68,7 +82,7 @@ function draw(){
       <div class="wy-say" id="wy-say"></div>
     </div>
     <div class="wy-q" id="wy-q"></div>`;
-  document.getElementById("wy-mute").onclick=e=>{ K().toggle(); e.currentTarget.textContent=K().muted?"🔇":"🔊"; if(!K().muted&&!A.over) K().play("battle"); };
+  document.getElementById("wy-mute").onclick=e=>{ K().toggle(); const m=M(); if(m!==K()&&m.muted!==K().muted) m.toggle(); e.currentTarget.textContent=K().muted?"🔇":"🔊"; if(!K().muted&&!A.over) music(true); };
   app.querySelectorAll(".wy-foe").forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(A.foes[i].left>0){ A.target=i; marks(); } });
   marks();
 }
