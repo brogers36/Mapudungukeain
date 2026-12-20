@@ -422,6 +422,9 @@ details.all summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bot
 .wy-stage{position:relative;width:100%;aspect-ratio:400/224;background-size:cover;background-position:center;image-rendering:pixelated;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .wy-foe{position:absolute;background:none;border:0;padding:0;cursor:pointer;transition:opacity .5s,transform .15s}
 .wy-foe img{width:100%;image-rendering:pixelated;display:block;transform:scaleX(-1);filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.wy-foe.fly img{animation:wybob 2.4s ease-in-out infinite}
+@keyframes wybob{0%,100%{translate:0 0}50%{translate:0 -6%}}
+.wy-foe:not(.fly)::after{content:"";position:absolute;left:15%;right:15%;bottom:-3%;height:7%;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),transparent 70%);z-index:-1}
 .wy-foe.tgt img{filter:drop-shadow(0 0 3px #ffe14d) drop-shadow(0 0 2px #ffe14d)}
 .wy-foe.gone{opacity:0;pointer-events:none;transform:scale(.6)}
 .wy-foe.struck img{animation:wyflash .35s}.wy-foe.attack{transform:translateX(30%)}
@@ -429,7 +432,7 @@ details.all summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bot
 .wy-name{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(.55rem,2.2vw,.8rem);font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
 .wy-hp{position:absolute;bottom:calc(100% + 1.4em);left:10%;width:80%;height:5px;background:rgba(0,0,0,.45);border-radius:3px;overflow:hidden}
 .wy-hp i{display:block;height:100%;background:#e0405a;transition:width .3s}
-.wy-hero{position:absolute;right:12%;top:38%;width:17%;transition:transform .2s}
+.wy-hero{position:absolute;transition:transform .2s}
 .wy-hero img{width:100%;image-rendering:pixelated;display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
 .wy-hero.lunge{transform:translateX(-90%)}.wy-hero.hurt{animation:wyshake .35s}
 @keyframes wyshake{0%,100%{transform:none}25%{transform:translateX(6%)}75%{transform:translateX(-6%)}}
@@ -480,6 +483,7 @@ button.tpl-cell{font:inherit;color:inherit;cursor:pointer}button.tpl-cell.on{out
 <div class="band" aria-hidden="true"></div>
 
 <script src="kewun_audio.js"></script>
+<script src="weychan_data.js"></script>
 <script src="weychan.js"></script>
 <script>
 // ===== Icons =====
@@ -3124,7 +3128,7 @@ function menu(){
             ${starsHTML(best[q.id]||0)}</button>
             ${(best[q.id]||0)>0?`<button class="vidbtn" data-vid="${st.id}">▶ ${t().watch}: ${esc(gl(VIDEOS[st.id].title))}</button>`:""}
             ${st.id==="beg"&&window.weychan?(()=>{ const open=!locked&&weychanOpen(st.id), w=(load("weychan")||{})[st.id]||0;
-              return `<button class="arenacard" data-arena="${st.id}" ${open?"":"disabled"}><img src="img/kewun/millaray-1.png" alt="" class="ac-hero"><span class="qt"><b>Weychan · Kewün Newen</b><small>${open?L2("Lucha contra los wekufü de Kewün Newen con tus palabras","Fight Kewün Newen's wekufü with your words")+(w?L2(` · ganado ${w} ${w>1?"veces":"vez"}`,` · won ${w}×`):""):L2("Termina un nivel de esta etapa para abrirlo","Finish a level of this stage to open it")}</small></span><img src="img/kewun/chonchon.png" alt="" class="ac-foe"></button>`; })():""}`})()}
+              return `<button class="arenacard" data-arena="${st.id}" ${open?"":"disabled"}><img src="img/kewun/millaray-1.png" alt="" class="ac-hero"><span class="qt"><b>Weychan · Kewün Newen</b><small>${open?L2("Lucha contra los wekufü de Kewün Newen con tus palabras","Fight Kewün Newen's wekufü with your words")+(w?L2(` · ganado ${w} ${w>1?"veces":"vez"}`,` · won ${w}×`):""):L2("Termina un nivel de esta etapa para abrirlo","Finish a level of this stage to open it")}</small></span><img src="img/kewun/foes/kew-chonchon.png" alt="" class="ac-foe" style="transform:scaleX(-1)"></button>`; })():""}`})()}
         </section>`}).join("")}
     <p class="note">${t().note}</p>
     <p class="copy">© 2026 Brandon M. A. Rogers. ${L2("Todos los derechos reservados.","All rights reserved.")}</p>`;
