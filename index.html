@@ -3094,6 +3094,8 @@ function menu(){
       ["x-epew","Epew",L2("Un relato por capítulos","A story in chapters"),"kim"]
     ].map(([id,n,d,st])=>{ const open=!st||ts>=needOf(st);
       return `<button class="xcard" id="${id}" ${open?"":"disabled"}><b>${esc(n)}</b><small>${open?esc(d):"🔒 "+t().locked(needOf(st))}</small></button>`}).join("")}</nav>
+    ${window.weychan?(()=>{ const open=weychanOpen("beg"), w=(load("weychan")||{}).beg||0;
+      return `<button class="arenacard" data-arena="beg" ${open?"":"disabled"}><img src="img/kewun/millaray-1.png" alt="" class="ac-hero"><span class="qt"><b>Weychan · Kewün Newen</b><small>${open?L2("Lucha contra los wekufü de Kewün Newen con tus palabras","Fight Kewün Newen's wekufü with your words")+(w?L2(` · ganado ${w} ${w>1?"veces":"vez"}`,` · won ${w}×`):""):L2("Termina un nivel de Principiante para abrirlo","Finish a Beginner level to open it")}</small></span><img src="img/kewun/foes/kew-chonchon.png" alt="" class="ac-foe" style="transform:scaleX(-1)"></button>`; })():""}
     <p class="eyebrow hub-h">${L2("Aprende y practica","Learn and practice")}</p>
     <nav class="hub tools" aria-label="${L2("Aprende y practica","Learn and practice")}">${[
       ["help",t().howBtn,L2("Instrucciones","Instructions")],
@@ -3127,9 +3129,7 @@ function menu(){
             <span class="qk">${NUT}${NUT}${NUT}</span>
             <span class="qt"><b>${esc(gl(q))}</b><small>${open?t().quizSub:t().quizLocked}</small></span>
             ${starsHTML(best[q.id]||0)}</button>
-            ${(best[q.id]||0)>0?`<button class="vidbtn" data-vid="${st.id}">▶ ${t().watch}: ${esc(gl(VIDEOS[st.id].title))}</button>`:""}
-            ${st.id==="beg"&&window.weychan?(()=>{ const open=!locked&&weychanOpen(st.id), w=(load("weychan")||{})[st.id]||0;
-              return `<button class="arenacard" data-arena="${st.id}" ${open?"":"disabled"}><img src="img/kewun/millaray-1.png" alt="" class="ac-hero"><span class="qt"><b>Weychan · Kewün Newen</b><small>${open?L2("Lucha contra los wekufü de Kewün Newen con tus palabras","Fight Kewün Newen's wekufü with your words")+(w?L2(` · ganado ${w} ${w>1?"veces":"vez"}`,` · won ${w}×`):""):L2("Termina un nivel de esta etapa para abrirlo","Finish a level of this stage to open it")}</small></span><img src="img/kewun/foes/kew-chonchon.png" alt="" class="ac-foe" style="transform:scaleX(-1)"></button>`; })():""}`})()}
+            ${(best[q.id]||0)>0?`<button class="vidbtn" data-vid="${st.id}">▶ ${t().watch}: ${esc(gl(VIDEOS[st.id].title))}</button>`:""}`})()}
         </section>`}).join("")}
     <p class="note">${t().note}</p>
     <p class="copy">© 2026 Brandon M. A. Rogers. ${L2("Todos los derechos reservados.","All rights reserved.")}</p>`;
