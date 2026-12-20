@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "id": "2026-12-20T19:11:53",
+   "es": "Weychan: el kuyfi kura wekufü ahora mira hacia la heroína.",
+   "en": "Weychan: the kuyfi kura wekufü now faces the hero."
+  },
+  {
    "id": "2026-12-20T18:43:03",
    "es": "Weychan: 21 paisajes nuevos (el fondo del mar, cuevas, la ciudad, el metro, el lof y más), los wekufü de Petu Mongeleiñ redibujados, y niveles: cada victoria sube un nivel y cada 10 niveles te espera un füta wekufü, un wekufü enorme con mucho más newen y su propia música.",
    "en": "Weychan: 21 new landscapes (the sea floor, caves, the city, the metro, the lof and more), Petu Mongeleiñ's wekufü redrawn, and levels: every win is a level, and every 10 levels a füta wekufü awaits, a huge wekufü with much more newen and its own music."
@@ -144,11 +149,6 @@
    "id": "2026-12-07T20:38:49",
    "es": "En la tierra del pewen: bosque de pewen y canasto de piñones pintados.",
    "en": "In pewen country: a painted pewen grove and basket of pine nuts."
-  },
-  {
-   "id": "2026-12-07T20:37:29",
-   "es": "Más arte pintado en el Lof: el peñasco, los peces, el pescador, el gato y la cascada.",
-   "en": "More painted art in the Lof: the rocky crag, the fish, the fisherman, the cat and the waterfall."
   }
  ]
 }

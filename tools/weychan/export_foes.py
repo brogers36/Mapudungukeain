@@ -26,11 +26,13 @@ for k,(n,r) in KE.items():
 # Kuyfi: own creatures only (its copies of Game 1 are skipped), 2x art halved
 A2=load('Kuyfi-Mapu/src/kuyart2x.js','const KYART2')['en']; A1=load('Kuyfi-Mapu/src/kuyart.js','const KYART')['en']
 KY=et('Kuyfi-Mapu/src/*.js')
+KYMIR=json.loads(re.search(r"const KY_MIRROR=(\[[^\]]*\])",open('Kuyfi-Mapu/src/kuyfixes.js',encoding='utf-8').read()).group(1).replace("'",'"'))
 for k,(n,r) in KY.items():
     if k in KE or k in SKIP_ALWAYS or not ordinary(r) or 'art:' in r: continue
     if k in A2: im=dec(A2[k]); im=im.resize((max(1,im.width//2),max(1,im.height//2)),Image.NEAREST)
     elif k in A1: im=dec(A1[k])
     else: continue
+    if k in KYMIR: im=im.transpose(Image.FLIP_LEFT_RIGHT)   # drawn looking away from the party: the game mirrors these once (kuyfixes.js)
     im=crop(im); im.save(OUT+f'foes/kuy-{k}.png')
     foes.append(dict(id='kuy-'+k,g='kuy',name=n,fly=('fly' in r),w=im.width,h=im.height))
 # Petu: palette pixel strings, battle frame 0; people (guards, workers) left out
