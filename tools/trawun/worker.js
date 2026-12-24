@@ -135,7 +135,7 @@ function validProgress(g) {
   /* a Weychan card (Dec 2026): level, wekufü defeated, kinds, füta wekufü, and the most-defeated kind's picture id */
   if (g.wy && typeof g.wy === "object") { const w = {};
     for (const k of ["lv", "total", "kinds", "of", "futa"]) { const v = Number(g.wy[k]); if (!Number.isFinite(v) || v < 0 || v > 1e6) return null; w[k] = Math.round(v); }
-    if (typeof g.wy.top === "string" && /^(kew|kuy|petu)-[a-z0-9_]{1,24}$/.test(g.wy.top)) w.top = g.wy.top;
+    if (typeof g.wy.top === "string" && /^(kew|kuy|petu|nam)-[a-z0-9_]{1,24}$/.test(g.wy.top)) w.top = g.wy.top;
     out.wy = w; }
   return out;
 }
