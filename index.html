@@ -417,7 +417,12 @@ details.all summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bot
 /* Weychan: Kewün Newen battles with the player's own words (weychan.js) */
 .arenacard{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0 10px;text-align:left;background:linear-gradient(90deg,#2b1630,#3a2248);color:#fff;border:2px solid #8a4fa0;border-radius:14px;padding:8px 12px;cursor:pointer;font:inherit}
 .arenacard small{display:block;opacity:.85}.arenacard:disabled{opacity:.45;cursor:not-allowed}
-.arenacard img{height:44px;image-rendering:pixelated}.arenacard .ac-foe{margin-left:auto}
+.arenacard img{height:44px;image-rendering:pixelated}.wk-link{display:block;width:auto;margin:-2px 0 10px auto;padding:6px 14px;font-size:.85rem}
+.wk-head h1{margin:2px 0}.wk-stats{display:flex;gap:10px;margin:10px 0 4px}.wk-stats span{flex:1;background:#2b1630;color:#fff;border-radius:12px;padding:8px;text-align:center;font-size:.8rem}.wk-stats b{display:block;font-size:1.3rem}
+.wk-g{font-size:1rem;margin:16px 0 6px}.wk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.wk-c{background:var(--panel);border:1px solid var(--panel-2);border-radius:12px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wk-c img{height:52px;max-width:84px;object-fit:contain;image-rendering:pixelated;transform:scaleX(-1)}.wk-c img.nf{transform:none;image-rendering:auto}
+.wk-c b{font-size:.72rem;line-height:1.15}.wk-c small{font-size:.7rem;opacity:.75}.wk-c.no img{filter:brightness(0);opacity:.28}.arenacard .ac-foe{margin-left:auto}
 .wy-top{display:flex;justify-content:space-between;align-items:center;margin:6px 0}.wy-r{display:flex;align-items:center;gap:10px}.wy-mute{background:none;border:0;font-size:1.2rem;cursor:pointer;padding:2px}.wy-h{color:#e0405a;font-size:1.2rem;letter-spacing:2px}.wy-h .off{color:#bbb}
 .wy-stage{position:relative;width:100%;aspect-ratio:400/224;background-size:cover;background-position:center;image-rendering:pixelated;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .wy-foe{position:absolute;background:none;border:0;padding:0;cursor:pointer;transition:opacity .5s,transform .15s}
@@ -3100,7 +3105,7 @@ function menu(){
     ].map(([id,n,d,st])=>{ const open=!st||ts>=needOf(st);
       return `<button class="xcard" id="${id}" ${open?"":"disabled"}><b>${esc(n)}</b><small>${open?esc(d):"🔒 "+t().locked(needOf(st))}</small></button>`}).join("")}</nav>
     ${window.weychan?(()=>{ const open=weychanOpen("beg"), w=(load("weychan")||{}).beg||0;
-      return `<button class="arenacard" data-arena="beg" ${open?"":"disabled"}><img src="img/kewun/millaray-1.png" alt="" class="ac-hero"><span class="qt"><b>Weychan · Kewün Newen</b><small>${open?L2("Lucha contra los wekufü de Kewün Newen con tus palabras","Fight Kewün Newen's wekufü with your words")+L2(` · nivel ${w+1}`,` · level ${w+1}`)+((w+1)%10===0?` · <b>${G("füta wekufü")}</b>`:""):L2("Termina un nivel de Principiante para abrirlo","Finish a Beginner level to open it")}</small></span><img src="img/kewun/foes/kew-chonchon.png" alt="" class="ac-foe" style="transform:scaleX(-1)"></button>`; })():""}
+      return `<button class="arenacard" data-arena="beg" ${open?"":"disabled"}><img src="img/kewun/millaray-1.png" alt="" class="ac-hero"><span class="qt"><b>Weychan · Kewün Newen</b><small>${open?L2("Lucha contra los wekufü de Kewün Newen con tus palabras","Fight Kewün Newen's wekufü with your words")+L2(` · nivel ${w+1}`,` · level ${w+1}`)+((w+1)%10===0?` · <b>${G("füta wekufü")}</b>`:""):L2("Termina un nivel de Principiante para abrirlo","Finish a Beginner level to open it")}</small></span><img src="img/kewun/foes/kew-chonchon.png" alt="" class="ac-foe" style="transform:scaleX(-1)"></button>${open||(load("wykayne")||{}).k?`<button class="btn ghost wk-link" id="wk-open">⚔ Wewkechi kayñe · ${weychanStats().total}</button>`:""}`; })():""}
     <p class="eyebrow hub-h">${L2("Aprende y practica","Learn and practice")}</p>
     <nav class="hub tools" aria-label="${L2("Aprende y practica","Learn and practice")}">${[
       ["help",t().howBtn,L2("Instrucciones","Instructions")],
@@ -3157,6 +3162,7 @@ function menu(){
   app.querySelectorAll(".vidbtn").forEach(b=>b.onclick=()=>playVideo(b.dataset.vid,menu));
   app.querySelectorAll(".quizcard:not(:disabled)").forEach(b=>b.onclick=()=>intro(QUIZZES.find(q=>q.id===b.dataset.quiz)));
   app.querySelectorAll(".arenacard:not(:disabled)").forEach(b=>b.onclick=()=>weychan(b.dataset.arena));
+  { const wk=document.getElementById("wk-open"); if(wk) wk.onclick=()=>weychanKayne(); }
 }
 
 // ===== Intro =====

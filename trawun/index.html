@@ -103,6 +103,7 @@ textarea{resize:vertical;min-height:44px}
 .tag.pend{background:var(--muted)}
 .prog{padding:14px;display:flex;flex-direction:column;gap:6px;justify-content:safe center;height:100%;width:100%;background:linear-gradient(160deg,#2a2652,#14122a)}
 .prog .big{font-family:var(--display);font-size:2rem;color:var(--gold);line-height:1}
+.prog.wy{background:linear-gradient(160deg,#3a2248,#14122a)}.prog.wy img{height:56px;max-width:90px;object-fit:contain;align-self:center;image-rendering:pixelated}.prog.wy img.mir{transform:scaleX(-1)}
 .prog .row{display:flex;justify-content:space-between;border-bottom:1px solid #3a3566;padding-bottom:4px;font-size:.92rem}
 .who-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .who-pick button{background:var(--panel);border:2px solid var(--panel-2);border-radius:8px;padding:4px;cursor:pointer;color:var(--ink);font-size:.8rem}
@@ -121,6 +122,7 @@ textarea{resize:vertical;min-height:44px}
 <main class="wrap" id="app"><p class="muted">Cargando…</p></main>
 <div class="band" aria-hidden="true"></div>
 <script src="figura.js"></script>
+<script src="../weychan_data.js"></script>
 <script>
 /* ======================================================================================================================
    Trawün: the game's community page. People chat (one channel in Mapudungun only, one for questions in any language),
@@ -218,7 +220,7 @@ const Remote = {
   send(me,ch,text){ return this._f("/msgs",{method:"POST",body:JSON.stringify({key:me.key,ch,text})}); },
   edit(me,id,text){ return this._f("/msgs/edit",{method:"POST",body:JSON.stringify({key:me.key,id,text})}); },
   async posts(){ const me=Me.get();
-    try{ const l=(await this._f("/posts"+(me?"?key="+encodeURIComponent(me.key):""))).posts; LS.set("trawun_cache_posts",l); setOffline(false); return l; }
+    try{ const d=await this._f("/posts"+(me?"?key="+encodeURIComponent(me.key):"")), l=d.posts; this.features=d.features||[]; LS.set("trawun_feat",this.features); LS.set("trawun_cache_posts",l); setOffline(false); return l; }
     catch(e){ if(e.status) throw e; const c=LS.get("trawun_cache_posts",null); setOffline(true); if(c) return c; throw e; } },
   async post(me,p){ const body={key:me.key,kind:p.kind,cat:p.cat,caption:p.caption,outfit:p.outfit,progress:p.progress};
     if(p.image) body.image=await blobToB64(p.image); return this._f("/posts",{method:"POST",body:JSON.stringify(body)}); },
@@ -242,6 +244,11 @@ const Me = { get(){ return LS.get("trawun_me",null); }, set(v){ LS.set("trawun_m
 const Game = {
   best:()=>LS.get("mpk_best",{})||{}, nuts:()=>LS.get("mpk_nuts",0)||0, owned:()=>LS.get("mpk_owned",[])||[],
   outfits:()=>LS.get("mpk_outfits",{})||{}, sel:()=>LS.get("mpk_selPerson",null),
+  /* Weychan (the Kewün Newen battles in the game) and its Wewkechi kayñe tally */
+  weychan(){ const r=LS.get("mpk_wykayne",{})||{}, k=r.k||{}, f=r.f||{}, W=window.WY_FOES||{}, all=["kew","kuy","petu"].flatMap(g=>(W[g]||[]).map(x=>x[0]));
+    const n=o=>Object.values(o).reduce((a,b)=>a+(+b||0),0), both=id=>(+k[id]||0)+(+f[id]||0);
+    const top=Object.keys(Object.assign({},k,f)).sort((a,b)=>both(b)-both(a))[0];
+    return {lv:((LS.get("mpk_weychan",{})||{}).beg||0)+1,total:n(k)+n(f),kinds:all.filter(id=>both(id)).length,of:all.length,futa:n(f),top}; },
   stars(){ return Object.values(this.best()).reduce((a,b)=>a+(+b||0),0); },
   levels(){ return Object.values(this.best()).filter(v=>(+v||0)>0).length; }
 };
@@ -441,7 +448,9 @@ async function report(me,type,id){
 
 /* photos */
 let cat=LS.get("trawun_cat","all")||"all";
-const CATS=()=>({all:L("Todo","All"),vestuario:"Vestuario",progreso:L("Progreso","Progress"),otra:L("Otra","Other")});
+const CATS=()=>({all:L("Todo","All"),vestuario:"Vestuario",progreso:L("Progreso","Progress"),weychan:"Weychan",otra:L("Otra","Other")});
+/* Weychan posts need the updated service (it lists "weychan" in features); the preview on this phone always has them */
+const wyOK=()=>Store.mode!=="remote"||(Store.features||LS.get("trawun_feat",[])||[]).includes("weychan");
 function photosPane(me){
   $("#pane").innerHTML=`<section class="panel">
     <div class="row" style="justify-content:space-between"><div class="chips" role="group">${Object.entries(CATS()).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(v)}</button>`).join("")}</div>
@@ -451,12 +460,17 @@ function photosPane(me){
   $("#share").onclick=()=>shareDialog(me,"choose");
   $("#grid").onclick=e=>{ const lb=e.target.closest("[data-like]"); if(lb) return toggleLike(me,lb); const r=e.target.closest("[data-rep]"); if(r) report(me,"post",r.dataset.rep); };
   loadPosts(me);
-  const sh=params.get("share"); if(sh){ history.replaceState(null,"",location.pathname); shareDialog(me, sh==="progress"?"progress":"outfit", params.get("p")); }
+  const sh=params.get("share"); if(sh){ history.replaceState(null,"",location.pathname); shareDialog(me, sh==="progress"?"progress":sh==="weychan"?"weychan":"outfit", params.get("p")); }
 }
 function outfitSVG(o){ if(!window.FIG||!o) return ""; const p=FIG.PEOPLE.find(x=>x.id===o.p); if(!p) return "";
   const ok={}; for(const [s,id] of Object.entries(o.o||{})){ const it=FIG.ITEMS.find(i=>i.id===id&&i.slot===s); if(it&&FIG.fits(it,p)) ok[s]=id; }
   return FIG.figureSVG(p,ok); }
-function progressHTML(g){ return `<div class="prog"><p class="eyebrow" style="letter-spacing:.06em;line-height:1.5;padding-block:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${L("Mi progreso","My progress")}</p><div class="big">★ ${+g.stars||0}</div>
+function weychanHTML(w){ return `<div class="prog wy"><p class="eyebrow" style="letter-spacing:.06em;line-height:1.5;padding-block:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Weychan · Wewkechi kayñe</p>
+  ${w.top?`<img src="../img/kewun/foes/${esc(w.top)}.png" alt="" class="${/^petu-/.test(w.top)?"":"mir"}">`:""}<div class="big">⚔ ${+w.total||0}</div>
+  <div class="row"><span>${L("Nivel","Level")}</span><b>${+w.lv||1}</b></div>
+  <div class="row"><span>${L("Tipos","Kinds")}</span><b>${+w.kinds||0}${w.of?"/"+(+w.of):""}</b></div>
+  <div class="row"><span>füta wekufü</span><b>${+w.futa||0}</b></div></div>`; }
+function progressHTML(g){ if(g&&g.wy) return weychanHTML(g.wy); return `<div class="prog"><p class="eyebrow" style="letter-spacing:.06em;line-height:1.5;padding-block:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${L("Mi progreso","My progress")}</p><div class="big">★ ${+g.stars||0}</div>
   <div class="row"><span>${L("Niveles","Levels")}</span><b>${+g.levels||0}</b></div>
   <div class="row"><span>ngülliw</span><b>${+g.nuts||0}</b></div>
   <div class="row"><span>${L("Prendas","Items")}</span><b>${+g.items||0}</b></div></div>`; }
@@ -497,8 +511,8 @@ function shareDialog(me,step,person){
     try{ const row=await Store.post(me,Object.assign(p,{caption:cap.trim()})); close(); toast(row.status==="pending"?L("Enviada. Se verá cuando el moderador la apruebe.","Sent. It will show once the moderator approves it."):L("¡Publicado!","Posted!")); tab="fotos"; render(); }
     catch(e){ sm.textContent=!e.status?L("Sin conexión: no se publicó. Inténtalo cuando tengas internet.","Offline: nothing was posted. Try again when you have internet."):e.status===429?L("Has publicado mucho hoy. Vuelve mañana.","You've posted a lot today. Come back tomorrow."):L("No se pudo publicar.","Couldn't post."); go.disabled=false; } };
   if(step==="choose") return draw(`<h2>${L("¿Qué quieres compartir?","What would you like to share?")}</h2>
-    <div class="row"><button class="btn" id="o">👘 ${L("Mi vestuario","My outfit")}</button><button class="btn" id="g">★ ${L("Mi progreso","My progress")}</button><button class="btn" id="f">📷 ${L("Una foto","A photo")}</button></div>
-    <div class="row"><button class="btn ghost" id="cancel">${L("Cancelar","Cancel")}</button></div>`), m.querySelector("#o").onclick=()=>{close();shareDialog(me,"outfit")}, m.querySelector("#g").onclick=()=>{close();shareDialog(me,"progress")}, m.querySelector("#f").onclick=()=>{close();shareDialog(me,"photo")};
+    <div class="row"><button class="btn" id="o">👘 ${L("Mi vestuario","My outfit")}</button><button class="btn" id="g">★ ${L("Mi progreso","My progress")}</button><button class="btn" id="f">📷 ${L("Una foto","A photo")}</button>${wyOK()?`<button class="btn" id="w">⚔ Weychan</button>`:""}</div>
+    <div class="row"><button class="btn ghost" id="cancel">${L("Cancelar","Cancel")}</button></div>`), m.querySelector("#o").onclick=()=>{close();shareDialog(me,"outfit")}, m.querySelector("#g").onclick=()=>{close();shareDialog(me,"progress")}, m.querySelector("#f").onclick=()=>{close();shareDialog(me,"photo")}, (m.querySelector("#w")&&(m.querySelector("#w").onclick=()=>{close();shareDialog(me,"weychan")}));
   if(step==="outfit"){
     const outs=Game.outfits(); const people=(window.FIG?FIG.PEOPLE:[]);
     const dressed=people.filter(p=>Object.keys(outs[p.id]||{}).length);
@@ -516,12 +530,21 @@ function shareDialog(me,step,person){
     draw(`<h2>${L("Comparte tu progreso","Share your progress")}</h2><div style="max-width:220px">${progressHTML(g)}</div>${caption}${foot}`);
     m.querySelector("#go").onclick=()=>send({kind:"progress",cat:"progreso",progress:g}); return;
   }
+  if(step==="weychan"){
+    if(!wyOK()){ draw(`<h2>Weychan</h2><p>${L("Trawün todavía se está actualizando para recibir Weychan. Vuelve a intentarlo más tarde.","Trawün is still being updated for Weychan. Please try again later.")}</p><div class="row"><button class="btn ghost" id="cancel">${L("Cerrar","Close")}</button></div>`); return; }
+    const w=Game.weychan();
+    if(!w.total) return draw(`<h2>Weychan</h2><p>${L("Todavía no has vencido a ningún wekufü. Lucha en Weychan · Kewün Newen, en el menú del juego.","You haven't defeated any wekufü yet. Fight in Weychan · Kewün Newen, in the game's menu.")}</p><div class="row"><button class="btn ghost" id="cancel">${L("Cerrar","Close")}</button></div>`);
+    draw(`<h2>${L("Comparte tu Weychan","Share your Weychan")}</h2><div style="max-width:220px">${weychanHTML(w)}</div>
+      <p class="hint">${L("¿Tienes una captura de una batalla?","Got a screenshot of a battle?")} <button class="btn small ghost" id="wshot">📷 ${L("Subir captura","Upload a screenshot")}</button></p>${caption}${foot}`);
+    m.querySelector("#wshot").onclick=()=>{ close(); shareDialog(me,"photo","weychan"); };
+    m.querySelector("#go").onclick=()=>send({kind:"progress",cat:"weychan",progress:{stars:Game.stars(),levels:Game.levels(),nuts:Game.nuts(),items:Game.owned().length,wy:w}}); return;
+  }
   if(step==="photo"){
     draw(`<h2>${L("Comparte una foto","Share a photo")}</h2>
       <p class="note">${L("Por ejemplo, tu cuaderno, una tarea o algo que hiciste. Sin caras ni datos personales. El moderador la revisa antes de mostrarla.","For example, your notebook, homework or something you made. No faces or personal details. The moderator checks it before it's shown.")}</p>
       <label for="pf">${L("Foto","Photo")}</label><input type="file" id="pf" accept="image/*">
       <img id="pv" class="preview" alt="" hidden>
-      <label for="pc">${L("Tipo","Type")}</label><select id="pc"><option value="progreso">${L("Progreso","Progress")}</option><option value="vestuario">Vestuario</option><option value="otra">${L("Otra","Other")}</option></select>
+      <label for="pc">${L("Tipo","Type")}</label><select id="pc"><option value="progreso">${L("Progreso","Progress")}</option><option value="vestuario">Vestuario</option>${wyOK()?`<option value="weychan"${person==="weychan"?" selected":""}>Weychan</option>`:""}<option value="otra">${L("Otra","Other")}</option></select>
       ${caption}${foot}`);
     let blob=null; const go=m.querySelector("#go"); go.disabled=true;
     m.querySelector("#pf").onchange=async e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; const sm=m.querySelector("#smsg");

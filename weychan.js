@@ -136,7 +136,7 @@ async function pick(w,btn,btns){
     hi.src=IMG(c.hero+"-1"); hero.classList.add("lunge"); await wait(220);
     SFX.hit(); foe.classList.add("struck"); A.foes[t].left--; marks(); await wait(380);
     hero.classList.remove("lunge"); hi.src=IMG(c.hero+"-0"); foe.classList.remove("struck"); say.className="wy-say";
-    if(A.foes[t].left<=0){ SFX.gone(); fb.innerHTML=coach(`<b>¡${G("Amutuy")} ti ${esc(A.foes[t].name)}!</b><small>${L2("Se fue el wekufü.","The wekufü has gone.")}</small>`,true);
+    if(A.foes[t].left<=0){ tally(A.foes[t]); SFX.gone(); fb.innerHTML=coach(`<b>¡${G("Amutuy")} ti ${esc(A.foes[t].name)}!</b><small>${L2("Se fue el wekufü.","The wekufü has gone.")}</small>`,true);
       const n=A.foes.findIndex(f=>f.left>0); if(n>=0) A.target=n; marks(); await wait(900); }
     else { fb.innerHTML=coach(`<b>¡${G(PRAISE[praiseIdx++%PRAISE.length])}!</b>`,true); await wait(500); }
   }else{
@@ -172,10 +172,35 @@ function end(won){
       <p class="note">${L2(`Aciertos: ${A.right} · Errores: ${A.wrong}`,`Right: ${A.right} · Wrong: ${A.wrong}`)}${won?` · ${purse()}`:""}</p>
       ${won?`<p>${isBoss(A.lv+1)?L2(`<b>Nivel ${A.lv+1}: ¡un ${G("füta wekufü")}!</b> Un wekufü enorme, con mucho más newen.`,`<b>Level ${A.lv+1}: a ${G("füta wekufü")}!</b> A huge wekufü with much more newen.`)
         :L2(`Siguiente: nivel ${A.lv+1}. ${G("Füta wekufü")} en el nivel ${Math.ceil((A.lv+1)/10)*10}.`,`Next: level ${A.lv+1}. ${G("Füta wekufü")} at level ${Math.ceil((A.lv+1)/10)*10}.`)}</p>`:""}
-      <div class="row"><button class="btn" id="wy-again">${L2("Otra vez","Again")}</button><button class="btn ghost" id="wy-menu">${t().menu}</button></div>
+      <div class="row"><button class="btn" id="wy-again">${L2("Otra vez","Again")}</button><button class="btn ghost" id="wy-kayne">⚔ Wewkechi kayñe</button><button class="btn ghost" id="wy-menu">${t().menu}</button></div>
     </div>`;
+  document.getElementById("wy-kayne").onclick=()=>{ music(false); K().stop(); kayne(); };
   document.getElementById("wy-again").onclick=()=>start(k);
   document.getElementById("wy-menu").onclick=leave;
 }
+/* Wewkechi kayñe (Dec 2026): every wekufü the player has defeated, by kind, kept in mpk_wykayne as
+   {k:{id:times}, f:{id:times as a füta wekufü}}. Kinds not yet defeated show as a shadow, with no name. */
+const GAMES=[["kew","Kewün Newen"],["kuy","Kuyfi Mapu"],["petu","Petu Mongeleiñ"]];
+function tally(f){ const r=load("wykayne")||{}, id=f.id.replace(/^foes\//,""), T=f.boss?(r.f=r.f||{}):(r.k=r.k||{});
+  T[id]=(T[id]||0)+1; save("wykayne",r); }
+function kayneStats(){ const r=load("wykayne")||{}, k=r.k||{}, f=r.f||{}, all=GAMES.flatMap(([g])=>WY_FOES[g].map(x=>x[0]));
+  const n=o=>Object.values(o).reduce((a,b)=>a+(+b||0),0);
+  return {r,k,f,total:n(k)+n(f),futa:n(f),kinds:all.filter(id=>k[id]||f[id]).length,of:all.length}; }
+function kayne(from){
+  const S=kayneStats();
+  app.dataset.scr="wykayne";
+  __back=from||(()=>menu());
+  app.innerHTML=`${backLink()}
+    <div class="wk-head"><p class="eyebrow">Weychan · Kewün Newen</p><h1>Wewkechi kayñe</h1>
+      <p class="muted">${L2("Los wekufü que has vencido","The wekufü you've defeated")}</p></div>
+    <div class="wk-stats"><span><b>${S.total}</b>${L2("vencidos","defeated")}</span><span><b>${S.kinds}/${S.of}</b>${L2("tipos","kinds")}</span><span><b>${S.futa}</b>${G("füta wekufü")}</span></div>
+    ${GAMES.map(([g,name])=>`<h2 class="wk-g">${name}</h2><div class="wk-grid">${WY_FOES[g].map(([id,nm])=>{ const a=S.k[id]||0, b=S.f[id]||0, seen=a||b;
+      return `<div class="wk-c${seen?"":" no"}"><img src="img/kewun/foes/${id}.png" alt="" class="${g==="petu"?"nf":""}"><b>${seen?esc(nm):"?"}</b><small>${seen?`× ${a+b}${b?` · 👑 ${b}`:""}`:L2("sin vencer","not yet")}</small></div>`; }).join("")}</div>`).join("")}
+    <div class="row" style="margin-top:14px"><a class="btn" href="trawun/?share=weychan" style="text-decoration:none">🗣️ ${L2("Compartir en Trawün","Share on Trawün")}</a>
+      ${window.weychanOpen&&weychanOpen("beg")?`<button class="btn ghost" id="wk-go">⚔ ${L2("A luchar","To battle")}</button>`:""}</div>`;
+  const go=document.getElementById("wk-go"); if(go) go.onclick=()=>start("beg");
+  window.scrollTo(0,0);
+}
+window.weychanKayne=kayne; window.weychanStats=kayneStats;
 window.weychan=start;
 })();

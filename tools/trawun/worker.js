@@ -34,7 +34,7 @@
    Binding: a D1 database (DB). Variables: ORIGINS (comma-separated allowed origins). Secrets: ADMIN_KEY; for notifications TG_TOKEN + TG_CHAT (Telegram), or NTFY_TOPIC (+ NTFY_TOKEN). */
 
 const MAX_TEXT = 500, MAX_CAP = 140, MAX_IMG = 700 * 1024;
-const CHANNELS = ["mapu", "ramtun"], CATS = ["vestuario", "progreso", "otra"];
+const CHANNELS = ["mapu", "ramtun"], CATS = ["vestuario", "progreso", "weychan", "otra"];
 const NICK_RE = /^[\p{L}\p{N}_ -]{2,20}$/u;
 
 function privacyProblem(t) {
@@ -132,6 +132,11 @@ function validOutfit(o) {
 function validProgress(g) {
   if (!g || typeof g !== "object") return null; const out = {};
   for (const k of ["stars", "levels", "nuts", "items"]) { const v = Number(g[k]); if (!Number.isFinite(v) || v < 0 || v > 1e6) return null; out[k] = Math.round(v); }
+  /* a Weychan card (Dec 2026): level, wekufü defeated, kinds, füta wekufü, and the most-defeated kind's picture id */
+  if (g.wy && typeof g.wy === "object") { const w = {};
+    for (const k of ["lv", "total", "kinds", "of", "futa"]) { const v = Number(g.wy[k]); if (!Number.isFinite(v) || v < 0 || v > 1e6) return null; w[k] = Math.round(v); }
+    if (typeof g.wy.top === "string" && /^(kew|kuy|petu)-[a-z0-9_]{1,24}$/.test(g.wy.top)) w.top = g.wy.top;
+    out.wy = w; }
   return out;
 }
 const postRow = r => ({ id: r.id, uid: r.uid, nick: r.nick, kind: r.kind, cat: r.cat, caption: r.caption, status: r.status, hidden: !!r.hidden, ts: r.ts,
@@ -299,7 +304,7 @@ export default {
         await ensureLikes(DB);
         const lk = await DB.prepare("SELECT post, COUNT(*) AS n, MAX(uid = ?) AS mine FROM likes GROUP BY post").bind(u ? u.id : "-").all();
         const L = {}; for (const r of lk.results) L[r.post] = r;
-        return json({ posts: rs.results.map(r => ({ ...postRow(r), likes: (L[r.id] || {}).n || 0, liked: !!(L[r.id] || {}).mine })) }, 200, h);
+        return json({ features: ["weychan"], posts: rs.results.map(r => ({ ...postRow(r), likes: (L[r.id] || {}).n || 0, liked: !!(L[r.id] || {}).mine })) }, 200, h);
       }
       if (P === "/posts" && req.method === "POST") {
         const u = await who(DB, body.key); if (!u) return json({ error: "unknown" }, 401, h); if (u.banned) return json({ error: "blocked" }, 403, h);
