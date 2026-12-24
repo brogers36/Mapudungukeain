@@ -12,3 +12,5 @@ Weychan art (img/kewun/, weychan_data.js) comes from the three RPG repos checked
 - wrap_audio.py: each game's own audio.js wrapped as KAU (Kewün), KAU_kuy and KAU_petu for the battle music.
 - Levels: every win is a level; every tenth is a füta wekufü, one ordinary wekufü of the backdrop's game drawn large
   with 10 newen, to that game's boss music (Kewün's by region, Kuyfi's kyBoss, Petu's boss).
+- export_nam_foes.js: Ñampulkafe's 30 ordinary wekufü (img/kewun/foes/nam-*.png). Ñampulkafe fights in Kewün's places, so
+  11 Kewün backdrops carry also:["nam"] in WY_BGS; its music is nampulkafe_audio.js (nmBattle, nmMini for the füta wekufü).

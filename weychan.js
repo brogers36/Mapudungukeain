@@ -14,10 +14,12 @@ const level=k=>((load("weychan")||{})[k]||0)+1, isBoss=n=>n%10===0;
 const IMG=k=>"img/kewun/"+k+".png";
 /* sizes are in the backdrops' own 400 × 224 pixels; every sprite is drawn at the same scale as in its game
    (Petu Mongeleiñ's are cut from its upgraded sheets to the size of the others) */
-const SC={kew:1.3,kuy:1.3,petu:1.3}, HERO={w:46,h:57,sc:1.3}, BOSS={w:190,h:136};
+const SC={kew:1.3,kuy:1.3,petu:1.3,nam:1.3}, HERO={w:46,h:57,sc:1.3}, BOSS={w:190,h:136};
 /* a backdrop and three wekufü from the same game, so the creatures fit the place they come from */
 function setup(cfg,boss){
-  const bgs=Object.keys(WY_BGS), bg=bgs[Math.floor(Math.random()*bgs.length)], B=WY_BGS[bg];
+  /* every backdrop with the game it comes from, plus Ñampulkafe's fights, which happen in Kewün's places ("also") */
+  const pairs=Object.entries(WY_BGS).flatMap(([k,b])=>[[k,b.g],...(b.also||[]).map(g=>[k,g])]).filter(p=>WY_FOES[p[1]]);
+  const [bg,g]=pairs[Math.floor(Math.random()*pairs.length)], B=Object.assign({},WY_BGS[bg],{g});
   const pick=shuffle(WY_FOES[B.g]).slice(0,boss?1:cfg.foes), band=B.g1-B.g0, sc=SC[B.g];
   const hfoot=(B.g0+band*.6)*224, hero={x:322-HERO.w*HERO.sc/2,y:hfoot-HERO.h*HERO.sc,w:HERO.w*HERO.sc,z:Math.round(hfoot)};
   if(boss){ /* the füta wekufü: as big as fits the left half, feet at the front of the ground band */
@@ -38,7 +40,7 @@ let A=null;   /* the battle in progress */
 const NOSND={init(){},play(){},stop(){},sfx(){},toggle(){},muted:true,has(){return false}};
 const K=()=>window.KAU||NOSND;   /* Kewün's effects, for every battle */
 /* the music comes from the game the backdrop and wekufü come from, each with its own engine and songs */
-const MUS={kew:()=>window.KAU, kuy:()=>window.KAU_kuy, petu:()=>window.KAU_petu};
+const MUS={kew:()=>window.KAU, kuy:()=>window.KAU_kuy, petu:()=>window.KAU_petu, nam:()=>window.KAU_nam};
 /* the region each Kewün backdrop belongs to, as in that game (mapstate.js SONGSET): its battle and boss songs */
 const REG={laf:["battle","boss"],nag:["nagBattle","nagBoss"],pew:["pewBattle","pewBoss"],wil:["wilBattle","wilBoss"],
   puel:["puelBattle","puelBoss"],deep:["deepBattle","deepBoss"],waria:["battle","stgoBoss1"]};
@@ -49,6 +51,7 @@ function M(){ return (A&&MUS[A.set.g]&&MUS[A.set.g]())||K(); }
 function song(){ const m=M(), id=A.set.bgid, g=A.set.g, b=A.boss, ok=n=>n&&m.has(n);
   let n;
   if(g==="kew"){ const r=REG[KREG[id.slice(4)]]||REG.laf; n=r[b?1:0]; }
+  else if(g==="nam") n=b?"nmMini":"nmBattle";
   else if(g==="kuy") n=b?"kyBoss":(/autumn|wheat|pampa|evening/.test(id)?"kyBattle2":"kyBattle");
   else { const o=["battle","nagBattle","pewBattle","wilBattle","puelBattle"].filter(ok); n=b?"boss":o[id.length%o.length]; }
   return ok(n)?n:(b&&ok("boss")?"boss":"battle"); }
@@ -180,7 +183,7 @@ function end(won){
 }
 /* Wewkechi kayñe (Dec 2026): every wekufü the player has defeated, by kind, kept in mpk_wykayne as
    {k:{id:times}, f:{id:times as a füta wekufü}}. Kinds not yet defeated show as a shadow, with no name. */
-const GAMES=[["kew","Kewün Newen"],["kuy","Kuyfi Mapu"],["petu","Petu Mongeleiñ"]];
+const GAMES=[["kew","Kewün Newen"],["kuy","Kuyfi Mapu"],["petu","Petu Mongeleiñ"],["nam","Ñampulkafe"]];
 function tally(f){ const r=load("wykayne")||{}, id=f.id.replace(/^foes\//,""), T=f.boss?(r.f=r.f||{}):(r.k=r.k||{});
   T[id]=(T[id]||0)+1; save("wykayne",r); }
 function kayneStats(){ const r=load("wykayne")||{}, k=r.k||{}, f=r.f||{}, all=GAMES.flatMap(([g])=>WY_FOES[g].map(x=>x[0]));

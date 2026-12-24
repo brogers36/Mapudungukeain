@@ -245,7 +245,7 @@ const Game = {
   best:()=>LS.get("mpk_best",{})||{}, nuts:()=>LS.get("mpk_nuts",0)||0, owned:()=>LS.get("mpk_owned",[])||[],
   outfits:()=>LS.get("mpk_outfits",{})||{}, sel:()=>LS.get("mpk_selPerson",null),
   /* Weychan (the Kewün Newen battles in the game) and its Wewkechi kayñe tally */
-  weychan(){ const r=LS.get("mpk_wykayne",{})||{}, k=r.k||{}, f=r.f||{}, W=window.WY_FOES||{}, all=["kew","kuy","petu"].flatMap(g=>(W[g]||[]).map(x=>x[0]));
+  weychan(){ const r=LS.get("mpk_wykayne",{})||{}, k=r.k||{}, f=r.f||{}, W=window.WY_FOES||{}, all=["kew","kuy","petu","nam"].flatMap(g=>(W[g]||[]).map(x=>x[0]));
     const n=o=>Object.values(o).reduce((a,b)=>a+(+b||0),0), both=id=>(+k[id]||0)+(+f[id]||0);
     const top=Object.keys(Object.assign({},k,f)).sort((a,b)=>both(b)-both(a))[0];
     return {lv:((LS.get("mpk_weychan",{})||{}).beg||0)+1,total:n(k)+n(f),kinds:all.filter(id=>both(id)).length,of:all.length,futa:n(f),top}; },

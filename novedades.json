@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "id": "2026-12-24T17:53:42",
+   "es": "Weychan: llegan 30 wekufü de Ñampulkafe, con su propia música de batalla. Ya están en tu Wewkechi kayñe esperando que los venzas.",
+   "en": "Weychan: 30 wekufü from Ñampulkafe arrive, with their own battle music. They're already in your Wewkechi kayñe, waiting to be defeated."
+  },
+  {
    "id": "2026-12-24T16:28:05",
    "es": "Weychan: nuevo «Wewkechi kayñe», la lista de todos los wekufü que has vencido (en el menú, bajo Weychan, y al final de cada batalla). Y en Trawün puedes compartir tu Weychan y capturas de tus batallas.",
    "en": "Weychan: new «Wewkechi kayñe», the list of every wekufü you've defeated (in the menu under Weychan, and at the end of each battle). And on Trawün you can share your Weychan and screenshots of your battles."
@@ -144,11 +149,6 @@
    "id": "2026-12-07T20:42:44",
    "es": "Guanacos, alerce y canelo pintados en Puelmapu y Willimapu.",
    "en": "Painted guanacos, alerce and canelo in Puelmapu and Willimapu."
-  },
-  {
-   "id": "2026-12-07T20:41:24",
-   "es": "Puma y ñandúes pintados en la tierra del pewen y en Puelmapu.",
-   "en": "Painted puma and rheas in pewen country and Puelmapu."
   }
  ]
 }
