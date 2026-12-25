@@ -806,7 +806,7 @@ const VERBS = [
   {s:"dungu",v:1,es:{p:["hablo","hablas","habla"],pt:["hablé","hablaste","habló"],f:["hablaré","hablarás","hablará"]},en:["speak","speaks","spoke"]},
   {s:"küpa",v:1,es:{p:["vengo","vienes","viene"],pt:["vine","viniste","vino"],f:["vendré","vendrás","vendrá"]},en:["come","comes","came"]}
 ];
-const SUF = {pres:v=>v?["n","ymi","y"]:["ün","imi","i"], neg:()=>["lan","laymi","lay"], fut:()=>["an","aymi","ay"]};
+const SUF = {pres:v=>v?["n","imi","y"]:["ün","imi","i"], neg:()=>["lan","laimi","lay"], fut:()=>["an","aimi","ay"]};
 // v:2 marks the root i- 'eat' (vowel stem, per the parser lexicon); it conjugates like a vowel stem
 // Without -a- (future) the form is present or past, so pres and neg show both (analyst ruling 2026-11-07: amun 'voy / fui')
 function vform(vb,tense,p){
@@ -893,7 +893,7 @@ function genFi(n,negs=[false,true]){
   return out;
 }
 
-const PL_SUF=["yu","iñ","ymu","ymün","yngu","yngün"];
+const PL_SUF=["yu","iñ","imu","imün","ingu","ingün"];
 const PL_PRON={es:["nosotros dos","nosotros","ustedes dos","ustedes","ellos dos","ellos"],en:["we two","we","you two","you all","they two","they"]};
 const PL_VERBS=[
   {s:"amu",es:["vamos / fuimos","van / fueron"],en:"go / went"},{s:"küpa",es:["venimos / vinimos","vienen / vinieron"],en:"come / came"},
@@ -944,7 +944,7 @@ const ASP_VERBS=[
   {s:"lef",es:["correr","corriendo"],en:["run","running"]},{s:"kintu",es:["buscar","buscando"],en:["look for it","looking for it"]}
 ];
 function aspForm(vb,a,p){
-  const m=vb.s+a+["n","ymi","y"][p];
+  const m=vb.s+a+["n","imi","y"][p];
   if(a==="ke") return {m,es:`${["suelo / solía","sueles / solías","suele / solía"][p]} ${vb.es[0]}`,en:`${["I usually","you usually","she/he usually"][p]} ${vb.en[0]} / used to ${vb.en[0]}`};
   /* -le- alone is the present progressive only; the past needs -fu- (dungu-le-fu-n 'estaba hablando'): analyst, 2026-11-10 */
   return {m,es:`${["estoy","estás","está"][p]} ${vb.es[1]}`,en:`${["I am","you are","she/he is"][p]} ${vb.en[1]}`};
@@ -967,7 +967,7 @@ const AM_VERBS=[
   {s:"i",es:"comer",en:"eat"},{s:"leli",es:"mirar",en:"look at"}
 ];
 function amForm(vb,d,p){
-  const m=vb.s+d+["n","ymi","y"][p];
+  const m=vb.s+d+["n","imi","y"][p];
   const es = d==="me" ? `${["voy / fui","vas / fuiste","va / fue"][p]} a ${vb.es}` : `${["vengo / vine","vienes / viniste","viene / vino"][p]} a ${vb.es}`;
   const en = `${["I","you","she/he"][p]} ${d==="me"?(p===2?"goes / went":"go / went"):(p===2?"comes / came":"come / came")} to ${vb.en}`;
   return {m,es,en};
@@ -979,7 +979,7 @@ function genAm(n){
     if(seen.has(vb.s+d+p))continue; seen.add(vb.s+d+p);
     const w=amForm(vb,d,p), od=d==="me"?"pa":"me";
     w.dist=shuffle([amForm(vb,od,p),...[0,1,2].filter(x=>x!==p).map(x=>amForm(vb,d,x)),amForm(vb,od,(p+1)%3)]).slice(0,3);
-    if(!w.dist.some(x=>x.m===vb.s+od+["n","ymi","y"][p])) w.dist[0]=amForm(vb,od,p);
+    if(!w.dist.some(x=>x.m===vb.s+od+["n","imi","y"][p])) w.dist[0]=amForm(vb,od,p);
     out.push(w);
   }
   return out;
@@ -991,7 +991,7 @@ const RKE_G={
   "mülerkey":["dicen que hay / había","they say there is / was"],"müley":["hay / había","there is / was"],"mülekey":["suele / solía haber","there usually is / there used to be"],
   "nierkefuy":["dicen que tenía","they say she/he had"],"niefuy":["tenía","she/he had"],"niekefuy":["solía tener","she/he used to have"],
   "nierkey":["dicen que tiene / tenía","they say she/he has / had"],"niey":["tiene / tenía","she/he has / had"],"niekey":["suele / solía tener","she/he usually has / used to have"],
-  "nierkeymi":["resulta que tienes / tenías","it turns out you have / had"],"nieymi":["tienes / tenías","you have / had"],
+  "nierkeimi":["resulta que tienes / tenías","it turns out you have / had"],"nieimi":["tienes / tenías","you have / had"],
   "kimürkey":["dicen que sabe / sabía","they say she/he knows / knew"],"kimi":["sabe / sabía","she/he knows / knew"],"kimkey":["suele / solía saber","she/he usually knows / used to know"],"kimürkefuy":["dicen que sabía","they say she/he knew"],
   "femürkey":["dicen que lo hace / lo hizo así","they say she/he does / did it that way"],"femi":["lo hace / lo hizo así","she/he does / did it that way"],"femkey":["suele / solía hacerlo así","she/he usually does / used to do it that way"],
   "femürken":["resulta que lo hago / lo hice así","it turns out I do / did it that way"],
@@ -1002,8 +1002,8 @@ const RKE_G={
 };
 const RKE=[
   {m:"mülerkefuy",d:["mülefuy","mülekefuy","mülerkey"]},{m:"nierkefuy",d:["niefuy","niekefuy","nierkey"]},
-  {m:"mülerkey",d:["müley","mülekey","mülerkefuy"]},{m:"nierkey",d:["niey","niekey","nierkeymi"]},
-  {m:"nierkeymi",d:["nieymi","nierkey","niey"]},{m:"kimürkey",d:["kimi","kimkey","kimürkefuy"]},
+  {m:"mülerkey",d:["müley","mülekey","mülerkefuy"]},{m:"nierkey",d:["niey","niekey","nierkeimi"]},
+  {m:"nierkeimi",d:["nieimi","nierkey","niey"]},{m:"kimürkey",d:["kimi","kimkey","kimürkefuy"]},
   {m:"femürkey",d:["femi","femkey","femürken"]},{m:"femürken",d:["femürkey","femi","femkey"]},
   {m:"konürkey",d:["koni","konkey","küparkey"]},{m:"kümerkey",d:["kümey","kümekey","kümerkelay"]},
   {m:"küparkey",d:["küpay","küpakey","konürkey"]},{m:"pirkey",d:["piy","pikey","küparkey"]}
@@ -1023,7 +1023,7 @@ const DM=[
 const DM_S=[
  {s:"Femkefuy ___ yiñ chaw.",a:"nga",es:"«Así hacía las cosas nuestro padre.» (ya falleció)",en:"“That is how our father used to do things.” (he has passed away)"},
  {s:"Wiya ___ mawüni.",a:"nga",es:"«Ayer sí que llovió.»",en:"“It did rain yesterday.”"},
- {s:"Pipeymi ___.",a:"nga",es:"«Eso dijiste.» (repite lo que dijo otro)",en:"“That's what you said.” (repeats what someone said)"},
+ {s:"Pipeimi ___.",a:"nga",es:"«Eso dijiste.» (repite lo que dijo otro)",en:"“That's what you said.” (repeats what someone said)"},
  {s:"Müleki ___.",a:"may",es:"«Sí, existen.»",en:"“Yes, they exist.”"},
  {s:"Amuchi ___.",a:"may",es:"«Ya me voy.» (así se despide uno)",en:"“I'm off, then.” (the usual way to take your leave)"},
  {s:"Mülefuy ___ lawentukufulu che.",a:"ta",es:"«Había gente que daba remedios.» (como sabes)",en:"“There were people who gave remedies.” (as you know)"},
@@ -1104,7 +1104,7 @@ const VERBAL=[
   {b:"kawellu",c:{es:"sustantivo",en:"noun"},m:"kawellutun",es:"andar a caballo",en:"to ride a horse",d:["kawellungen","kawelluwün","kawellun"]},
   {b:"ruka",c:{es:"sustantivo",en:"noun"},m:"rukan",es:"hacer una casa",en:"to build a house",d:["rukangen","rukawün","rukay"]},
   {b:"kiñe",c:{es:"número",en:"numeral"},m:"kiñewün",es:"unirse, juntarse",en:"to come together, unite",d:["kiñengen","kiñetun","kiñen"]},
-  {b:"chum",c:{es:"palabra de pregunta",en:"question word"},m:"chumleymi?",es:"¿cómo estás?",en:"how are you?",d:["chumtuymi?","chumwimi?","chumymi?"]},
+  {b:"chum",c:{es:"palabra de pregunta",en:"question word"},m:"chumleimi?",es:"¿cómo estás?",en:"how are you?",d:["chumtuimi?","chumwimi?","chumimi?"]},
   {b:"pasa- (pasar)",c:{es:"préstamo del español",en:"Spanish loan"},m:"pasay",es:"pasa / pasó",en:"it passes / passed, she/he passes / passed",d:["pasangey","pasatuy","pasawi"]},
   {b:"kampia- (cambiar)",c:{es:"préstamo del español",en:"Spanish loan"},m:"kampiay",es:"cambia / cambió",en:"it changes / changed, she/he changes / changed",d:["kampiangey","kampiatuy","kampiawi"]}
 ];
@@ -1133,7 +1133,7 @@ const GRAM={
      ["pu pichikeche",["pichikeche","pu che","füchake che"]],["pichikeche",["pu pichikeche","füchake che","kümeke che"]],["füchake che",["pichikeche","kümeke che","pu che"]],
      ["kümeke che",["kiñeke che","füchake che","pu che"]],["kiñeke che",["kümeke che","pu che","che"]],["wedake dungu",["fütake ruka","kümeke che","kiñeke che"]],["fütake ruka",["wedake dungu","kümeke che","pu che"]]]},
  kilno:{G:{
-   "amukilnge":["¡no vayas!","don't go!"],"amunge":["¡ve!","go!"],"amulaymi":["no vas / no fuiste","you don't / didn't go"],"amunolu":["el que no va","the one who doesn't go"],
+   "amukilnge":["¡no vayas!","don't go!"],"amunge":["¡ve!","go!"],"amulaimi":["no vas / no fuiste","you don't / didn't go"],"amunolu":["el que no va","the one who doesn't go"],
    "femkilnge":["¡no lo hagas!","don't do it!"],"femnge":["¡hazlo!","do it!"],"femlay":["no lo hace / no lo hizo","she/he doesn't / didn't do it"],"femnolu":["el que no lo hizo","the one who didn't do it"],
    "amukilpe":["¡que no vaya!","may she/he not go!"],"amupe":["¡que vaya!","let her/him go!"],
    "konkilpe":["¡que no entre!","may she/he not come in!"],"konpe":["¡que entre!","let her/him come in!"],"konlay":["no entra / no entró","she/he doesn't / didn't come in"],
@@ -1143,7 +1143,7 @@ const GRAM={
    "penole":["si no ve","if she/he doesn't see"],"pele":["si ve","if she/he sees"],"pelay":["no ve / no vio","she/he doesn't / didn't see"],"penolu":["el que no ve","the one who doesn't see"],
    "akunolu":["el que no llegó","the one who didn't arrive"],"akulu":["el que llegó","the one who arrived"],"akulay":["no llega / no llegó","she/he doesn't / didn't arrive"],
    "kimnofiel":["lo que no sabía","what she/he didn't know"],"kimfiel":["lo que sabía","what she/he knew"]},
-  L:[["amukilnge",["amunge","amulaymi","amunolu"]],["femkilnge",["femnge","femlay","femnolu"]],["amukilpe",["amupe","amukilnge","amulaymi"]],["konkilpe",["konpe","konlay","amukilpe"]],
+  L:[["amukilnge",["amunge","amulaimi","amunolu"]],["femkilnge",["femnge","femlay","femnolu"]],["amukilpe",["amupe","amukilnge","amulaimi"]],["konkilpe",["konpe","konlay","amukilpe"]],
      ["kimnolu",["kimlu","kimlay","kimnole"]],["kimnole",["kimle","kimnolu","kimlay"]],["nienolu",["nielu","nienole","kimnolu"]],["penole",["pele","penolu","pelay"]],
      ["akunolu",["akulu","akulay","amunolu"]],["kimnofiel",["kimfiel","kimnolu","kimlay"]]]},
  nma:{G:{
@@ -1252,12 +1252,12 @@ function causItem(c){
 // ===== Conversation: question → answer =====
 const CONVO=[
   {q:"Mari mari", qg:{es:"Hola",en:"Hello"}, m:"Mari mari", es:"hola (se responde igual)", en:"hello (answered the same way)"},
-  {q:"Chumleymi?", qg:{es:"¿Cómo estás?",en:"How are you?"}, m:"Kümelkalen", es:"estoy bien", en:"I'm fine"},
-  {q:"Iney pingeymi?", qg:{es:"¿Cómo te llamas?",en:"What's your name?"}, m:"Rayen pingen", es:"me llamo Rayen", en:"my name is Rayen"},
+  {q:"Chumleimi?", qg:{es:"¿Cómo estás?",en:"How are you?"}, m:"Kümelkalen", es:"estoy bien", en:"I'm fine"},
+  {q:"Iney pingeimi?", qg:{es:"¿Cómo te llamas?",en:"What's your name?"}, m:"Rayen pingen", es:"me llamo Rayen", en:"my name is Rayen"},
   {q:"Chew tuwimi?", qg:{es:"¿De dónde eres?",en:"Where are you from?"}, m:"Temuko tuwün", es:"soy de Temuco", en:"I'm from Temuco"},
-  {q:"Tunten tripantu nieymi?", qg:{es:"¿Cuántos años tienes?",en:"How old are you?"}, m:"Mari tripantu nien", es:"tengo diez años", en:"I am ten years old"},
-  {q:"Chem nieymi?", qg:{es:"¿Qué tienes?",en:"What do you have?"}, m:"Nien kiñe kawellu", es:"tengo un caballo", en:"I have a horse"},
-  {q:"Tunten trewa nieymi?", qg:{es:"¿Cuántos perros tienes?",en:"How many dogs do you have?"}, m:"Epu trewa nien", es:"tengo dos perros", en:"I have two dogs"}
+  {q:"Tunten tripantu nieimi?", qg:{es:"¿Cuántos años tienes?",en:"How old are you?"}, m:"Mari tripantu nien", es:"tengo diez años", en:"I am ten years old"},
+  {q:"Chem nieimi?", qg:{es:"¿Qué tienes?",en:"What do you have?"}, m:"Nien kiñe kawellu", es:"tengo un caballo", en:"I have a horse"},
+  {q:"Tunten trewa nieimi?", qg:{es:"¿Cuántos perros tienes?",en:"How many dogs do you have?"}, m:"Epu trewa nien", es:"tengo dos perros", en:"I have two dogs"}
 ];
 function convoItem(c){
   return {m:c.m, es:c.es, en:c.en, oneWay:true,
@@ -1415,27 +1415,27 @@ Object.assign(GRAM,{
    "Chem pingi am?":["¿Cómo se llama, entonces?","So what is it called?"],
    "Chew am müli tañi püñeñ?":["¿Y dónde está mi hija?","So where is my daughter?"],
    "Chumal am ngillatukefuy che?":["¿Para qué hacía rogativas la gente?","What did people pray (ngillatun) for?"],
-   "Chungelu am llükakeymi?":["¿Por qué te da miedo?","Why are you afraid?"],
+   "Chungelu am llükakeimi?":["¿Por qué te da miedo?","Why are you afraid?"],
    "Chumimi am?":["¿Qué te pasó?","What happened to you?"],
-   "Chem kutran am nieymi?":["¿Qué enfermedad tienes?","What illness do you have?"],
+   "Chem kutran am nieimi?":["¿Qué enfermedad tienes?","What illness do you have?"],
    "Chem dungu am miawülimi?":["¿Qué asunto andas trayendo?","What business brings you around?"],
    "Iñi am kimi?":["¿Quién sabrá?","Who knows?"],
    "Fey chemmu am?":["¿Y eso por qué?","And why is that?"],
-   "Chumlefuymi am?":["¿Cómo has estado?","How have you been?"],
+   "Chumlefuimi am?":["¿Cómo has estado?","How have you been?"],
    "Niy lawen am?":["¿Tiene remedio?","Is there a remedy for it?"],
    "Kom kümelkaley am?":["¿Están todos bien?","Is everyone well?"]},
-  L:[["Chem pingi am?",["Chem kutran am nieymi?","Iñi am kimi?","Chumimi am?"]],
-     ["Chew am müli tañi püñeñ?",["Chem pingi am?","Kom kümelkaley am?","Chumlefuymi am?"]],
-     ["Chumal am ngillatukefuy che?",["Chungelu am llükakeymi?","Fey chemmu am?","Chem dungu am miawülimi?"]],
-     ["Chungelu am llükakeymi?",["Chumal am ngillatukefuy che?","Chumimi am?","Fey chemmu am?"]],
-     ["Chumimi am?",["Chumlefuymi am?","Chungelu am llükakeymi?","Chem kutran am nieymi?"]],
-     ["Chem kutran am nieymi?",["Niy lawen am?","Chem dungu am miawülimi?","Chumimi am?"]],
-     ["Chem dungu am miawülimi?",["Chem kutran am nieymi?","Chumal am ngillatukefuy che?","Chew am müli tañi püñeñ?"]],
+  L:[["Chem pingi am?",["Chem kutran am nieimi?","Iñi am kimi?","Chumimi am?"]],
+     ["Chew am müli tañi püñeñ?",["Chem pingi am?","Kom kümelkaley am?","Chumlefuimi am?"]],
+     ["Chumal am ngillatukefuy che?",["Chungelu am llükakeimi?","Fey chemmu am?","Chem dungu am miawülimi?"]],
+     ["Chungelu am llükakeimi?",["Chumal am ngillatukefuy che?","Chumimi am?","Fey chemmu am?"]],
+     ["Chumimi am?",["Chumlefuimi am?","Chungelu am llükakeimi?","Chem kutran am nieimi?"]],
+     ["Chem kutran am nieimi?",["Niy lawen am?","Chem dungu am miawülimi?","Chumimi am?"]],
+     ["Chem dungu am miawülimi?",["Chem kutran am nieimi?","Chumal am ngillatukefuy che?","Chew am müli tañi püñeñ?"]],
      ["Iñi am kimi?",["Fey chemmu am?","Chem pingi am?","Chew am müli tañi püñeñ?"]],
-     ["Fey chemmu am?",["Iñi am kimi?","Chungelu am llükakeymi?","Chumal am ngillatukefuy che?"]],
-     ["Chumlefuymi am?",["Chumimi am?","Kom kümelkaley am?","Chem pingi am?"]],
-     ["Niy lawen am?",["Kom kümelkaley am?","Chem kutran am nieymi?","Chumimi am?"]],
-     ["Kom kümelkaley am?",["Niy lawen am?","Chumlefuymi am?","Chew am müli tañi püñeñ?"]]]}
+     ["Fey chemmu am?",["Iñi am kimi?","Chungelu am llükakeimi?","Chumal am ngillatukefuy che?"]],
+     ["Chumlefuimi am?",["Chumimi am?","Kom kümelkaley am?","Chem pingi am?"]],
+     ["Niy lawen am?",["Kom kümelkaley am?","Chem kutran am nieimi?","Chumimi am?"]],
+     ["Kom kümelkaley am?",["Niy lawen am?","Chumlefuimi am?","Chew am müli tañi püñeñ?"]]]}
 });
 
 // ===== Experto lessons on two noun-forming suffixes: -fe "the one who does it (as a trade or habit)" and
@@ -1594,7 +1594,7 @@ Object.assign(GRAM,{
    "ngillafalkefiñ":["lo mando a comprar","I have it bought"],                                    // 1
    "entufalkefuy":["se mandaba a sacar","it used to be sent to be taken out"],                    // 1
    "deumafaleneu":["me mandaba hacer(lo)","she/he had me make it"],                               // 1: deumafaleneu fill deuman
-   "niefalfuymi":["deberías tenerlo","you ought to have it"],                                     // 1
+   "niefalfuimi":["deberías tenerlo","you ought to have it"],                                     // 1
    "illañfalay":["no se debe despreciar","must not be scorned"],                                   // 1 (also illamfalay)
    "femfalnofel":["no se debería hacer así, no debió hacer eso","it shouldn't be done so"],       // 9
    "femfalnufel":["no debieran hacerlo","they shouldn't do it"],                                  // 1
@@ -1606,16 +1606,16 @@ Object.assign(GRAM,{
    "deumafi":["lo hizo","she/he made it"],                                                        // 2
    "ngillakefiñ":["lo compro","I buy it"],                                                        // 2
    "entukefuy":["sacaba","she/he used to take it out"],                                           // 7
-   "niefuymi":["tenías (y ya no)","you had (and no longer have)"],                                // 21
+   "niefuimi":["tenías (y ya no)","you had (and no longer have)"],                                // 21
    "femngelay":["no se hace así","it isn't done so"],                                             // 49
    "femnofel":["lo que no hacía","what she/he didn't do"],                                        // 1
    "dunguy":["habló","she/he spoke"]},                                                            // 44
   L:[["yefalpay",["yepay","yefalpakey","dewmafalfi"]],["yefalpakey",["yepakey","yefalpay","ngillafalkefiñ"]],["dewmafalfi",["deumafi","yefalpay","deumafaleneu"]],
-     ["ngillafalkefiñ",["ngillakefiñ","entufalkefuy","yefalpakey"]],["entufalkefuy",["entukefuy","ngillafalkefiñ","niefalfuymi"]],
-     ["deumafaleneu",["deumafi","dewmafalfi","femfalnofel"]],["niefalfuymi",["niefuymi","femfalnofel","yefalpay"]],
-     ["illañfalay",["femngelay","femfalnofel","niefalfuymi"]],["femfalnofel",["femngelay","femnofel","femfalnufel"]],
+     ["ngillafalkefiñ",["ngillakefiñ","entufalkefuy","yefalpakey"]],["entufalkefuy",["entukefuy","ngillafalkefiñ","niefalfuimi"]],
+     ["deumafaleneu",["deumafi","dewmafalfi","femfalnofel"]],["niefalfuimi",["niefuimi","femfalnofel","yefalpay"]],
+     ["illañfalay",["femngelay","femfalnofel","niefalfuimi"]],["femfalnofel",["femngelay","femnofel","femfalnufel"]],
      ["femfalnufel",["femfalnofel","femngelay","operangefalnofel"]],["operangefalnofel",["femfalnufel","femngelay","illañfalay"]],
-     ["dungulfalfel",["dunguy","femfalnofel","lukutufalmefel"]],["lukutufalmefel",["dungulfalfel","niefalfuymi","femfalnofel"]]]},
+     ["dungulfalfel",["dunguy","femfalnofel","lukutufalmefel"]],["lukutufalmefel",["dungulfalfel","niefalfuimi","femfalnofel"]]]},
  falnom:{G:{
    "kimfal":["conocible, que se puede conocer","knowable"],                                       // 5: ka kimfal weda 'también es conocible'
    "pefal":["visible","visible"],                                                                  // 5
@@ -1661,18 +1661,18 @@ Object.assign(GRAM,{
    "Kom kümeley ñi pu che.":["Toda mi gente está bien.","All my people are well."],
    "Küpalingün tachi pu wingka.":["Lo trajeron estos wingka.","These wingka brought it."],
    "Ka ti pu wingka pilangün.":["Los wingka tampoco lo dicen.","The wingka don't say so either."],
-   "Pu püñeñ chew rume miawafuyngün.":["Los hijos, por donde sea que anden.","The children, wherever they may go."]},
+   "Pu püñeñ chew rume miawafuingün.":["Los hijos, por donde sea que anden.","The children, wherever they may go."]},
   L:[["Femkellefuy ta pu che.",["Ka ti pu wingka pilangün.","Nütramkay ta pu wentru.","Konki kolegiomu tañi pu koñi."]],
      ["Pantalontuy pu domo che.",["Konki kolegiomu tañi pu koñi.","Ayekey pu wechekeche.","Tremi tañi pu püñeñ."]],
      ["Konki kolegiomu tañi pu koñi.",["Nütramkay ta pu wentru.","Petu kimlay ta pu wingka.","Ayekey pu wechekeche."]],
      ["Ayekey pu wechekeche.",["Petu kimlay ta pu wingka.","Konki kolegiomu tañi pu koñi.","Nütramkay ta pu wentru."]],
      ["Nütramkay ta pu wentru.",["Ayekey pu wechekeche.","Petu kimlay ta pu wingka.","Femkellefuy ta pu che."]],
-     ["Tremi tañi pu püñeñ.",["Pu püñeñ chew rume miawafuyngün.","Konki kolegiomu tañi pu koñi.","Ayekey pu wechekeche."]],
-     ["Petu kimlay ta pu wingka.",["Ayekey pu wechekeche.","Femkellefuy ta pu che.","Pu püñeñ chew rume miawafuyngün."]],
-     ["Kom kümeley ñi pu che.",["Pu püñeñ chew rume miawafuyngün.","Femkellefuy ta pu che.","Ka ti pu wingka pilangün."]],
+     ["Tremi tañi pu püñeñ.",["Pu püñeñ chew rume miawafuingün.","Konki kolegiomu tañi pu koñi.","Ayekey pu wechekeche."]],
+     ["Petu kimlay ta pu wingka.",["Ayekey pu wechekeche.","Femkellefuy ta pu che.","Pu püñeñ chew rume miawafuingün."]],
+     ["Kom kümeley ñi pu che.",["Pu püñeñ chew rume miawafuingün.","Femkellefuy ta pu che.","Ka ti pu wingka pilangün."]],
      ["Küpalingün tachi pu wingka.",["Tremi tañi pu püñeñ.","Femkellefuy ta pu che.","Nütramkay ta pu wentru."]],
-     ["Ka ti pu wingka pilangün.",["Femkellefuy ta pu che.","Pu püñeñ chew rume miawafuyngün.","Nütramkay ta pu wentru."]],
-     ["Pu püñeñ chew rume miawafuyngün.",["Petu kimlay ta pu wingka.","Küpalingün tachi pu wingka.","Konki kolegiomu tañi pu koñi."]]]}
+     ["Ka ti pu wingka pilangün.",["Femkellefuy ta pu che.","Pu püñeñ chew rume miawafuingün.","Nütramkay ta pu wentru."]],
+     ["Pu püñeñ chew rume miawafuingün.",["Petu kimlay ta pu wingka.","Küpalingün tachi pu wingka.","Konki kolegiomu tañi pu koñi."]]]}
 });
 // ===== Kimche lesson on the subordinate inverse -e-t-ew (Smeets 2008: §26.4.9 and the nominalizers -fiel / -e-t-ew):
 // a third person acts on the one named by the possessive (ñi, tami, taiñ ...): ñi pe-e-t-ew 'my/his being seen by
@@ -1681,7 +1681,7 @@ Object.assign(GRAM,{
 Object.assign(GRAM,{
  etew:{G:{
    "Fücha Chau tañi femeteu.":["El Gran Padre me hizo esto.","The Great Father did this to me."],
-   "Kimlaymi chumngelu tami femeteu.":["No sabes por qué te hizo así.","You don't know why it did that to you."],
+   "Kimlaimi chumngelu tami femeteu.":["No sabes por qué te hizo así.","You don't know why it did that to you."],
    "Chem l'awen' chi tañi elueteu?":["¿Qué remedio me habrá dado?","What remedy could she have given me?"],
    "Ngünechen tañi kuydatueteu.":["Ngünechen me cuida.","Ngünechen looks after me."],
    "Kutran ta femnietew.":["La enfermedad me tiene así.","The illness has me like this."],
@@ -1699,21 +1699,21 @@ Object.assign(GRAM,{
    "Fey kelluetew wenu.":["Le ayuda el de arriba.","The one above helps him."],
    "Kidu tañi palu llemay tañi meketeu.":["Mi propia tía fue la que me hizo esto.","It was my own aunt who did this to me."]},
   L:[["Fücha Chau tañi femeteu.",["Fey nga machi datuetew.","Welu wekufü tañi femnietew.","Feyta kimlan chem l'awen' ñi kümelkaetew."]],
-     ["Kimlaymi chumngelu tami femeteu.",["Kutran ta femnietew.","Fey nga machi datuetew.","Elunietew ta mongen."]],
-     ["Chem l'awen' chi tañi elueteu?",["Elunietew ta mongen.","Feyta kimlan chem l'awen' ñi kümelkaetew.","Kimlaymi chumngelu tami femeteu."]],
+     ["Kimlaimi chumngelu tami femeteu.",["Kutran ta femnietew.","Fey nga machi datuetew.","Elunietew ta mongen."]],
+     ["Chem l'awen' chi tañi elueteu?",["Elunietew ta mongen.","Feyta kimlan chem l'awen' ñi kümelkaetew.","Kimlaimi chumngelu tami femeteu."]],
      ["Ngünechen tañi kuydatueteu.",["Fenten küme tañi kimetew.","Fey nga machi datuetew.","Dios taiñ eleletew l'awen' inchiñ."]],
      ["Kutran ta femnietew.",["Fey taiñ elunieteu ta iyagel.","Feypieteu tañi ñuke chau feyta.","Elunietew ta mongen."]],
      ["Welu wekufü tañi femnietew.",["Dios taiñ eleletew l'awen' inchiñ.","Veychi l'awen' ñi kümekünukevetew.","Fey nga machi datuetew."]],
      ["Fey nga machi datuetew.",["Fey taiñ elunieteu ta iyagel.","Welu wekufü tañi femnietew.","Veley, fey feypietew chi füta che."]],
-     ["Feyta kimlan chem l'awen' ñi kümelkaetew.",["Kimlaymi chumngelu tami femeteu.","Elunietew ta mongen.","Fey nga machi datuetew."]],
+     ["Feyta kimlan chem l'awen' ñi kümelkaetew.",["Kimlaimi chumngelu tami femeteu.","Elunietew ta mongen.","Fey nga machi datuetew."]],
      ["Veychi l'awen' ñi kümekünukevetew.",["Kutran ta femnietew.","Ngünechen tañi kuydatueteu.","Kidu tañi palu llemay tañi meketeu."]],
      ["Feypieteu tañi ñuke chau feyta.",["Chem l'awen' chi tañi elueteu?","Fey taiñ elunieteu ta iyagel.","Veley, fey feypietew chi füta che."]],
      ["Veley, fey feypietew chi füta che.",["Fey kelluetew wenu.","Ngünechen am inchiñ elkünuetew tüfa mapumu.","Welu wekufü tañi femnietew."]],
      ["Ngünechen am inchiñ elkünuetew tüfa mapumu.",["Welu wekufü tañi femnietew.","Veley, fey feypietew chi füta che.","Veychi l'awen' ñi kümekünukevetew."]],
-     ["Dios taiñ eleletew l'awen' inchiñ.",["Kimlaymi chumngelu tami femeteu.","Fey kelluetew wenu.","Fey nga machi datuetew."]],
+     ["Dios taiñ eleletew l'awen' inchiñ.",["Kimlaimi chumngelu tami femeteu.","Fey kelluetew wenu.","Fey nga machi datuetew."]],
      ["Fey taiñ elunieteu ta iyagel.",["Fey nga machi datuetew.","Elunietew ta mongen.","Ngünechen tañi kuydatueteu."]],
      ["Elunietew ta mongen.",["Fey taiñ elunieteu ta iyagel.","Kidu tañi palu llemay tañi meketeu.","Veley, fey feypietew chi füta che."]],
-     ["Fenten küme tañi kimetew.",["Chem l'awen' chi tañi elueteu?","Veley, fey feypietew chi füta che.","Kimlaymi chumngelu tami femeteu."]],
+     ["Fenten küme tañi kimetew.",["Chem l'awen' chi tañi elueteu?","Veley, fey feypietew chi füta che.","Kimlaimi chumngelu tami femeteu."]],
      ["Fey kelluetew wenu.",["Elunietew ta mongen.","Veley, fey feypietew chi füta che.","Welu wekufü tañi femnietew."]],
      ["Kidu tañi palu llemay tañi meketeu.",["Chem l'awen' chi tañi elueteu?","Feypieteu tañi ñuke chau feyta.","Fücha Chau tañi femeteu."]]]}
 });
@@ -1776,12 +1776,12 @@ function genCombo(n){
   });
 }
 const SENT=[
-  {m:"Inche pen kiñe trewa",es:"Veo / Vi un perro",en:"I see / saw a dog",d:["Inche pelan kiñe trewa","Inche pean kiñe trewa","Eymi peymi kiñe trewa"]},
+  {m:"Inche pen kiñe trewa",es:"Veo / Vi un perro",en:"I see / saw a dog",d:["Inche pelan kiñe trewa","Inche pean kiñe trewa","Eymi peimi kiñe trewa"]},
   {m:"Ñi chaw ngillafi kiñe kawellu",es:"Mi padre compra / compró un caballo",en:"My father buys / bought a horse",d:["Ñi chaw ngillalafi kiñe kawellu","Ñi ñuke ngillafi kiñe kawellu","Ñi chaw ngillafi epu kawellu"]},
   {m:"Fey amuy ruka mew",es:"Ella/él va / fue a la casa",en:"She/he goes / went to the house",d:["Fey küpay ruka mew","Fey amulay ruka mew","Fey amuay ruka mew"]},
-  {m:"Epu trewa lefingu",es:"Dos perros corren / corrieron",en:"Two dogs run / ran",d:["Küla trewa lefingün","Epu ñarki lefingu","Epu trewa umawtuyngu"]},
+  {m:"Epu trewa lefingu",es:"Dos perros corren / corrieron",en:"Two dogs run / ran",d:["Küla trewa lefingün","Epu ñarki lefingu","Epu trewa umawtuingu"]},
   {m:"Pichi che pütokoy ko",es:"El niño toma / tomó agua",en:"The child drinks / drank water",d:["Pichi che pütokolay ko","Pichi che pütokoay ko","Pichi che iy kofke"]},
-  {m:"Ilotukelan",es:"No suelo / solía comer carne",en:"I don't usually eat / didn't use to eat meat",d:["Ilotulan","Ilotuken","Ilotukelaymi"]},
+  {m:"Ilotukelan",es:"No suelo / solía comer carne",en:"I don't usually eat / didn't use to eat meat",d:["Ilotulan","Ilotuken","Ilotukelaimi"]},
   {m:"Pemefiñ ñi ñuke",es:"Voy / Fui a ver a mi madre",en:"I go / went to see my mother",d:["Pepafiñ ñi ñuke","Pemefiñ ñi chaw","Pemelafiñ ñi ñuke"]},
   {m:"Mapudungukeaiñ fill püle",es:"Hablaremos mapudungun en todas partes",en:"We will speak Mapudungun everywhere",d:["Mapudungukeiñ fill püle","Mapudungukelaiñ fill püle","Wingkadungukeaiñ fill püle"]}
 ];
@@ -2070,7 +2070,7 @@ const PERS_PIC=(()=>{
 const CONJ_PRON=["inche","eymi","fey","inchiw","eymu","fey engu","inchiñ","eymün","fey engün"];
 const CONJ_ES=["yo","tú","él/ella","nosotros dos","ustedes dos","ellos dos","nosotros","ustedes","ellos"];
 const CONJ_EN=["I","you","she/he","we two","you two","they two","we","you all","they"];
-const CONJ_V=["n","ymi","y","yu","ymu","yngu","iñ","ymün","yngün"], CONJ_C=["ün","imi","i","iyu","imu","ingu","iñ","imün","ingün"];
+const CONJ_V=["n","imi","y","yu","imu","ingu","iñ","imün","ingün"], CONJ_C=["ün","imi","i","iyu","imu","ingu","iñ","imün","ingün"];
 const CONJ_VERBS=[
   {s:"amu",v:1,es:["voy","vas","va","vamos","van","van"],pt:["fui","fuiste","fue","fuimos","fueron","fueron"],en:["go","goes","went"]},
   {s:"küpa",v:1,es:["vengo","vienes","viene","venimos","vienen","vienen"],pt:["vine","viniste","vino","vinimos","vinieron","vinieron"],en:["come","comes","came"]},
@@ -2181,11 +2181,11 @@ const STAGES = [
     {m:"awkantun",pic:{svg:POSE.play},es:"jugar",en:"to play"},{m:"wirin",pic:{svg:POSE.write},es:"escribir, dibujar",en:"to write, to draw"},
     {m:"kimün",pic:{svg:POSE.know},es:"saber, conocer",en:"to know"},{m:"pen",pic:{svg:POSE.see},es:"ver, encontrar",en:"to see, to find"},
     {m:"konün",pic:{svg:POSE.enter},es:"entrar",en:"to enter"},{m:"ülkantun",pic:{svg:POSE.sing},es:"cantar",en:"to sing"}]},
-  { id:"conj", mt:"Amun, amuymi, amuy…", es:"Conjugar: las nueve personas", en:"Conjugating: all nine persons", kind:"verb",
+  { id:"conj", mt:"Amun, amuimi, amuy…", es:"Conjugar: las nueve personas", en:"Conjugating: all nine persons", kind:"verb",
     gen:()=>genConj(8),
     examples:()=>[0,1,2,3,4,5,6,7,8].map(i=>conjForm(CONJ_VERBS[0],i)).concat([0,2,6].map(i=>conjForm(CONJ_VERBS[4],i))),
-    rule:{es:"La terminación del verbo dice quién hace la acción, y cambia con cada pronombre. Si la raíz termina en vocal (<b>amu-</b>): <b>-n</b> (inche), <b>-ymi</b> (eymi), <b>-y</b> (fey), <b>-yu</b> (inchiw), <b>-ymu</b> (eymu), <b>-yngu</b> (fey engu), <b>-iñ</b> (inchiñ), <b>-ymün</b> (eymün), <b>-yngün</b> (fey engün). Si termina en consonante (<b>küdaw-</b>), la <b>y</b> pasa a <b>i</b> y <b>-n</b> pasa a <b>-ün</b>: <b>küdaw-ün</b>, <b>küdaw-imi</b>, <b>küdaw-i</b>, <b>küdaw-iyu</b>… Sin otro sufijo, la forma puede ser presente o pasado: <b>amun</b> “voy” o “fui”. El pronombre se puede omitir, porque la terminación ya lo dice.",
-          en:"The verb ending says who does the action, and it changes with each pronoun. If the root ends in a vowel (<b>amu-</b>): <b>-n</b> (inche), <b>-ymi</b> (eymi), <b>-y</b> (fey), <b>-yu</b> (inchiw), <b>-ymu</b> (eymu), <b>-yngu</b> (fey engu), <b>-iñ</b> (inchiñ), <b>-ymün</b> (eymün), <b>-yngün</b> (fey engün). If it ends in a consonant (<b>küdaw-</b>), <b>y</b> becomes <b>i</b> and <b>-n</b> becomes <b>-ün</b>: <b>küdaw-ün</b>, <b>küdaw-imi</b>, <b>küdaw-i</b>, <b>küdaw-iyu</b>… With no other suffix the form can be present or past: <b>amun</b> “I go” or “I went”. The pronoun can be left out, because the ending already says it."}},
+    rule:{es:"La terminación del verbo dice quién hace la acción, y cambia con cada pronombre. Si la raíz termina en vocal (<b>amu-</b>): <b>-n</b> (inche), <b>-imi</b> (eymi), <b>-y</b> (fey), <b>-yu</b> (inchiw), <b>-imu</b> (eymu), <b>-ingu</b> (fey engu), <b>-iñ</b> (inchiñ), <b>-imün</b> (eymün), <b>-ingün</b> (fey engün). Si termina en consonante (<b>küdaw-</b>), <b>-n</b> pasa a <b>-ün</b>, <b>-y</b> a <b>-i</b> y <b>-yu</b> a <b>-iyu</b>: <b>küdaw-ün</b>, <b>küdaw-i</b>, <b>küdaw-iyu</b>. Las demás no cambian: <b>küdaw-imi</b>. Sin otro sufijo, la forma puede ser presente o pasado: <b>amun</b> “voy” o “fui”. El pronombre se puede omitir, porque la terminación ya lo dice.",
+          en:"The verb ending says who does the action, and it changes with each pronoun. If the root ends in a vowel (<b>amu-</b>): <b>-n</b> (inche), <b>-imi</b> (eymi), <b>-y</b> (fey), <b>-yu</b> (inchiw), <b>-imu</b> (eymu), <b>-ingu</b> (fey engu), <b>-iñ</b> (inchiñ), <b>-imün</b> (eymün), <b>-ingün</b> (fey engün). If it ends in a consonant (<b>küdaw-</b>), <b>-n</b> becomes <b>-ün</b>, <b>-y</b> becomes <b>-i</b> and <b>-yu</b> becomes <b>-iyu</b>: <b>küdaw-ün</b>, <b>küdaw-i</b>, <b>küdaw-iyu</b>. The others do not change: <b>küdaw-imi</b>. With no other suffix the form can be present or past: <b>amun</b> “I go” or “I went”. The pronoun can be left out, because the ending already says it."}},
   { id:"ropa", mt:"", es:"La ropa", en:"Clothing", kind:"pic", words:[
     {m:"makuñ",pic:{fig:"makun"},es:"manta, poncho",en:"poncho"},{m:"ikülla",pic:{fig:"ikulla"},es:"rebozo",en:"shawl"},
     {m:"küpam",pic:{fig:"kupam"},es:"vestido de lana",en:"wool dress"},{m:"chiripa",pic:{fig:"chiripa"},es:"prenda de lana para la cintura",en:"wool waist wrap"},
@@ -2217,8 +2217,8 @@ const STAGES = [
     {m:"chumül",es:"¿cuándo?",en:"when?"},{m:"chumngelu",es:"¿por qué?",en:"why?"},{m:"tunten",es:"¿cuánto(s)?",en:"how much? how many?"}]},
   { id:"am", mt:"Chem am?", es:"Preguntar con am", en:"Asking with am", kind:"verb",
     gen:()=>genGram("am",8), examples:()=>gramExamples("am").slice(0,8),
-    rule:{es:"<b>am</b> es una partícula que acompaña muchas preguntas. Se usa cuando quien pregunta ya sabe algo de la situación y quiere un dato más preciso, o para mostrar sorpresa: <b>Chem pingi am?</b> “¿Cómo se llama, entonces?”, <b>Chew am müli tañi püñeñ?</b> “¿Y dónde está mi hija?”. Suele ir después de la palabra para preguntar (<b>chem am</b>, <b>chew am</b>, <b>chumal am</b>) o al final (<b>Chumlefuymi am?</b>). También sirve en preguntas de sí o no: <b>Niy lawen am?</b> “¿Tiene remedio?”. En español se parece a “pues”, “entonces” o “acaso”. (<b>iñi</b> es otra forma de <b>iney</b> “¿quién?”.)",
-          en:"<b>am</b> is a particle that goes with many questions. Speakers use it when they already know something about the situation and want a more precise answer, or to show surprise: <b>Chem pingi am?</b> “So what is it called?”, <b>Chew am müli tañi püñeñ?</b> “So where is my daughter?”. It usually follows the question word (<b>chem am</b>, <b>chew am</b>, <b>chumal am</b>) or comes at the end (<b>Chumlefuymi am?</b>). It also works in yes/no questions: <b>Niy lawen am?</b> “Is there a remedy for it?”. In English it is close to “so…?” or “then…?”. (<b>iñi</b> is another form of <b>iney</b> “who?”.)"}},
+    rule:{es:"<b>am</b> es una partícula que acompaña muchas preguntas. Se usa cuando quien pregunta ya sabe algo de la situación y quiere un dato más preciso, o para mostrar sorpresa: <b>Chem pingi am?</b> “¿Cómo se llama, entonces?”, <b>Chew am müli tañi püñeñ?</b> “¿Y dónde está mi hija?”. Suele ir después de la palabra para preguntar (<b>chem am</b>, <b>chew am</b>, <b>chumal am</b>) o al final (<b>Chumlefuimi am?</b>). También sirve en preguntas de sí o no: <b>Niy lawen am?</b> “¿Tiene remedio?”. En español se parece a “pues”, “entonces” o “acaso”. (<b>iñi</b> es otra forma de <b>iney</b> “¿quién?”.)",
+          en:"<b>am</b> is a particle that goes with many questions. Speakers use it when they already know something about the situation and want a more precise answer, or to show surprise: <b>Chem pingi am?</b> “So what is it called?”, <b>Chew am müli tañi püñeñ?</b> “So where is my daughter?”. It usually follows the question word (<b>chem am</b>, <b>chew am</b>, <b>chumal am</b>) or comes at the end (<b>Chumlefuimi am?</b>). It also works in yes/no questions: <b>Niy lawen am?</b> “Is there a remedy for it?”. In English it is close to “so…?” or “then…?”. (<b>iñi</b> is another form of <b>iney</b> “who?”.)"}},
   { id:"adj", mt:"Pu dungu ñi felen", es:"Cómo son las cosas", en:"Describing things", kind:"pic", words:[
     {m:"pichi",pic:{svg:ICON.small},es:"pequeño",en:"small"},{m:"fücha",pic:{svg:ICON.big},es:"grande",en:"big"},
     {m:"küme",pic:"👍",es:"bueno",en:"good"},{m:"kochi",pic:"😋🍯",es:"dulce",en:"sweet"},
@@ -2226,13 +2226,13 @@ const STAGES = [
     {m:"we",pic:"🌱✨",es:"nuevo, fresco",en:"new, fresh"},{m:"kuyfi",pic:"📜⏳",es:"antiguo",en:"old, long ago"}]},
   { id:"puke", mt:"pu, -ke", es:"Plurales: pu y -ke", en:"Plurals: pu and -ke", kind:"verb",
     gen:()=>genGram("puke",8), examples:()=>gramExamples("puke"),
-    rule:{es:"Un sustantivo solo no dice cuántos hay: <b>che</b> es “persona” o “gente”. Para marcar plural se pone <b>pu</b> delante, sobre todo con personas: <b>pu che</b> “la gente”, <b>pu lamngen</b> “los hermanos” (en AVENUE, <b>pu che</b> aparece 376 veces). El sufijo <b>-ke</b> va en adjetivos y números e indica “cada uno, varios”: <b>kümeke che</b> “gente buena”, <b>kiñeke che</b> “algunas personas”, <b>füchake che</b> “los ancianos”; <b>pichikeche</b> “niños” es <b>pichi + -ke + che</b>. El verbo también puede marcar el plural: <b>amuyngün</b> “ellos van / fueron”. (* = forma formada por regla.)",
-          en:"A noun by itself doesn't say how many: <b>che</b> is “person” or “people”. To mark plural, put <b>pu</b> in front, especially with people: <b>pu che</b> “the people”, <b>pu lamngen</b> “the siblings” (in AVENUE, <b>pu che</b> occurs 376 times). The suffix <b>-ke</b> goes on adjectives and numbers and means “each one, several”: <b>kümeke che</b> “good people”, <b>kiñeke che</b> “some people”, <b>füchake che</b> “the elders”; <b>pichikeche</b> “children” is <b>pichi + -ke + che</b>. The verb can mark plural too: <b>amuyngün</b> “they go / went”. (* = form built by rule.)"}},
+    rule:{es:"Un sustantivo solo no dice cuántos hay: <b>che</b> es “persona” o “gente”. Para marcar plural se pone <b>pu</b> delante, sobre todo con personas: <b>pu che</b> “la gente”, <b>pu lamngen</b> “los hermanos” (en AVENUE, <b>pu che</b> aparece 376 veces). El sufijo <b>-ke</b> va en adjetivos y números e indica “cada uno, varios”: <b>kümeke che</b> “gente buena”, <b>kiñeke che</b> “algunas personas”, <b>füchake che</b> “los ancianos”; <b>pichikeche</b> “niños” es <b>pichi + -ke + che</b>. El verbo también puede marcar el plural: <b>amuingün</b> “ellos van / fueron”. (* = forma formada por regla.)",
+          en:"A noun by itself doesn't say how many: <b>che</b> is “person” or “people”. To mark plural, put <b>pu</b> in front, especially with people: <b>pu che</b> “the people”, <b>pu lamngen</b> “the siblings” (in AVENUE, <b>pu che</b> occurs 376 times). The suffix <b>-ke</b> goes on adjectives and numbers and means “each one, several”: <b>kümeke che</b> “good people”, <b>kiñeke che</b> “some people”, <b>füchake che</b> “the elders”; <b>pichikeche</b> “children” is <b>pichi + -ke + che</b>. The verb can mark plural too: <b>amuingün</b> “they go / went”. (* = form built by rule.)"}},
   { id:"nutramkan", mt:"Nütramkan", es:"Conversar", en:"Conversation", kind:"convo",
     gen:()=>shuffle(CONVO).map(convoItem),
     examples:()=>CONVO.map(c=>({m:`${c.q} → ${c.m}`,es:`${c.qg.es} → ${c.es}`,en:`${c.qg.en} → ${c.en}`})),
-    rule:{es:"Elige la respuesta que corresponde a cada pregunta. <b>nien</b> “tengo”, <b>nieymi</b> “tienes”; <b>pingen</b> “me llaman”.",
-          en:"Choose the answer that fits each question. <b>nien</b> “I have”, <b>nieymi</b> “you have”; <b>pingen</b> “I am called”."}},
+    rule:{es:"Elige la respuesta que corresponde a cada pregunta. <b>nien</b> “tengo”, <b>nieimi</b> “tienes”; <b>pingen</b> “me llaman”.",
+          en:"Choose the answer that fits each question. <b>nien</b> “I have”, <b>nieimi</b> “you have”; <b>pingen</b> “I am called”."}},
   { id:"mew", mt:"mew", es:"Dónde: en, junto a", en:"Where: in, at", kind:"pic", words:[
     {m:"ruka mew",pic:{svg:SCN.rukaMew},es:"en la casa",en:"in the house"},{m:"lafken mew",pic:{svg:SCN.lafkenMew},es:"en el mar",en:"at the sea"},
     {m:"mawida mew",pic:{svg:SCN.mawidaMew},es:"en el monte",en:"in the woods"},{m:"wingkul mew",pic:{svg:SCN.wingkulMew},es:"en el cerro",en:"on the hill"},
@@ -2240,9 +2240,9 @@ const STAGES = [
  ]},
  {id:"int2", es:"Intermedio II", en:"Intermediate II", need:24, levels:[
   { id:"chalin2", mt:"Chalin II", es:"Más saludos", en:"More greetings", kind:"scene", words:[
-    {m:"Chumleymi?", es:"¿Cómo estás?", en:"How are you?"},
+    {m:"Chumleimi?", es:"¿Cómo estás?", en:"How are you?"},
     {m:"Kümelkalen", es:"Estoy bien", en:"I'm well"},
-    {m:"Iney pingeymi?", es:"¿Cómo te llamas?", en:"What's your name?"},
+    {m:"Iney pingeimi?", es:"¿Cómo te llamas?", en:"What's your name?"},
     {m:"Rayen pingen", es:"Me llamo Rayen", en:"My name is Rayen"},
     {m:"Chew tuwimi?", es:"¿De dónde eres?", en:"Where are you from?"},
     {m:"Temuko tuwün", es:"Soy de Temuco", en:"I'm from Temuco"},
@@ -2321,7 +2321,7 @@ const STAGES = [
     {m:"chuchi?",es:"¿cuál?",en:"which?"},
     {m:"Chem pingey tüfa?",es:"¿Cómo se llama esto?",en:"What is this called?"},
     {m:"Chew müley?",es:"¿Dónde está?",en:"Where is it?"},
-    {m:"Tunten tripantu nieymi?",es:"¿Cuántos años tienes?",en:"How old are you?"},
+    {m:"Tunten tripantu nieimi?",es:"¿Cuántos años tienes?",en:"How old are you?"},
     {m:"Chem dungu?",es:"¿Qué pasa? ¿Qué novedad hay?",en:"What's going on? Any news?"}]},
   { id:"kullin3", mt:"Kulliñ III", es:"Animales del monte", en:"Wild animals", kind:"pic", words:[
     {m:"pangi",pic:{svg:NAT.animal("pangi")},es:"puma",en:"puma"},
@@ -2349,8 +2349,8 @@ const STAGES = [
           en:"The possessive goes before the noun: <b>mi ruka</b> “your house”, <b>iñ ruka</b> “our house”, <b>mu ruka</b> “your (pl.) house”. Careful: <b>ñi ruka</b> is ambiguous; it can be “my house” or “his/her/their house”, and context decides. To make it clear, put the pronoun first: <b>inche ñi ruka</b> “my house”, <b>fey ñi ruka</b> “his/her house”, <b>fey engün ñi ruka</b> “their house”. In AVENUE <b>inche/iñche ñi</b> occurs 259 times, as in <b>iñche ñi chawem</b> “my father”. In speech the forms with <b>ta-</b> are very common: <b>tañi</b>, <b>tami</b>, <b>taiñ</b>, <b>tamu</b> (in AVENUE, <b>tañi</b> occurs 8,493 times and <b>tami</b> 3,404); <b>tañi</b> is ambiguous just like <b>ñi</b>."}},
   { id:"pres", mt:"Inche, eymi, fey", es:"Verbos: yo, tú, él/ella", en:"Verbs: I, you, she/he", kind:"verb", tenses:["pres"],
     gen:()=>genVerbs(["pres"],8),
-    rule:{es:"Raíz vocálica + <b>-n</b> (yo), <b>-ymi</b> (tú), <b>-y</b> (él/ella). Raíz consonántica + <b>-ün</b>, <b>-imi</b>, <b>-i</b>.",
-          en:"Vowel stem + <b>-n</b> (I), <b>-ymi</b> (you), <b>-y</b> (she/he). Consonant stem + <b>-ün</b>, <b>-imi</b>, <b>-i</b>."}},
+    rule:{es:"Raíz vocálica + <b>-n</b> (yo), <b>-imi</b> (tú), <b>-y</b> (él/ella). Raíz consonántica + <b>-ün</b>, <b>-imi</b>, <b>-i</b>.",
+          en:"Vowel stem + <b>-n</b> (I), <b>-imi</b> (you), <b>-y</b> (she/he). Consonant stem + <b>-ün</b>, <b>-imi</b>, <b>-i</b>."}},
   { id:"neg", mt:"-la-", es:"Negación", en:"Negation", kind:"verb", tenses:["neg"],
     gen:()=>genVerbs(["neg"],8),
     rule:{es:"Para negar, se agrega <b>-la-</b> después de la raíz: <b>amu-la-n</b> “no voy / no fui”.",
@@ -2414,10 +2414,10 @@ const STAGES = [
     examples:()=>[0,1,2].map(p=>fiForm(FI[0],false,p)).concat([0,1,2].map(p=>fiForm(FI[0],true,p)),[0,1,2].map(p=>fiForm(FI[4],false,p))),
     rule:{es:"<b>-fi-</b> marca un objeto de 3.ª persona: <b>pe-fi-ñ</b> “lo veo / lo vi”. Persona: <b>-ñ</b> (yo), <b>-mi</b> (tú), nada (él/ella). La negación <b>-la-</b> va antes: <b>pe-la-fi-ñ</b> “no lo veo / no lo vi”. Ojo: sin otra marca, un verbo de evento como <b>pe-</b> o <b>ngilla-</b> se entiende en pasado.",
           en:"<b>-fi-</b> marks a third-person object: <b>pe-fi-ñ</b> “I see / saw it”. Person: <b>-ñ</b> (I), <b>-mi</b> (you), nothing (she/he). Negation <b>-la-</b> comes first: <b>pe-la-fi-ñ</b> “I don't / didn't see it”. Note: with no other marker, an event verb like <b>pe-</b> or <b>ngilla-</b> is read as past."}},
-  { id:"pl3", mt:"pu che amuy / amuyngün", es:"Ellos: el plural es opcional", en:"They: the plural is optional", kind:"verb",
+  { id:"pl3", mt:"pu che amuy / amuingün", es:"Ellos: el plural es opcional", en:"They: the plural is optional", kind:"verb",
     gen:()=>genGram("pl3",8), examples:()=>gramExamples("pl3").slice(0,8),
-    rule:{es:"En 1.ª y 2.ª persona el número siempre se marca: <b>amun</b> “fui”, <b>amuiñ</b> “fuimos”. En 3.ª persona <b>no es obligatorio</b>: <b>amuy</b> puede ser “fue” o “fueron”, y <b>-ngün</b> (<b>amuyngün</b>) o <b>engün</b> después del verbo lo dicen solo cuando hace falta. Cuando el plural ya se ve en la frase, con <b>pu</b>, con <b>kom</b> o por el contexto, lo normal es dejar el verbo sin <b>-ngün</b>: <b>nütramkay ta pu wentru</b> “conversan los hombres”, <b>tremi tañi pu püñeñ</b> “crecieron mis hijos”. Las dos formas son correctas: <b>küpalingün tachi pu wingka</b> “lo trajeron estos wingka” también se dice. Smeets (2008) observa que unos hablantes casi siempre ponen <b>-ngün</b> y otros lo dejan fuera a menudo.",
-          en:"In the 1st and 2nd person number is always marked: <b>amun</b> “I went”, <b>amuiñ</b> “we went”. In the 3rd person it is <b>not obligatory</b>: <b>amuy</b> can mean “she/he went” or “they went”, and <b>-ngün</b> (<b>amuyngün</b>) or <b>engün</b> after the verb says “they” only when it is needed. When the plural already shows in the sentence, with <b>pu</b>, with <b>kom</b> or from the context, the verb usually stays without <b>-ngün</b>: <b>nütramkay ta pu wentru</b> “the men talk”, <b>tremi tañi pu püñeñ</b> “my children grew up”. Both are correct: <b>küpalingün tachi pu wingka</b> “these wingka brought it” is said too. Smeets (2008) notes that some speakers almost always use <b>-ngün</b> and others often leave it out."}},
+    rule:{es:"En 1.ª y 2.ª persona el número siempre se marca: <b>amun</b> “fui”, <b>amuiñ</b> “fuimos”. En 3.ª persona <b>no es obligatorio</b>: <b>amuy</b> puede ser “fue” o “fueron”, y <b>-ngün</b> (<b>amuingün</b>) o <b>engün</b> después del verbo lo dicen solo cuando hace falta. Cuando el plural ya se ve en la frase, con <b>pu</b>, con <b>kom</b> o por el contexto, lo normal es dejar el verbo sin <b>-ngün</b>: <b>nütramkay ta pu wentru</b> “conversan los hombres”, <b>tremi tañi pu püñeñ</b> “crecieron mis hijos”. Las dos formas son correctas: <b>küpalingün tachi pu wingka</b> “lo trajeron estos wingka” también se dice. Smeets (2008) observa que unos hablantes casi siempre ponen <b>-ngün</b> y otros lo dejan fuera a menudo.",
+          en:"In the 1st and 2nd person number is always marked: <b>amun</b> “I went”, <b>amuiñ</b> “we went”. In the 3rd person it is <b>not obligatory</b>: <b>amuy</b> can mean “she/he went” or “they went”, and <b>-ngün</b> (<b>amuingün</b>) or <b>engün</b> after the verb says “they” only when it is needed. When the plural already shows in the sentence, with <b>pu</b>, with <b>kom</b> or from the context, the verb usually stays without <b>-ngün</b>: <b>nütramkay ta pu wentru</b> “the men talk”, <b>tremi tañi pu püñeñ</b> “my children grew up”. Both are correct: <b>küpalingün tachi pu wingka</b> “these wingka brought it” is said too. Smeets (2008) notes that some speakers almost always use <b>-ngün</b> and others often leave it out."}},
   { id:"ael", mt:"ñi … -ael", es:"Para que…, quiero que…", en:"So that…, I want you to…", kind:"verb",
     gen:()=>genAel(8),
     examples:()=>["Fey ta mi chillkatuael","Ayün mi küpayael","Müley ñi amuael","Tüfa mi iyael"].map(aelForm).concat([{m:"mi chillkatu-a-el",es:"(lo que) vas a estudiar",en:"(what) you will study"},{m:"mi chillkatu-ke-el",es:"(lo que) estudias",en:"(what) you study"}]),
@@ -2426,8 +2426,8 @@ const STAGES = [
   { id:"plural", mt:"Iñchiw, iñchiñ", es:"Dual y plural", en:"Dual and plural", kind:"verb",
     gen:()=>genPl(8),
     examples:()=>[0,1,2,3,4,5].map(i=>plForm(PL_VERBS[0],i)),
-    rule:{es:"El mapudungun distingue singular, dual (dos) y plural (tres o más): <b>-yu</b> (nosotros dos), <b>-iñ</b> (nosotros), <b>-ymu</b> (ustedes dos), <b>-ymün</b> (ustedes), <b>-yngu</b> (ellos dos), <b>-yngün</b> (ellos).",
-          en:"Mapudungun distinguishes singular, dual (two) and plural (three or more): <b>-yu</b> (we two), <b>-iñ</b> (we), <b>-ymu</b> (you two), <b>-ymün</b> (you all), <b>-yngu</b> (they two), <b>-yngün</b> (they)."}},
+    rule:{es:"El mapudungun distingue singular, dual (dos) y plural (tres o más): <b>-yu</b> (nosotros dos), <b>-iñ</b> (nosotros), <b>-imu</b> (ustedes dos), <b>-imün</b> (ustedes), <b>-ingu</b> (ellos dos), <b>-ingün</b> (ellos).",
+          en:"Mapudungun distinguishes singular, dual (two) and plural (three or more): <b>-yu</b> (we two), <b>-iñ</b> (we), <b>-imu</b> (you two), <b>-imün</b> (you all), <b>-ingu</b> (they two), <b>-ingün</b> (they)."}},
   { id:"kimun", mt:"Kimün", es:"Todo junto", en:"All together", kind:"verb",
     gen:()=>shuffle([...genDeriv(3),...genFi(4),...genPl(3)]),
     examples:()=>[dForm(DERIV[2]),fiForm(FI[3],true,1),plForm(PL_VERBS[1],5)].map(w=>({m:w.m,es:w.es,en:w.en})),
@@ -2480,8 +2480,8 @@ const STAGES = [
   { id:"verbal", mt:"Kümey, machingen, ilotun", es:"Cómo se hacen verbos", en:"How words become verbs", kind:"derive",
     gen:()=>genVerbal(8),
     examples:()=>VERBAL.map(v=>({m:`${v.b} → ${v.m}`,es:`${v.es} (${gl(v.c)})`,en:`${v.en} (${gl(v.c)})`})),
-    rule:{es:"En mapudungun casi cualquier palabra puede funcionar como verbo. Las rutas principales son: <b>adjetivo + persona</b>, sin nada más: <b>küme → kümey</b> “es bueno” (905 veces en AVENUE). <b>Sustantivo + -nge-</b> “ser”: <b>machi → machingen</b> “soy machi”, <b>mapuche → mapuchengen</b> “soy mapuche” (251 veces). <b>Sustantivo + -tu-</b> “comer, usar, tomar”: <b>ilo → ilotun</b> “comer carne”, <b>lawen → lawentun</b> “curar con remedios”. <b>Sustantivo + -n</b> “hacer”: <b>ruka → rukan</b> “hacer una casa”. <b>Número + -w-</b>: <b>kiñe → kiñewün</b> “unirse”. <b>Palabra de pregunta + -le-</b>: <b>chum</b> “cómo” → <b>chumleymi?</b> “¿cómo estás?”. Y los <b>préstamos del español</b> entran como raíces y llevan terminaciones mapuche: <b>pasa- → pasay</b> “pasó”, <b>kampia- → kampiay</b> “cambió”. Elige la ruta que da el significado pedido.",
-          en:"In Mapudungun almost any word can work as a verb. The main routes are: <b>adjective + person ending</b>, with nothing else: <b>küme → kümey</b> “it is good” (905 times in AVENUE). <b>Noun + -nge-</b> “to be”: <b>machi → machingen</b> “I am a machi”, <b>mapuche → mapuchengen</b> “I am Mapuche” (251 times). <b>Noun + -tu-</b> “eat, use, take”: <b>ilo → ilotun</b> “to eat meat”, <b>lawen → lawentun</b> “to treat with medicine”. <b>Noun + -n</b> “make”: <b>ruka → rukan</b> “to build a house”. <b>Numeral + -w-</b>: <b>kiñe → kiñewün</b> “to unite”. <b>Question word + -le-</b>: <b>chum</b> “how” → <b>chumleymi?</b> “how are you?”. And <b>Spanish loans</b> come in as roots and take Mapudungun endings: <b>pasa- → pasay</b> “it passed”, <b>kampia- → kampiay</b> “it changed”. Choose the route that gives the meaning asked for."}},
+    rule:{es:"En mapudungun casi cualquier palabra puede funcionar como verbo. Las rutas principales son: <b>adjetivo + persona</b>, sin nada más: <b>küme → kümey</b> “es bueno” (905 veces en AVENUE). <b>Sustantivo + -nge-</b> “ser”: <b>machi → machingen</b> “soy machi”, <b>mapuche → mapuchengen</b> “soy mapuche” (251 veces). <b>Sustantivo + -tu-</b> “comer, usar, tomar”: <b>ilo → ilotun</b> “comer carne”, <b>lawen → lawentun</b> “curar con remedios”. <b>Sustantivo + -n</b> “hacer”: <b>ruka → rukan</b> “hacer una casa”. <b>Número + -w-</b>: <b>kiñe → kiñewün</b> “unirse”. <b>Palabra de pregunta + -le-</b>: <b>chum</b> “cómo” → <b>chumleimi?</b> “¿cómo estás?”. Y los <b>préstamos del español</b> entran como raíces y llevan terminaciones mapuche: <b>pasa- → pasay</b> “pasó”, <b>kampia- → kampiay</b> “cambió”. Elige la ruta que da el significado pedido.",
+          en:"In Mapudungun almost any word can work as a verb. The main routes are: <b>adjective + person ending</b>, with nothing else: <b>küme → kümey</b> “it is good” (905 times in AVENUE). <b>Noun + -nge-</b> “to be”: <b>machi → machingen</b> “I am a machi”, <b>mapuche → mapuchengen</b> “I am Mapuche” (251 times). <b>Noun + -tu-</b> “eat, use, take”: <b>ilo → ilotun</b> “to eat meat”, <b>lawen → lawentun</b> “to treat with medicine”. <b>Noun + -n</b> “make”: <b>ruka → rukan</b> “to build a house”. <b>Numeral + -w-</b>: <b>kiñe → kiñewün</b> “to unite”. <b>Question word + -le-</b>: <b>chum</b> “how” → <b>chumleimi?</b> “how are you?”. And <b>Spanish loans</b> come in as roots and take Mapudungun endings: <b>pasa- → pasay</b> “it passed”, <b>kampia- → kampiay</b> “it changed”. Choose the route that gives the meaning asked for."}},
   { id:"nma", mt:"-ñma-", es:"A otra persona le afecta: -ñma-", en:"Someone else is affected: -ñma-", kind:"verb",
     gen:()=>genGram("nma",6), examples:()=>gramExamples("nma"),
     rule:{es:"<b>-ñma-</b> agrega a una persona afectada: aquella a quien se le quita algo o de quien es lo que se nombra. En español suele traducirse con <b>le</b> o <b>me</b>: <b>nentu-ñma-ngen</b> “me lo sacan / me lo sacaron”, <b>kimü-ñma-lafiñ</b> “no le sé / no le sabía (el nombre)”, <b>pe-ñma-ngelay tañi kutran</b> “no se le ve la enfermedad”. Compara <b>nentungen</b> “me sacan / me sacaron (a mí)”: sin <b>-ñma-</b>, la persona es lo sacado; con <b>-ñma-</b>, es a quien se lo sacan. Muchas palabras con <b>ñma</b> no llevan este sufijo (<b>rumeñma</b>). (* = forma formada por regla.)",
@@ -3511,8 +3511,8 @@ const READINGS = [
     {m:"Mari mari! Inche Rayen pingen.", es:"¡Hola! Me llamo Rayen.", en:"Hello! My name is Rayen."},
     {m:"Temuko tuwün.", es:"Soy de Temuco.", en:"I'm from Temuco."},
     {m:"Nien kiñe kurü trewa ka kiñe lig ñarki.", es:"Tengo un perro negro y un gato blanco.", en:"I have a black dog and a white cat."},
-    {m:"Ñi ñuke ka ñi chaw engu ruka mew müleyngu.", es:"Mi madre y mi padre están en la casa.", en:"My mother and my father are at home."}],
-   gloss:[["pingen","me llaman","I am called"],["tuwün","ser de (un lugar)","to be from"],["nien","tengo","I have"],["ka","y, también","and, also"],["ñi","mi","my"],["müleyngu","ellos dos están","they two are"]],
+    {m:"Ñi ñuke ka ñi chaw engu ruka mew müleingu.", es:"Mi madre y mi padre están en la casa.", en:"My mother and my father are at home."}],
+   gloss:[["pingen","me llaman","I am called"],["tuwün","ser de (un lugar)","to be from"],["nien","tengo","I have"],["ka","y, también","and, also"],["ñi","mi","my"],["müleingu","ellos dos están","they two are"]],
    qs:[
     {es:"¿Cómo se llama la narradora?",en:"What is the narrator's name?",o:{es:["Rayen","Temuko","Ñuke"],en:["Rayen","Temuko","Ñuke"]}},
     {es:"¿De dónde es?",en:"Where is she from?",o:{es:["De Temuco","Del mar","Del cerro"],en:["From Temuco","From the sea","From the hill"]}},
@@ -3533,13 +3533,13 @@ const READINGS = [
     {es:"¿Cómo sabemos que el narrador es un hombre?",en:"How do we know the narrator is a man?",o:{es:["Dice «peñi» a su hermano","Dice «ñi chaw»","Dice «wüle»"],en:["He calls his brother «peñi»","He says «ñi chaw»","He says «wüle»"]}}]},
  { id:"read-nutram", stage:"int", title:"Ayelen ka Nawel engu", sub:{es:"Una conversación",en:"A conversation"},
    lines:[
-    {who:"Ayelen", m:"Mari mari, lamngen! Chumleymi?", es:"¡Hola, hermano! ¿Cómo estás?", en:"Hello, brother! How are you?"},
+    {who:"Ayelen", m:"Mari mari, lamngen! Chumleimi?", es:"¡Hola, hermano! ¿Cómo estás?", en:"Hello, brother! How are you?"},
     {who:"Nawel", m:"Kümelkalen. Eymi kay?", es:"Estoy bien. ¿Y tú?", en:"I'm fine. And you?"},
-    {who:"Ayelen", m:"Inche ka kümelkalen. Chew amuleymi?", es:"Yo también estoy bien. ¿Adónde vas?", en:"I'm fine too. Where are you going?"},
+    {who:"Ayelen", m:"Inche ka kümelkalen. Chew amuleimi?", es:"Yo también estoy bien. ¿Adónde vas?", en:"I'm fine too. Where are you going?"},
     {who:"Nawel", m:"Ngillamean kofke.", es:"Voy a ir a comprar pan.", en:"I'm going to go buy bread."},
     {who:"Ayelen", m:"Inche ka amuan.", es:"Yo también iré.", en:"I'll go too."},
     {who:"Nawel", m:"Küme! Amuayu.", es:"¡Bien! Vamos los dos.", en:"Good! Let's both go."}],
-   gloss:[["lamngen","hermano/a (lo dice una mujer a un hombre)","sibling (a woman to a man)"],["chumleymi?","¿cómo estás?","how are you?"],["kümelkalen","estoy bien","I'm fine"],["chew","dónde, adónde","where"],["ngilla-me-a-n","iré a comprar","I'll go to buy"],["amuayu","iremos los dos","we two will go"]],
+   gloss:[["lamngen","hermano/a (lo dice una mujer a un hombre)","sibling (a woman to a man)"],["chumleimi?","¿cómo estás?","how are you?"],["kümelkalen","estoy bien","I'm fine"],["chew","dónde, adónde","where"],["ngilla-me-a-n","iré a comprar","I'll go to buy"],["amuayu","iremos los dos","we two will go"]],
    qs:[
     {es:"¿Cómo está Nawel?",en:"How is Nawel?",o:{es:["Bien","Cansado","Enfermo"],en:["Fine","Tired","Sick"]}},
     {es:"¿Qué va a hacer Nawel?",en:"What is Nawel going to do?",o:{es:["Ir a comprar pan","Ir a ver a su madre","Ir al mar"],en:["Go buy bread","Go see his mother","Go to the sea"]}},
@@ -3552,8 +3552,8 @@ const READINGS = [
     {m:"Ñi palu ngürekey witral mew.", es:"Mi tía teje en el telar.", en:"My aunt weaves at the loom."},
     {m:"Ñi malle mültrün dewmay.", es:"Mi tío paterno hizo catuto.", en:"My paternal uncle made catuto."},
     {m:"Inche muday pütokon.", es:"Yo bebí muday.", en:"I drank muday."},
-    {m:"Pu pichikeche awkantuyngün ruka mew.", es:"Los niños jugaron en la casa.", en:"The children played at the house."}],
-   gloss:[["palu","tía paterna","paternal aunt"],["pingey","se llama","is called"],["ngürekey","teje (de costumbre)","weaves (habitually)"],["malle","tío paterno","paternal uncle"],["dewmay","hizo","made"],["pu pichikeche","los niños","the children"],["awkantuyngün","jugaron (ellos)","they played"]],
+    {m:"Pu pichikeche awkantuingün ruka mew.", es:"Los niños jugaron en la casa.", en:"The children played at the house."}],
+   gloss:[["palu","tía paterna","paternal aunt"],["pingey","se llama","is called"],["ngürekey","teje (de costumbre)","weaves (habitually)"],["malle","tío paterno","paternal uncle"],["dewmay","hizo","made"],["pu pichikeche","los niños","the children"],["awkantuingün","jugaron (ellos)","they played"]],
    qs:[
     {es:"¿Quién es Ayelen?",en:"Who is Ayelen?",o:{es:["La tía paterna","La madre","La abuela"],en:["The paternal aunt","The mother","The grandmother"]}},
     {es:"¿Qué hace la tía?",en:"What does the aunt do?",o:{es:["Teje","Barre","Lee"],en:["She weaves","She sweeps","She reads"]}},
@@ -3577,7 +3577,7 @@ const READINGS = [
     {m:"Kiñe antü, ngürü amuy wingkul mew.", es:"Un día, el zorro fue al cerro.", en:"One day, the fox went to the hill."},
     {m:"Fey kintuy iyael.", es:"Buscó comida.", en:"He looked for food."},
     {m:"Mañke pefi ngürü.", es:"El cóndor vio al zorro.", en:"The condor saw the fox."},
-    {m:"Mañke pi: «Chem kintuymi?»", es:"El cóndor dijo: «¿Qué buscas?»", en:"The condor said: «What are you looking for?»"},
+    {m:"Mañke pi: «Chem kintuimi?»", es:"El cóndor dijo: «¿Qué buscas?»", en:"The condor said: «What are you looking for?»"},
     {m:"Ngürü pi: «Iyael kintulen.»", es:"El zorro dijo: «Estoy buscando comida.»", en:"The fox said: «I'm looking for food.»"},
     {m:"Mañke elufi kiñe ngülliw.", es:"El cóndor le dio un piñón.", en:"The condor gave him a pine nut."},
     {m:"Ngürü pi: «Chaltu may!»", es:"El zorro dijo: «¡Gracias!»", en:"The fox said: «Thank you!»"}],
@@ -3593,7 +3593,7 @@ const READINGS = [
     {m:"Kiñe antü, ngürü küpay ruka mew.", es:"Un día, el zorro vino a la casa.", en:"One day, the fox came to the house."},
     {m:"Fey kintupay achawall.", es:"Vino a buscar gallinas.", en:"He came looking for chickens."},
     {m:"Trewa pefi ngürü.", es:"El perro vio al zorro.", en:"The dog saw the fox."},
-    {m:"Trewa pi: «Chem kintupaymi?»", es:"El perro dijo: «¿Qué viniste a buscar?»", en:"The dog said: «What did you come looking for?»"},
+    {m:"Trewa pi: «Chem kintupaimi?»", es:"El perro dijo: «¿Qué viniste a buscar?»", en:"The dog said: «What did you come looking for?»"},
     {m:"Ngürü pi: «Ko kintupan.»", es:"El zorro dijo: «Vine a buscar agua.»", en:"The fox said: «I came looking for water.»"},
     {m:"Welu ngürü koylatuy.", es:"Pero el zorro mintió.", en:"But the fox lied."},
     {m:"Trewa elufi ko.", es:"El perro le dio agua.", en:"The dog gave him water."},
@@ -3610,7 +3610,7 @@ const READINGS = [
     {es:"¿Qué hizo primero el perro?",en:"What did the dog do first?",o:{es:["Le dio agua","Lo persiguió","Se durmió"],en:["Gave him water","Chased him","Fell asleep"]}},
     {es:"¿Quiénes avisaron que estaba el zorro?",en:"Who warned that the fox was there?",o:{es:["Las gallinas","El perro","El cóndor"],en:["The chickens","The dog","The condor"]}},
     {es:"¿Adónde huyó el zorro?",en:"Where did the fox flee?",o:{es:["Al cerro","Al mar","Adentro de la ruka"],en:["To the hill","To the sea","Into the ruka"]}},
-    {es:"En «kintupaymi», ¿qué indica -pa-?",en:"In «kintupaymi», what does -pa- show?",o:{es:["Que se vino hacia acá a hacer algo","Que se fue hacia allá a hacer algo","Que la acción es negativa"],en:["Coming here to do something","Going there to do something","That the action is negative"]}},
+    {es:"En «kintupaimi», ¿qué indica -pa-?",en:"In «kintupaimi», what does -pa- show?",o:{es:["Que se vino hacia acá a hacer algo","Que se fue hacia allá a hacer algo","Que la acción es negativa"],en:["Coming here to do something","Going there to do something","That the action is negative"]}},
     {es:"En «pefingün», ¿qué indica -ngün?",en:"In «pefingün», what does -ngün show?",o:{es:["Que lo hicieron ellos (tres o más)","Que lo hicieron ellos dos","Que lo hice yo"],en:["They did it (three or more)","The two of them did it","I did it"]}},
     {es:"¿Qué enseña el epew sobre el zorro?",en:"What does the epew teach about the fox?",o:{es:["Que es astuto y suele mentir","Que es muy generoso","Que le teme al agua"],en:["That he is cunning and often lies","That he is very generous","That he is afraid of water"]}}]}
 ,
@@ -3644,14 +3644,14 @@ const READINGS = [
     {es:"En «kintuiñ», ¿quién busca?",en:"In «kintuiñ», who is looking?",o:{es:["Nosotros","Él o ella","Ustedes dos"],en:["We","She or he","You two"]}}]},
  { id:"read-ngillan", stage:"int", title:"Kofke ngillan", sub:{es:"Comprar pan",en:"Buying bread"},
    lines:[
-    {who:"Ayelen", m:"Mari mari, lamngen! Kofke am niepelaymi?", es:"¡Hola, hermana! ¿No tendrás pan?", en:"Hello, sister! Would you have any bread?"},
-    {who:"Millaray", m:"May, nien. Tunten kofke ngillayaymi?", es:"Sí, tengo. ¿Cuántos panes comprarás?", en:"Yes, I do. How many loaves will you buy?"},
+    {who:"Ayelen", m:"Mari mari, lamngen! Kofke am niepelaimi?", es:"¡Hola, hermana! ¿No tendrás pan?", en:"Hello, sister! Would you have any bread?"},
+    {who:"Millaray", m:"May, nien. Tunten kofke ngillayaimi?", es:"Sí, tengo. ¿Cuántos panes comprarás?", en:"Yes, I do. How many loaves will you buy?"},
     {who:"Ayelen", m:"Küla kofke ngillayan.", es:"Compraré tres panes.", en:"I'll buy three loaves."},
-    {who:"Millaray", m:"Ka poñü ngillayaymi?", es:"¿También comprarás papas?", en:"Will you buy potatoes too?"},
+    {who:"Millaray", m:"Ka poñü ngillayaimi?", es:"¿También comprarás papas?", en:"Will you buy potatoes too?"},
     {who:"Ayelen", m:"Poñü nien ruka mew.", es:"Tengo papas en la casa.", en:"I have potatoes at home."},
     {who:"Millaray", m:"Küme! Chaltu may, lamngen.", es:"¡Bien! Gracias, hermana.", en:"Good! Thank you, sister."},
     {who:"Ayelen", m:"Pewkayal!", es:"¡Adiós!", en:"Goodbye!"}],
-   gloss:[["kofke am niepelaymi?","¿no tendrás pan?","would you have any bread?"],["tunten","cuánto(s)","how many"],["ngillayaymi","comprarás","you will buy"],["ngillayan","compraré","I will buy"],["poñü","papa","potato"]],
+   gloss:[["kofke am niepelaimi?","¿no tendrás pan?","would you have any bread?"],["tunten","cuánto(s)","how many"],["ngillayaimi","comprarás","you will buy"],["ngillayan","compraré","I will buy"],["poñü","papa","potato"]],
    qs:[
     {es:"¿Qué compra Ayelen?",en:"What does Ayelen buy?",o:{es:["Pan","Papas","Carne"],en:["Bread","Potatoes","Meat"]}},
     {es:"¿Cuántos panes compra?",en:"How many loaves does she buy?",o:{es:["Tres","Dos","Uno"],en:["Three","Two","One"]}},
@@ -3692,9 +3692,9 @@ const READINGS = [
     {m:"Ñi kuku pepaenew.", es:"Mi abuela vino a verme.", en:"My grandmother came to see me."},
     {m:"Fey eluenew kiñe ngülliw.", es:"Ella me dio un piñón.", en:"She gave me a pine nut."},
     {m:"Fey pi: «Pemeafiñ tami chaw.»", es:"Dijo: «Iré a ver a tu padre.»", en:"She said: «I'll go to see your father.»"},
-    {m:"Ñi kuku ka ñi chaw engu nütramkayngu.", es:"Mi abuela y mi padre conversaron.", en:"My grandmother and my father talked."},
+    {m:"Ñi kuku ka ñi chaw engu nütramkaingu.", es:"Mi abuela y mi padre conversaron.", en:"My grandmother and my father talked."},
     {m:"Wüle, inche pemeafiñ ñi kuku.", es:"Mañana yo iré a ver a mi abuela.", en:"Tomorrow I will go to see my grandmother."}],
-   gloss:[["pe-pa-e-n-ew","vino a verme","came to see me"],["elu-e-n-ew","me dio","gave me"],["pe-me-a-fi-ñ","iré a verlo/a","I'll go to see her/him"],["tami","tu","your"],["nütramkayngu","conversaron (los dos)","the two talked"]],
+   gloss:[["pe-pa-e-n-ew","vino a verme","came to see me"],["elu-e-n-ew","me dio","gave me"],["pe-me-a-fi-ñ","iré a verlo/a","I'll go to see her/him"],["tami","tu","your"],["nütramkaingu","conversaron (los dos)","the two talked"]],
    qs:[
     {es:"¿Quién vino a ver al narrador?",en:"Who came to see the narrator?",o:{es:["Su abuela","Su padre","Su hermano"],en:["His grandmother","His father","His brother"]}},
     {es:"¿Qué le dio?",en:"What did she give him?",o:{es:["Un piñón","Pan","Un caballo"],en:["A pine nut","Bread","A horse"]}},
@@ -3710,7 +3710,7 @@ const READINGS = [
     {m:"Pangi puwi wingkul mew. Ngürü pelafi.", es:"El puma llegó al cerro. No vio al zorro.", en:"The puma reached the hill. He didn't see the fox."},
     {m:"Pangi wiñoy ka pefi ngürü.", es:"El puma volvió y vio al zorro.", en:"The puma went back and saw the fox."},
     {m:"Ngürü pi: «Inche wüne puwün wingkul mew!»", es:"El zorro dijo: «¡Yo llegué primero al cerro!»", en:"The fox said: «I got to the hill first!»"},
-    {m:"Pangi ayey. «Koylatukeymi, ngürü!»", es:"El puma se rió. «¡Siempre mientes, zorro!»", en:"The puma laughed. «You always lie, fox!»"}],
+    {m:"Pangi ayey. «Koylatukeimi, ngürü!»", es:"El puma se rió. «¡Siempre mientes, zorro!»", en:"The puma laughed. «You always lie, fox!»"}],
    gloss:[["doy","más","more"],["newen","fuerza","strength"],["lefayu","correremos los dos","we two will run"],["leflay","no corrió","didn't run"],["puwi","llegó","arrived"],["pelafi","no lo vio","didn't see him"],["wiñoy","volvió","went back"],["wüne","primero","first"],["ayey","se rió","laughed"]],
    qs:[
     {es:"¿Qué dice el zorro al principio?",en:"What does the fox say at the start?",o:{es:["Que tiene más fuerza","Que tiene hambre","Que está cansado"],en:["That he is stronger","That he is hungry","That he is tired"]}},
@@ -4665,12 +4665,12 @@ const EPEW=[
       {es:"¿Por qué no los alcanzaba?",en:"Why couldn't he reach them?",o:{es:["Él es pequeño y el pewen es grande","Estaba dormido","No había piñones"],en:["He is small and the pewen is big","He was asleep","There were no pine nuts"]}}]},
  {t:"Mañke küpay",price:25,lines:[
   ["Liwen mew, mañke akuy.","En la mañana, llegó el cóndor.","In the morning, the condor came."],
-  ["Mañke pi: «Chem kintuleymi, ngürü?»","El cóndor dijo: «¿Qué estás buscando, zorro?»","The condor said: «What are you looking for, fox?»"],
+  ["Mañke pi: «Chem kintuleimi, ngürü?»","El cóndor dijo: «¿Qué estás buscando, zorro?»","The condor said: «What are you looking for, fox?»"],
   ["Ngürü pi: «Ngülliw kintulefiñ.»","El zorro dijo: «Estoy buscando piñones.»","The fox said: «I'm looking for pine nuts.»"],
   ["Mañke püray wenu mew.","El cóndor subió.","The condor went up."],
   ["Fey elufi epu ngülliw.","Le dio dos piñones.","He gave him two pine nuts."],
   ["Ngürü pi: «Chaltu may, mañke!»","El zorro dijo: «¡Gracias, cóndor!»","The fox said: «Thank you, condor!»"]],
-  gloss:[["liwen","la mañana","morning"],["akuy","llegó","arrived"],["kintuleymi","estás buscando","you are looking for"],["kintulefiñ","los estoy buscando","I am looking for them"],["püray","subió","went up"],["wenu mew","arriba","up above"],["elufi","le dio","gave him"]],
+  gloss:[["liwen","la mañana","morning"],["akuy","llegó","arrived"],["kintuleimi","estás buscando","you are looking for"],["kintulefiñ","los estoy buscando","I am looking for them"],["püray","subió","went up"],["wenu mew","arriba","up above"],["elufi","le dio","gave him"]],
   qs:[{es:"¿Quién ayudó al zorro?",en:"Who helped the fox?",o:{es:["El cóndor","El puma","El perro"],en:["The condor","The puma","The dog"]}},
       {es:"¿Cuántos piñones le dio?",en:"How many pine nuts did he give?",o:{es:["Dos","Uno","Cien"],en:["Two","One","A hundred"]}}]},
  {t:"Ngürü koylatuy",price:30,lines:[
@@ -4697,20 +4697,20 @@ const EPEW=[
   ["Mañke pi: «Koylatuen. Koylatufe ta eymi, ngürü.»","El cóndor dijo: «Me mentiste. Eres un mentiroso, zorro.»","The condor said: «You lied to me. You are a liar, fox.»"],
   ["Ngürü pi: «May… inche koylatun.»","El zorro dijo: «Sí… yo mentí.»","The fox said: «Yes… I lied.»"],
   ["Mañke pi: «Ngülliw kom pu kulliñ ñi iyael.»","El cóndor dijo: «Los piñones son comida de todos los animales.»","The condor said: «Pine nuts are food for all the animals.»"],
-  ["Ngürü pi: «Rüf dungu pipaymi. Femwelayan. Koylatuwelayan.»","El zorro dijo: «Viniste a decir la verdad. No lo haré más. No mentiré más.»","The fox said: «You came to speak the truth. I won't do it again. I won't lie anymore.»"],
-  ["Fey mew, ngürü ka mañke engu pewen mew umawtuyngu.","Entonces el zorro y el cóndor durmieron junto al pewen.","Then the fox and the condor slept by the pewen."]],
-  gloss:[["pepafi","vino a verlo","came to see him"],["koylatuen","me mentiste","you lied to me"],["koylatufe","mentiroso","liar"],["kom pu kulliñ","todos los animales","all the animals"],["iyael","comida","food"],["rüf","verdad, verdadero","truth, true"],["pipaymi","viniste a decir","you came to say"],["femwelayan","no lo haré más","I won't do it again"],["koylatuwelayan","no mentiré más","I won't lie anymore"],["umawtuyngu","durmieron (los dos)","the two slept"]],
+  ["Ngürü pi: «Rüf dungu pipaimi. Femwelayan. Koylatuwelayan.»","El zorro dijo: «Viniste a decir la verdad. No lo haré más. No mentiré más.»","The fox said: «You came to speak the truth. I won't do it again. I won't lie anymore.»"],
+  ["Fey mew, ngürü ka mañke engu pewen mew umawtuingu.","Entonces el zorro y el cóndor durmieron junto al pewen.","Then the fox and the condor slept by the pewen."]],
+  gloss:[["pepafi","vino a verlo","came to see him"],["koylatuen","me mentiste","you lied to me"],["koylatufe","mentiroso","liar"],["kom pu kulliñ","todos los animales","all the animals"],["iyael","comida","food"],["rüf","verdad, verdadero","truth, true"],["pipaimi","viniste a decir","you came to say"],["femwelayan","no lo haré más","I won't do it again"],["koylatuwelayan","no mentiré más","I won't lie anymore"],["umawtuingu","durmieron (los dos)","the two slept"]],
   qs:[{es:"¿Qué admitió el zorro?",en:"What did the fox admit?",o:{es:["Que mintió","Que tenía hambre","Que su madre estaba enferma"],en:["That he lied","That he was hungry","That his mother was sick"]}},
       {es:"¿Qué enseña el cóndor?",en:"What does the condor teach?",o:{es:["Que los piñones son de todos los animales","Que los zorros no comen piñones","Que hay que guardar los piñones"],en:["That pine nuts belong to all the animals","That foxes don't eat pine nuts","That pine nuts must be hoarded"]}},
-      {es:"«Umawtuyngu»: ¿cuántos durmieron?",en:"«Umawtuyngu»: how many slept?",o:{es:["Dos","Uno","Tres o más"],en:["Two","One","Three or more"]}}]},
+      {es:"«Umawtuingu»: ¿cuántos durmieron?",en:"«Umawtuingu»: how many slept?",o:{es:["Dos","Uno","Tres o más"],en:["Two","One","Three or more"]}}]},
  /* ---- second epew: Ngürü ka wakag (s:1) ---- */
  {s:1,t:"Ngürü ka wakag",price:20,lines:[
   ["Kiñe antü, ngürü amuy lafken mew.","Un día, el zorro fue al lago.","One day, the fox went to the lake."],
   ["Fey pefi kiñe pichi wakag.","Vio una rana pequeña.","He saw a little frog."],
-  ["Ngürü pi: «Inche matu lefken. Eymi lefkelaymi.»","El zorro dijo: «Yo corro rápido. Tú no corres.»","The fox said: «I run fast. You don't run.»"],
+  ["Ngürü pi: «Inche matu lefken. Eymi lefkelaimi.»","El zorro dijo: «Yo corro rápido. Tú no corres.»","The fox said: «I run fast. You don't run.»"],
   ["Wakag pi: «Wüle lefayu.»","La rana dijo: «Mañana correremos los dos.»","The frog said: «Tomorrow the two of us will race.»"],
   ["Ngürü ayey.","El zorro se rió.","The fox laughed."]],
-  gloss:[["matu","rápido","fast"],["lefken","corro (siempre)","I run (usually)"],["lefkelaymi","no corres","you don't run"],["wüle","mañana","tomorrow"],["lefayu","correremos (los dos)","we two will run"],["ayey","se rió","laughed"]],
+  gloss:[["matu","rápido","fast"],["lefken","corro (siempre)","I run (usually)"],["lefkelaimi","no corres","you don't run"],["wüle","mañana","tomorrow"],["lefayu","correremos (los dos)","we two will run"],["ayey","se rió","laughed"]],
   qs:[{es:"¿Qué dijo el zorro?",en:"What did the fox say?",o:{es:["Que él corre rápido","Que tenía hambre","Que la rana es grande"],en:["That he runs fast","That he was hungry","That the frog is big"]}},
       {es:"¿Cuándo van a correr?",en:"When will they race?",o:{es:["Mañana","Hoy","En invierno"],en:["Tomorrow","Today","In winter"]}},
       {es:"En «lefayu», ¿qué marca -yu?",en:"In «lefayu», what does -yu mark?",o:{es:["Nosotros dos","Yo solo","Ustedes"],en:["We two","I alone","You all"]}}]},
@@ -4718,19 +4718,19 @@ const EPEW=[
   ["Pun mew, wakag amuy ñi pu wenüy mew.","En la noche, la rana fue donde sus amigas.","At night, the frog went to her friends."],
   ["Wakag pi: «Ngürü matu lefkey.»","La rana dijo: «El zorro corre rápido.»","The frog said: «The fox runs fast.»"],
   ["«Welu inche kimün nien.»","«Pero yo tengo sabiduría.»","«But I have wisdom.»"],
-  ["«Eymün rüpü mew müleaymün.»","«Ustedes estarán en el camino.»","«You will be along the road.»"],
+  ["«Eymün rüpü mew müleaimün.»","«Ustedes estarán en el camino.»","«You will be along the road.»"],
   ["Pu wakag pi: «May.»","Las ranas dijeron: «Sí.»","The frogs said: «Yes.»"]],
-  gloss:[["pun mew","en la noche","at night"],["wenüy","amigo, amiga","friend"],["lefkey","corre (siempre)","runs (usually)"],["kimün","sabiduría, conocimiento","wisdom, knowledge"],["nien","tengo","I have"],["rüpü","camino","road, path"],["müleaymün","ustedes estarán","you all will be"]],
+  gloss:[["pun mew","en la noche","at night"],["wenüy","amigo, amiga","friend"],["lefkey","corre (siempre)","runs (usually)"],["kimün","sabiduría, conocimiento","wisdom, knowledge"],["nien","tengo","I have"],["rüpü","camino","road, path"],["müleaimün","ustedes estarán","you all will be"]],
   qs:[{es:"¿Adónde fue la rana?",en:"Where did the frog go?",o:{es:["Donde sus amigas","Al monte","A la casa del zorro"],en:["To her friends","To the woods","To the fox's house"]}},
       {es:"¿Qué tiene la rana?",en:"What does the frog have?",o:{es:["Sabiduría","Piernas largas","Un caballo"],en:["Wisdom","Long legs","A horse"]}}]},
  {s:1,t:"Lefün",price:30,lines:[
   ["Liwen mew, ngürü ka wakag engu trafuwingu rüpü mew.","En la mañana, el zorro y la rana se encontraron en el camino.","In the morning, the fox and the frog met on the road."],
   ["Ngürü matu lefi.","El zorro corrió rápido.","The fox ran fast."],
-  ["Ngürü pi: «Wakag, chew müleymi?»","El zorro dijo: «Rana, ¿dónde estás?»","The fox said: «Frog, where are you?»"],
+  ["Ngürü pi: «Wakag, chew müleimi?»","El zorro dijo: «Rana, ¿dónde estás?»","The fox said: «Frog, where are you?»"],
   ["Kiñe wakag pi: «Fau mülen!»","Una rana dijo: «¡Aquí estoy!»","A frog said: «Here I am!»"],
   ["Ngürü ka lefi.","El zorro corrió otra vez.","The fox ran again."],
   ["Ka kiñe wakag pi: «Fau mülen!»","Otra rana dijo: «¡Aquí estoy!»","Another frog said: «Here I am!»"]],
-  gloss:[["lefün","correr, la carrera","running, the race"],["trafuwingu","se encontraron (los dos)","the two met"],["lefi","corrió","ran"],["chew","dónde","where"],["müleymi","estás","you are"],["fau","aquí","here"],["ka kiñe","otro, otra","another"]],
+  gloss:[["lefün","correr, la carrera","running, the race"],["trafuwingu","se encontraron (los dos)","the two met"],["lefi","corrió","ran"],["chew","dónde","where"],["müleimi","estás","you are"],["fau","aquí","here"],["ka kiñe","otro, otra","another"]],
   qs:[{es:"¿Qué preguntó el zorro?",en:"What did the fox ask?",o:{es:["Dónde estaba la rana","Qué hora era","Quién tenía piñones"],en:["Where the frog was","What time it was","Who had pine nuts"]}},
       {es:"¿Quién respondió la segunda vez?",en:"Who answered the second time?",o:{es:["Otra rana","La misma rana","El cóndor"],en:["Another frog","The same frog","The condor"]}}]},
  {s:1,t:"Lafken mew",price:35,lines:[
@@ -4750,9 +4750,9 @@ const EPEW=[
   ["Fey pefi kiñe achawall.","Vio una gallina.","He saw a hen."],
   ["Ngürü pi: «Iyaeyu, achawall!»","El zorro dijo: «¡Te voy a comer, gallina!»","The fox said: «I'm going to eat you, hen!»"],
   ["Achawall pi: «Kiñe konew piayu.»","La gallina dijo: «Te diré un konew.»","The hen said: «I'll tell you a konew.»"],
-  ["«Kimfilmi, iyaen. Kimlafilmi, amutuaymi.»","«Si lo sabes, me comerás. Si no lo sabes, te irás.»","«If you know it, you'll eat me. If you don't, you'll go home.»"],
+  ["«Kimfilmi, iyaen. Kimlafilmi, amutuaimi.»","«Si lo sabes, me comerás. Si no lo sabes, te irás.»","«If you know it, you'll eat me. If you don't, you'll go home.»"],
   ["Ngürü pi: «May.»","El zorro dijo: «Sí.»","The fox said: «Yes.»"]],
-  gloss:[["kiñe pun","una noche","one night"],["akuy","llegó","arrived"],["iyaeyu","te voy a comer","I'll eat you"],["konew","adivinanza","riddle"],["piayu","te diré","I'll tell you"],["kimfilmi","si lo sabes","if you know it"],["iyaen","me comerás","you'll eat me"],["kimlafilmi","si no lo sabes","if you don't know it"],["amutuaymi","te irás (de vuelta)","you'll go back"]],
+  gloss:[["kiñe pun","una noche","one night"],["akuy","llegó","arrived"],["iyaeyu","te voy a comer","I'll eat you"],["konew","adivinanza","riddle"],["piayu","te diré","I'll tell you"],["kimfilmi","si lo sabes","if you know it"],["iyaen","me comerás","you'll eat me"],["kimlafilmi","si no lo sabes","if you don't know it"],["amutuaimi","te irás (de vuelta)","you'll go back"]],
   qs:[{es:"¿Qué quería hacer el zorro?",en:"What did the fox want to do?",o:{es:["Comerse a la gallina","Dormir en la casa","Buscar piñones"],en:["Eat the hen","Sleep in the house","Look for pine nuts"]}},
       {es:"¿Qué propuso la gallina?",en:"What did the hen propose?",o:{es:["Un konew","Una carrera","Un regalo"],en:["A konew","A race","A gift"]}},
       {es:"En «kimlafilmi», ¿qué marca -la-?",en:"In «kimlafilmi», what does -la- mark?",o:{es:["Negación","Futuro","Plural"],en:["Negation","Future","Plural"]}}]},
@@ -4782,11 +4782,11 @@ const EPEW=[
   ["«Rünkü rünkütuy, kiñe ñuwa rünküfe. Chem am ta tatey?»","«Salta y salta, una saltarina traviesa. ¿Qué será eso?»","«Hop and hop again, a naughty little hopper. What could that be?»"],
   ["Achawall pi: «Nerümngey!»","La gallina dijo: «¡Es la pulga!»","The hen said: «It's the flea!»"],
   ["Ngürü ayey. Achawall ka ayey.","El zorro se rió. La gallina también se rió.","The fox laughed. The hen laughed too."],
-  ["Fey mew, ngürü ka achawall engu konewtukeyngu.","Desde entonces, el zorro y la gallina se dicen konew.","Since then, the fox and the hen tell each other konew."]],
-  gloss:[["wüle mew","al día siguiente","the next day"],["küpatuy","volvió","came back"],["ka","también, otra vez","also, again"],["nien","tengo","I have"],["nerümngey","es la pulga","it's the flea"],["konewtukeyngu","se proponen konew (los dos)","the two tell riddles"]],
+  ["Fey mew, ngürü ka achawall engu konewtukeingu.","Desde entonces, el zorro y la gallina se dicen konew.","Since then, the fox and the hen tell each other konew."]],
+  gloss:[["wüle mew","al día siguiente","the next day"],["küpatuy","volvió","came back"],["ka","también, otra vez","also, again"],["nien","tengo","I have"],["nerümngey","es la pulga","it's the flea"],["konewtukeingu","se proponen konew (los dos)","the two tell riddles"]],
   qs:[{es:"¿Qué trajo el zorro esta vez?",en:"What did the fox bring this time?",o:{es:["Un konew","Piñones","Un caballo"],en:["A konew","Pine nuts","A horse"]}},
       {es:"¿Quién adivinó el konew del zorro?",en:"Who guessed the fox's konew?",o:{es:["La gallina","El zorro","Nadie"],en:["The hen","The fox","Nobody"]}},
-      {es:"«Konewtukeyngu»: ¿cuántos se dicen konew?",en:"«Konewtukeyngu»: how many tell riddles?",o:{es:["Dos","Uno","Tres o más"],en:["Two","One","Three or more"]}}]}
+      {es:"«Konewtukeingu»: ¿cuántos se dicen konew?",en:"«Konewtukeingu»: how many tell riddles?",o:{es:["Dos","Uno","Tres o más"],en:["Two","One","Three or more"]}}]}
 ];
 function epew(msg){
   S=null; clearInterval(vidTimer);
@@ -5017,7 +5017,7 @@ const PRON=(()=>{
   const clean=w=>w.toLowerCase().normalize("NFC").replace(/[áàâ]/g,"a").replace(/[éè]/g,"e").replace(/[íì]/g,"i").replace(/[óò]/g,"o").replace(/[úù]/g,"u").replace(/[^a-zñü]/g,"");
   function segs(w){ const out=[]; let i=0; while(i<w.length){ const s=SEG.find(([g])=>w.startsWith(g,i)); if(s){out.push(s);i+=s[0].length}else i++; } return out; }
   function syll(sg){
-    const vi=sg.map((s,i)=>V.has(s[0])?i:-1).filter(i=>i>=0);
+    const vi=sg.map((s,i)=>V.has(s[0])&&!s[2]?i:-1).filter(i=>i>=0);
     if(!vi.length) return [sg];
     const cuts=[];
     for(let k=0;k<vi.length-1;k++){ const a=vi[k], b=vi[k+1], run=b-a-1; cuts.push(run===0?b:b-1); }
@@ -5025,7 +5025,9 @@ const PRON=(()=>{
   }
   function word(raw){
     const w=clean(raw); if(!w) return null;
-    const sg=segs(w), sy=syll(sg);
+    const sg=segs(w), en=/[aeiouü]i(mi|mu|mün|ngu|ngün)$/.exec(w);
+    if(en){ const k=sg.length-segs(en[1]).length-1; sg[k]=["i","j",1]; }   /* the i of -imi, -ingu... after a vowel closes the syllable, as the y it replaced did: a-MUI-mi */
+    const sy=syll(sg);
     let st = w in OVR ? OVR[w] : (sy.length<2 ? 0 : (V.has(sg[sg.length-1][0]) ? sy.length-2 : sy.length-1));
     return {w, sg:sy, sy:sy.map(s=>s.map(x=>x[0]).join("")), ipa:sy.map(s=>s.map(x=>x[1]).join("")), st, hard:HARD.filter(h=>sg.some(x=>x[0]===h))};
   }
@@ -5212,6 +5214,10 @@ function template(back){
 
 // ===== Repaso: words missed anywhere come back until they are answered right twice in a row =====
 let missLog=load("miss")||{};
+/* Dec 2026: the endings are written with i now (amuimi, amuingu); words missed before that are brought over */
+(()=>{ const c=t=>typeof t!=="string"?t:t.replace(/(^|[^a-zñü])([a-zñü]*)y(mi|mu|mün|ngu|ngün)(?![a-zñü])/gi,(w,p,s,e)=>/^(e|fe)$/i.test(s)&&/^m/i.test(e)?w:p+s+"i"+e);
+  const o={}; let ch=false; for(const k in missLog){ const e=missLog[k], nk=c(k); if(nk!==k){ ch=true; e.m=c(e.m); } if(e.d&&e.d.some(x=>c(x.m)!==x.m)){ ch=true; e.d=e.d.map(x=>({...x,m:c(x.m)})); } o[nk]=e; }
+  if(ch){ missLog=o; save("miss",missLog); } })();
 const findLevel=id=>ALL_LEVELS.find(l=>l.id===id)||(PRON_LVL.id===id?PRON_LVL:null);
 function logMiss(w,lvl){
   const src=w._lvl||lvl; if(!src||src.repaso||w.prompt) return;
